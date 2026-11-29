@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import cn from 'classnames';
 
@@ -14,6 +14,7 @@ import { HeatmapCellView } from './HeatmapCellView';
 import type { CellDisplay } from './HeatmapCellView';
 import { HeatmapLegend } from './HeatmapLegend';
 import { HeatmapTooltip } from './HeatmapTooltip';
+import { useStableId } from '../../hooks/useStableId';
 
 export interface HeatmapGridProps extends HeatmapSharedProps {
     model: GridModel;
@@ -122,7 +123,7 @@ const HeatmapGrid = forwardRef<HTMLDivElement, HeatmapGridProps>(
         const rootRef = useRef<HTMLDivElement | null>(null);
         const gridRef = useRef<HTMLDivElement | null>(null);
         const scrollRef = useRef<HTMLDivElement | null>(null);
-        const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+        const uid = useStableId();
         const tooltipId = `eui-heatmap-tip-${uid}`;
 
         const [active, setActiveState] = useState<ActiveCell | null>(null);

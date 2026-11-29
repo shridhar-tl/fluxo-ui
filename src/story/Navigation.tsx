@@ -133,6 +133,7 @@ const navSections: NavSection[] = [
             { label: 'Countdown Timer', path: '/components/countdown-timer' },
             { label: 'Knob', path: '/components/knob' },
             { label: 'Activity Gauge', path: '/components/activity-gauge' },
+            { label: 'Bar Chart', path: '/components/bar-chart' },
             { label: 'Sparkline', path: '/components/sparkline' },
             { label: 'Treemap', path: '/components/treemap' },
             { label: 'Waffle Chart', path: '/components/waffle-chart' },

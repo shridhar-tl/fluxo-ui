@@ -9,6 +9,7 @@ type TableBodyProps = {
     noRowsMessage?: string;
     onRowClick?: (arg: { row: any; index: number; event: React.MouseEvent | React.KeyboardEvent }) => void;
     keyField?: string;
+    rowClassName?: (row: any, index: number) => string | undefined;
 };
 
 const hideColClass = (hideBelow: Column['hideBelow']) => {
@@ -24,7 +25,7 @@ const hideColClass = (hideBelow: Column['hideBelow']) => {
     };
 };
 
-const TableBody = ({ columns, rows, noRowsMessage, onRowClick, keyField }: TableBodyProps) => (
+const TableBody = ({ columns, rows, noRowsMessage, onRowClick, keyField, rowClassName }: TableBodyProps) => (
     <tbody className="eui-table-body">
         {rows.length === 0 ? (
             <tr>
@@ -47,7 +48,7 @@ const TableBody = ({ columns, rows, noRowsMessage, onRowClick, keyField }: Table
                 return (
                     <tr
                         key={rowKey}
-                        className={classNames({ 'eui-table-row-clickable': isClickable })}
+                        className={classNames({ 'eui-table-row-clickable': isClickable }, rowClassName?.(row, rowIndex))}
                         role={isClickable ? 'button' : undefined}
                         tabIndex={isClickable ? 0 : undefined}
                         onClick={isClickable ? (event) => onRowClick?.({ row, index: rowIndex, event }) : undefined}

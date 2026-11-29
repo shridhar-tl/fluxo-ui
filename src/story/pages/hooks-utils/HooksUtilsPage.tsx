@@ -1,5 +1,7 @@
-import cn from 'classnames';
 import React from 'react';
+
+import cn from 'classnames';
+
 import { CodeBlock } from '../../CodeBlock';
 import type { FeatureItem } from '../../FeatureCard';
 import { FeatureGrid } from '../../FeatureCard';
@@ -7,6 +9,7 @@ import PageLayout from '../../PageLayout';
 import type { SectionNavItem } from '../../SectionNav';
 import { useStoryTheme } from '../../StoryThemeContext';
 import UseClickOutsideDemo from './UseClickOutsideDemo';
+import UseColorModeDemo from './UseColorModeDemo';
 import UseDebounceDemo from './UseDebounceDemo';
 import UseKeyboardDemo from './UseKeyboardDemo';
 import UseMobileDemo from './UseMobileDemo';
@@ -16,6 +19,7 @@ import WithFieldLabelDemo from './WithFieldLabelDemo';
 const sectionNavItems: SectionNavItem[] = [
     { id: 'use-debounce', title: 'useDebounce', description: 'Debounce value changes' },
     { id: 'use-mobile', title: 'useMobile', description: 'Detect mobile viewport' },
+    { id: 'use-color-mode', title: 'useColorMode', description: 'Follow system dark mode' },
     { id: 'use-click-outside', title: 'useClickOutside', description: 'Click outside detection' },
     { id: 'use-keyboard', title: 'useKeyboard', description: 'Keyboard event handlers' },
     { id: 'with-field-label', title: 'withFieldLabel', description: 'HOC for field labels' },
@@ -27,7 +31,7 @@ const sectionNavItems: SectionNavItem[] = [
 const features: FeatureItem[] = [
     {
         title: 'Hooks',
-        description: 'Custom React hooks for debouncing, responsive detection, keyboard, click-outside, and positioning.',
+        description: 'Custom React hooks for debouncing, responsive detection, system color mode, keyboard, click-outside, and positioning.',
         icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
     },
     {
@@ -81,6 +85,11 @@ const HooksUtilsPage: React.FC = () => {
                 <UseMobileDemo />
             </section>
 
+            <section id="use-color-mode" className="scroll-mt-8">
+                <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>useColorMode</h2>
+                <UseColorModeDemo />
+            </section>
+
             <section id="use-click-outside" className="scroll-mt-8">
                 <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>
                     useClickOutside
@@ -114,7 +123,7 @@ const HooksUtilsPage: React.FC = () => {
             <section id="import" className="scroll-mt-8">
                 <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>Import</h2>
                 <CodeBlock
-                    code={`// Hooks\nimport { useDebounce, useMobile } from 'fluxo-ui/hooks';\n\n// Utilities\nimport { withFieldLabel } from 'fluxo-ui/utils';`}
+                    code={'// Hooks\nimport { useDebounce, useMobile } from \'fluxo-ui/hooks\';\n\n// Utilities\nimport { withFieldLabel } from \'fluxo-ui/utils\';'}
                 />
             </section>
 

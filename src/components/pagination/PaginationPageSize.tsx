@@ -1,5 +1,6 @@
-import React, { useId, useMemo } from 'react';
+import React, { useMemo } from 'react';
 
+import { useStableId } from '../../hooks/useStableId';
 import { Dropdown } from '../Dropdown';
 import type { PaginationSize } from './pagination-types';
 import { getPageSizeOptions } from './pagination-utils';
@@ -14,7 +15,7 @@ interface PaginationPageSizeProps {
 }
 
 const PaginationPageSize: React.FC<PaginationPageSizeProps> = ({ pageSize, options, label, size, disabled, onChange }) => {
-    const labelId = `eui-pagination-size-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+    const labelId = useStableId('eui-pagination-size');
     const items = useMemo(
         () => getPageSizeOptions(options, pageSize).map((value) => ({ label: String(value), value })),
         [options, pageSize],

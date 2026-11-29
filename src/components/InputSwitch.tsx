@@ -1,7 +1,10 @@
+import React, { forwardRef, useImperativeHandle, useRef } from 'react';
+
 import classNames from 'classnames';
-import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './InputSwitch.scss';
 
@@ -36,7 +39,7 @@ export const InputSwitch = forwardRef<HTMLInputElement, InputSwitchProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const innerRef = useRef<HTMLInputElement | null>(null);
         useImperativeHandle(ref, () => innerRef.current as HTMLInputElement, []);

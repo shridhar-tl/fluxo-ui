@@ -1,7 +1,10 @@
+import React, { forwardRef } from 'react';
+
 import classNames from 'classnames';
-import React, { forwardRef, useState } from 'react';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ButtonVariant, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './ToggleButton.scss';
 
@@ -35,7 +38,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const labelId = label ? `${inputId}-label` : undefined;
 

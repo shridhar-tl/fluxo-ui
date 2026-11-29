@@ -3,7 +3,7 @@ import type { PaginationProps } from '../pagination/pagination-types';
 export type Column = {
     title: string;
     field: string;
-    helpText?: string;
+    helpText?: React.ReactNode;
     headerClassName?: string;
     cellClassName?: string;
     sortable?: boolean;

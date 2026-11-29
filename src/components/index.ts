@@ -172,6 +172,7 @@ export * from './tag';
 export * from './badge';
 export * from './chip';
 export * from './alert';
+export * from './bar-chart';
 export * from './sparkline';
 export * from './waffle-chart';
 export * from './treemap';

@@ -8,6 +8,7 @@ import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
 import { useStoryTheme } from '../../StoryThemeContext';
 import BasicUsage from './BasicUsage';
+import ColumnHelp from './ColumnHelp';
 import CustomRendering from './CustomRendering';
 import LoadingAndEmpty from './LoadingAndEmpty';
 import ResponsiveColumns from './ResponsiveColumns';
@@ -25,6 +26,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'basic-usage', title: 'Basic Usage', description: 'Simple table' },
     { id: 'style-variants', title: 'Style Variants', description: 'Visual styles' },
     { id: 'sortable-columns', title: 'Sortable', description: 'Column sorting' },
+    { id: 'column-help', title: 'Column Help', description: 'Header tooltips' },
     { id: 'custom-rendering', title: 'Custom Rendering', description: 'Cell templates' },
     { id: 'with-pagination', title: 'Pagination', description: 'Paginated data' },
     { id: 'row-selection', title: 'Row Selection', description: 'Click handlers' },
@@ -108,6 +110,11 @@ const TablePage: React.FC = () => {
                     Sortable Columns
                 </h2>
                 <SortableColumns />
+            </section>
+
+            <section id="column-help" className="scroll-mt-8">
+                <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>Column Help</h2>
+                <ColumnHelp />
             </section>
 
             <section id="custom-rendering" className="scroll-mt-8">

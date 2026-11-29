@@ -1,8 +1,11 @@
-import classNames from 'classnames';
 import React, { forwardRef, ReactNode, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { TimesIcon } from '../assets/icons';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './TextInput.scss';
 
@@ -58,7 +61,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const isControlled = value !== undefined;
         const [internalValue, setInternalValue] = useState(value ?? '');

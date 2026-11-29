@@ -36,3 +36,15 @@ export const fullColumns: Column[] = [
     { title: 'Department', field: 'department', sortable: true },
     { title: 'Join Date', field: 'joinDate', sortable: true },
 ];
+
+export const helpColumns: Column[] = [
+    { title: 'Name', field: 'name', sortable: true },
+    { title: 'Role', field: 'role', sortable: true, helpText: 'Access level of the user. Admins can manage members and billing.' },
+    { title: 'Department', field: 'department', helpText: 'Team the user reports to, taken from the HR directory' },
+    {
+        title: 'Joined',
+        field: 'joinDate',
+        sortable: true,
+        helpText: 'Date the account was created.\nInvited users count from the day they accepted the invitation.',
+    },
+];

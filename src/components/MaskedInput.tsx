@@ -1,7 +1,10 @@
-import classNames from 'classnames';
 import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './MaskedInput.scss';
 
@@ -139,8 +142,8 @@ function deleteSlotRange(slots: SlotArray, fromSlotIdx: number, toSlotIdx: numbe
 
 /** Get slot index range covered by a mask selection [selStart, selEnd) */
 function selectionToSlotRange(mask: string, selStart: number, selEnd: number): [number, number] {
-    let startSi = maskPosToSlotIdx(mask, selStart);
-    let endSi = maskPosToSlotIdx(mask, selEnd);
+    const startSi = maskPosToSlotIdx(mask, selStart);
+    const endSi = maskPosToSlotIdx(mask, selEnd);
     // if selEnd lands right after a separator that is still inside the range, include it
     // endSi is already exclusive (chars before selEnd), so this is correct
     return [startSi, endSi];
@@ -252,7 +255,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(
         }
         const resolvedFormatHint = formatHint || (preset ? PRESET_DESCRIPTIONS[preset] : undefined);
 
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const internalRef = useRef<HTMLInputElement>(null);
         const inputRef = (ref as React.RefObject<HTMLInputElement>) ?? internalRef;

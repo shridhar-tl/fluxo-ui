@@ -1,8 +1,11 @@
-import classNames from 'classnames';
 import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { ChevronDownIcon, TimesIcon } from '../assets/icons';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent, ListItem, ListItemGroup } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './Dropdown.scss';
 import { Popover } from './Popover';
@@ -87,7 +90,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const listboxId = `${inputId}-listbox`;
         const [isOpen, setIsOpen] = useState(false);

@@ -1,14 +1,18 @@
-import classNames from 'classnames';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+
 import { createPortal } from 'react-dom';
+
+import classNames from 'classnames';
+
 import { TimesIcon } from '../assets/icons';
 import { useClickOutside } from '../hooks/useClickOutside';
 import { useEscapeLayer } from '../hooks/useEscapeLayer';
 import { useKeyboard } from '../hooks/useKeyboard';
 import { useViewport } from '../hooks/useMobile';
 import { usePosition } from '../hooks/usePosition';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ListItem, ListItemGroup } from '../types';
-import { generateId, getComponentClasses } from '../utils';
+import { getComponentClasses } from '../utils';
 import Icon from './Icon';
 import './eui-base.scss';
 import './Popover.scss';
@@ -74,9 +78,8 @@ export const Popover = ({
     const [isVisible, setIsVisible] = useState(false);
     const { position, calculatePosition } = usePosition();
     const { isMobile, isTablet, isCompact } = useViewport();
-    const internalIdRef = useRef<string>('');
-    if (!internalIdRef.current) internalIdRef.current = generateId();
-    const listboxId = listboxIdProp || `${internalIdRef.current}-listbox`;
+    const internalId = useStableId('ui');
+    const listboxId = listboxIdProp || `${internalId}-listbox`;
     const optionId = (i: number) => `${listboxId}-option-${i}`;
 
     const filteredItems = useMemo(

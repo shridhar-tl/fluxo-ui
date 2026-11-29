@@ -1,8 +1,11 @@
 export { useAutoResize } from './useAutoResize';
 export { useClickOutside } from './useClickOutside';
+export { useColorMode, useSystemColorMode } from './useColorMode';
+export type { ColorMode, ColorModePreference, UseColorModeOptions } from './useColorMode';
 export { useDebounce } from './useDebounce';
 export { useEscapeLayer } from './useEscapeLayer';
 export { useKeyboard } from './useKeyboard';
 export { useMobile, useViewport } from './useMobile';
 export { usePosition } from './usePosition';
 export { useReducedMotion } from './useReducedMotion';
+export { toSafeId, useStableId } from './useStableId';

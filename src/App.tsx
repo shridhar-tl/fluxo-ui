@@ -111,6 +111,7 @@ const BadgePage = React.lazy(() => import('./story/pages/badge/BadgePage'));
 const ChipPage = React.lazy(() => import('./story/pages/chip/ChipPage'));
 const AlertPage = React.lazy(() => import('./story/pages/alert/AlertPage'));
 const TreemapPage = React.lazy(() => import('./story/pages/treemap/TreemapPage'));
+const BarChartPage = React.lazy(() => import('./story/pages/bar-chart/BarChartPage'));
 const SparklinePage = React.lazy(() => import('./story/pages/sparkline/SparklinePage'));
 const WaffleChartPage = React.lazy(() => import('./story/pages/waffle-chart/WaffleChartPage'));
 const HeatmapPage = React.lazy(() => import('./story/pages/heatmap/HeatmapPage'));
@@ -691,6 +692,7 @@ const App: React.FC = () => {
                     <Route path="/components/badge" element={<LayoutWrapper><BadgePage /></LayoutWrapper>} />
                     <Route path="/components/chip" element={<LayoutWrapper><ChipPage /></LayoutWrapper>} />
                     <Route path="/components/alert" element={<LayoutWrapper><AlertPage /></LayoutWrapper>} />
+                    <Route path="/components/bar-chart" element={<LayoutWrapper><BarChartPage /></LayoutWrapper>} />
                     <Route path="/components/sparkline" element={<LayoutWrapper><SparklinePage /></LayoutWrapper>} />
                     <Route path="/components/treemap" element={<LayoutWrapper><TreemapPage /></LayoutWrapper>} />
                     <Route path="/components/waffle-chart" element={<LayoutWrapper><WaffleChartPage /></LayoutWrapper>} />

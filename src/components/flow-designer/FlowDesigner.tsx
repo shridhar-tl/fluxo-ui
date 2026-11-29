@@ -1,9 +1,14 @@
 import '../eui-base.scss';
 import './FlowDesigner.scss';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+
 import classNames from 'classnames';
-import React, { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
+
+import { useStableId } from '../../hooks/useStableId';
 import type { DragItem } from '../drag-drop';
 import { getActiveDrag } from '../drag-drop/core/registry';
+import { buildEdgePath, fitViewport, getBounds, getInputAnchor, getOutputAnchor, FlowRect } from './flow-geometry';
+import { computeFlowLayout, FlowSize } from './flow-layout';
 import {
     FlowChange,
     FlowConnection,
@@ -25,8 +30,6 @@ import {
     FlowValue,
     FlowViewport,
 } from './flow-types';
-import { buildEdgePath, fitViewport, getBounds, getInputAnchor, getOutputAnchor, FlowRect } from './flow-geometry';
-import { computeFlowLayout, FlowSize } from './flow-layout';
 import {
     addConnection,
     appendNodeToPort,
@@ -169,7 +172,7 @@ const FlowDesigner = forwardRef<FlowDesignerHandle, FlowDesignerProps>(function 
 
     const edgeType = edgeTypeProp ?? (layout === 'pipeline' ? 'smoothstep' : 'bezier');
     const vertical = direction === 'vertical';
-    const containerId = `eui-flow-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+    const containerId = useStableId('eui-flow');
 
     const propsRef = useRef(props);
     propsRef.current = props;

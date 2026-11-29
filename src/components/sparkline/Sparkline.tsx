@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import cn from 'classnames';
 
@@ -22,6 +22,7 @@ import {
 } from './sparkline-geometry';
 import type { SparklineColor, SparklineDots, SparklinePointInfo, SparklineProps, SparklineReferenceLine, SparklineTrendColors } from './sparkline-types';
 import { SparklineTooltip } from './SparklineTooltip';
+import { useStableId } from '../../hooks/useStableId';
 
 const seriesTypes = new Set(['line', 'area', 'bar', 'winloss', 'discrete']);
 const barTypes = new Set(['bar', 'winloss', 'discrete']);
@@ -117,7 +118,7 @@ const Sparkline = forwardRef<HTMLSpanElement, SparklineProps>(
         const [measuredWidth, setMeasuredWidth] = useState(0);
         const [active, setActive] = useState<number | null>(null);
         const activeRef = useRef<number | null>(null);
-        const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+        const uid = useStableId();
         const gradientId = `eui-spark-grad-${uid}`;
         const tooltipId = `eui-spark-tip-${uid}`;
         const fluid = typeof width === 'string';

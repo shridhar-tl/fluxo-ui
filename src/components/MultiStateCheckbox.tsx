@@ -1,7 +1,10 @@
+import React, { forwardRef, useEffect } from 'react';
+
 import classNames from 'classnames';
-import React, { forwardRef, useEffect, useState } from 'react';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent, ListItem } from '../types';
-import { generateId, getComponentClasses, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, splitBaseAndNativeProps } from '../utils';
 import Icon from './Icon';
 import './eui-base.scss';
 import './MultiStateCheckbox.scss';
@@ -29,7 +32,7 @@ const isDevEnvironment = (): boolean => {
 export const MultiStateCheckbox = forwardRef<HTMLButtonElement, MultiStateCheckboxProps>(
     ({ items, value, onChange, required = false, id, disabled = false, className, name, args, ariaLabel, ...rest }, ref) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
 
         const currentIndex = items.findIndex((item) => item.value === value);
@@ -39,7 +42,7 @@ export const MultiStateCheckbox = forwardRef<HTMLButtonElement, MultiStateCheckb
         useEffect(() => {
             if (!isDevEnvironment()) return;
             if (value !== undefined && !hasMatch) {
-                // eslint-disable-next-line no-console
+                 
                 console.warn(
                     `[FluxoUI MultiStateCheckbox] value "${String(value)}" does not match any item in items[]. Falling back to first option.`,
                 );

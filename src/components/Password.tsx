@@ -1,9 +1,12 @@
-import classNames from 'classnames';
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { EyeIcon, EyeSlashIcon } from '../assets/icons';
-import { PasswordStrengthMeter, PasswordStrengthMeterProps } from './password-strength';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { PasswordStrengthMeter, PasswordStrengthMeterProps } from './password-strength';
 import './eui-base.scss';
 import './Password.scss';
 
@@ -88,7 +91,7 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const [internalShowPassword, setInternalShowPassword] = useState(false);
         const isControlled = value !== undefined;
@@ -110,7 +113,7 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(
                 if (autoComplete === 'new-password') return;
                 if (detectSignupContext(inputEl)) {
                     passwordWarningSent.add(inputEl);
-                    // eslint-disable-next-line no-console
+                     
                     console.warn(
                         '[Fluxo UI Password] This field appears to be in a signup/registration form. Set autoComplete="new-password" so password managers offer to generate a strong password.',
                     );

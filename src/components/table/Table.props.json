@@ -83,6 +83,10 @@
       "type": "(arg: { row, index, event }) => void",
       "description": "Callback when a row is clicked"
     },
+    "rowClassName": {
+      "type": "(row, index) => string | undefined",
+      "description": "Returns extra CSS classes for a row, e.g. to highlight it"
+    },
     "bordered": {
       "type": "boolean",
       "default": "false",
@@ -166,8 +170,8 @@
       "description": "Property name in the data object"
     },
     "helpText": {
-      "type": "string",
-      "description": "Tooltip text on the column header"
+      "type": "React.ReactNode",
+      "description": "Explanation of the column. Shows an info icon in the header and a tooltip, titled with the column name, on hover or keyboard focus. Needs TooltipManager mounted once at the app root."
     },
     "headerClassName": {
       "type": "string",

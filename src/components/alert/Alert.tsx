@@ -1,9 +1,10 @@
-import React, { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 
 import cn from 'classnames';
 
 import { ChevronDownIcon, ErrorIcon, InfoIcon, SuccessIcon, TimesIcon, WarningIcon } from '../../assets/icons';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useStableId } from '../../hooks/useStableId';
 import { getCustomToneStyle } from '../../utils/color-tone';
 import { renderIcon, type IconProp } from '../../utils/render-icon';
 import '../eui-base.scss';
@@ -147,7 +148,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         const startedRef = useRef(0);
         const previousFocusRef = useRef<HTMLElement | null>(null);
         const onClosedRef = useRef(onClosed);
-        const detailsId = `eui-alert-details-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+        const detailsId = useStableId('eui-alert-details');
 
         const setRefs = useCallback(
             (node: HTMLDivElement | null) => {

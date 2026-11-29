@@ -1,10 +1,14 @@
-import classNames from 'classnames';
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+
 import { createPortal } from 'react-dom';
+
+import classNames from 'classnames';
+
 import { TimesIcon } from '../../assets/icons';
 import { useAnchoredPosition, type AnchoredPlacement } from '../../hooks/useAnchoredPosition';
 import { useEscapeLayer } from '../../hooks/useEscapeLayer';
 import { useViewport } from '../../hooks/useMobile';
+import { useStableId } from '../../hooks/useStableId';
 import '../eui-base.scss';
 import './overlay-panel.scss';
 
@@ -55,7 +59,7 @@ export const OverlayPanel = ({
     const [isPositioned, setIsPositioned] = useState(false);
     const { calculatePosition } = useAnchoredPosition();
     const { isCompact } = useViewport();
-    const titleId = `eui-overlay-panel-title-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+    const titleId = useStableId('eui-overlay-panel-title');
 
     const reposition = useCallback(() => {
         if (panelRef.current && target && !isCompact) {

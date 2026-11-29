@@ -1,8 +1,11 @@
-import classNames from 'classnames';
 import React, { forwardRef, ReactNode, useCallback, useImperativeHandle, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { ChevronDownIcon, ChevronUpIcon } from '../assets/icons';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './NumericInput.scss';
 
@@ -54,7 +57,7 @@ export const NumericInput = forwardRef<HTMLInputElement, NumericInputProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const [displayValue, setDisplayValue] = useState(value?.toString() || '');
         const inputRef = useRef<HTMLInputElement | null>(null);

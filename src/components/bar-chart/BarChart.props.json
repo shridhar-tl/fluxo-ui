@@ -1,0 +1,388 @@
+{
+  "barChartProps": {
+    "data": {
+      "type": "Array<{ key?: string; label: string; values: Record<string, number | null | undefined>; color?: BarChartColor }>",
+      "description": "Categories in display order. values maps a series key to its value. null, undefined, NaN and Infinity are treated as missing and draw no bar or line point. color sets the color of every bar in the category."
+    },
+    "series": {
+      "type": "Array<{ key: string; label: string; color?: BarChartColor; stack?: string; type?: 'bar' | 'line'; axis?: 'primary' | 'secondary'; curve?: 'linear' | 'smooth' | 'step'; lineWidth?: number; dashed?: boolean; area?: boolean; marker?: 'circle' | 'square' | 'diamond' | 'triangle' | 'none'; markerSize?: number; connectNulls?: boolean; pattern?: 'none' | 'stripes' | 'dots' | 'crosshatch'; opacity?: number }>",
+      "description": "Series drawn for every category. Series without a color take the next color of the built-in palette. type 'line' draws the series as a line over the bars for combo charts; line series can use the secondary axis and support curve, lineWidth, dashed, area, marker, markerSize and connectNulls. In stacked and percent modes, bar series with the same stack id are stacked together and different stacks sit side by side; without stack ids all bar series form one stack. pattern overlays stripes, dots or crosshatch on the bars so series stay distinguishable without color. opacity (0.05 to 1) fades the series."
+    },
+    "orientation": {
+      "type": "'vertical' | 'horizontal'",
+      "default": "'vertical'",
+      "description": "Vertical draws columns along the x axis; horizontal draws one row per category."
+    },
+    "mode": {
+      "type": "'grouped' | 'stacked' | 'percent'",
+      "default": "'grouped'",
+      "description": "Grouped places series side by side. Stacked stacks positive values up from 0 and negative values down from 0 separately. Percent stacks each category to 100% so shares can be compared; tooltips still show the true values with their share."
+    },
+    "height": {
+      "type": "number",
+      "default": "240 (vertical) / rows × barSize + axis (horizontal)",
+      "description": "Pixel height of the chart area including axes. The legend is rendered above it. In horizontal mode the height grows with the number of rows when omitted."
+    },
+    "barSize": {
+      "type": "number",
+      "default": "24",
+      "description": "Horizontal mode: row thickness in pixels used to size the chart when height is omitted."
+    },
+    "maxBarSize": {
+      "type": "number",
+      "description": "Maximum bar thickness in pixels. Bars stay centered in their slot, so a few wide categories do not produce very fat bars."
+    },
+    "minBarLength": {
+      "type": "number",
+      "default": "0",
+      "description": "Grouped mode: minimum length in pixels of a bar with a non-zero value, so tiny values stay visible and hoverable."
+    },
+    "barGap": {
+      "type": "number",
+      "default": "0.3",
+      "description": "Fraction (0 – 0.9) of each category band left empty between neighbouring categories."
+    },
+    "groupGap": {
+      "type": "number",
+      "default": "0.15",
+      "description": "Fraction (0 – 0.5) of each bar slot left empty between neighbouring bars or stacks inside one category."
+    },
+    "stackGap": {
+      "type": "number",
+      "default": "0",
+      "description": "Stacked and percent modes: pixel gap between neighbouring segments of a stack."
+    },
+    "barRadius": {
+      "type": "number",
+      "default": "4",
+      "description": "Corner radius of the outer end of each bar (the outer segment of a stack). Clipped ends stay square."
+    },
+    "barRadiusPosition": {
+      "type": "'end' | 'both'",
+      "default": "'end'",
+      "description": "end rounds the outer end of each bar. both also rounds the base, giving pill-shaped bars; in stacks the innermost segment gets the rounded base."
+    },
+    "barBorderWidth": {
+      "type": "number",
+      "default": "0",
+      "description": "Stroke width around each bar. Useful to separate stacked segments."
+    },
+    "barBorderColor": {
+      "type": "BarChartColor",
+      "default": "the page background",
+      "description": "Stroke color of bar borders."
+    },
+    "barFill": {
+      "type": "'solid' | 'gradient'",
+      "default": "'solid'",
+      "description": "gradient fades each bar from full color at its tip toward the background at its base, for any color and in both themes."
+    },
+    "showBarBackground": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws a subtle track behind each bar slot across the whole value range, for progress-style charts."
+    },
+    "colorBy": {
+      "type": "'series' | 'category'",
+      "default": "'series'",
+      "description": "category gives every category its own palette color, which suits single-series charts. Legend entries keep the series colors."
+    },
+    "negativeColor": {
+      "type": "BarChartColor",
+      "description": "Color of bars with a negative value. getBarColor still takes precedence."
+    },
+    "reverseCategories": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws the categories in reverse order (right to left, or bottom to top). Arrow keys follow the visual order."
+    },
+    "categoryLabelWidth": {
+      "type": "number",
+      "default": "120",
+      "description": "Horizontal mode: pixels reserved for category labels (at most half the chart width). Longer labels are truncated with an ellipsis; the full text is in the label title, the tooltip and the screen reader table."
+    },
+    "categoryLabelRotation": {
+      "type": "'auto' | 0 | 45 | 90",
+      "default": "'auto'",
+      "description": "Vertical mode: rotation of the category labels. auto keeps them flat while they fit and rotates them when the categories get crowded; labels that still collide are thinned out."
+    },
+    "valueAxisLabel": {
+      "type": "string",
+      "description": "Title of the value axis."
+    },
+    "categoryAxisLabel": {
+      "type": "string",
+      "description": "Title of the category axis."
+    },
+    "secondaryAxisLabel": {
+      "type": "string",
+      "description": "Title of the secondary value axis, drawn on the right in vertical mode and on top in horizontal mode. The secondary axis appears when a visible line series has axis: 'secondary'."
+    },
+    "min": {
+      "type": "number",
+      "description": "Fixed lower bound of the value axis. Without it the bound is a nice tick that includes 0, the data and every reference line. Bars beyond the bound are clipped at the plot edge and marked with a break; tooltips, value labels and the screen reader table still show the true value."
+    },
+    "max": {
+      "type": "number",
+      "description": "Fixed upper bound of the value axis. Bars beyond the bound are clipped at the plot edge and marked with a break; tooltips, value labels and the screen reader table still show the true value."
+    },
+    "secondaryMin": {
+      "type": "number",
+      "description": "Fixed lower bound of the secondary axis."
+    },
+    "secondaryMax": {
+      "type": "number",
+      "description": "Fixed upper bound of the secondary axis."
+    },
+    "tickCount": {
+      "type": "number",
+      "description": "Approximate number of value axis intervals. Defaults to a count based on the available space. Crowded tick labels are thinned out."
+    },
+    "showGrid": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws grid lines at each value tick."
+    },
+    "showCategoryGrid": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws grid lines between categories."
+    },
+    "gridStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Line style of the grid lines."
+    },
+    "showValueAxis": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the value axis tick labels, including the secondary axis. When false the plot uses the freed space."
+    },
+    "showCategoryAxis": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the category labels. When false the plot uses the freed space; labels stay in tooltips and the screen reader table."
+    },
+    "showAxisLine": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the category axis line."
+    },
+    "showBaseline": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the zero line when 0 is inside the value range."
+    },
+    "axisFontSize": {
+      "type": "number",
+      "default": "10",
+      "description": "Font size in pixels of the tick and category labels. The layout measures labels at this size, so larger fonts reserve more room for the axes."
+    },
+    "valueLabelFontSize": {
+      "type": "number",
+      "default": "10",
+      "description": "Font size in pixels of the value labels drawn by showValues."
+    },
+    "showValues": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws value labels. Grouped: one label per bar, placed by valueLabelPosition. Stacked: totals, segments or both, chosen by stackLabels. Percent: the share inside each segment that has room for it. Line series: a label above each point. Labels that do not fit where they are placed move to the nearest place that fits."
+    },
+    "valueLabelPosition": {
+      "type": "'outside' | 'inside-end' | 'center' | 'inside-start'",
+      "default": "'outside'",
+      "description": "Grouped mode: where value labels sit on each bar. Inside labels use a readable text color on the bar color; a label that does not fit inside moves outside."
+    },
+    "stackLabels": {
+      "type": "'total' | 'segments' | 'both'",
+      "default": "'total'",
+      "description": "Stacked mode with showValues: label the stack totals, each segment that has room, or both."
+    },
+    "showLegend": {
+      "type": "boolean",
+      "default": "true when there is more than one series",
+      "description": "Shows the series legend. With more than one series each entry is a toggle button (aria-pressed) that hides or shows its series."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "'top'",
+      "description": "Places the legend above, below, left or right of the plot. Left and right legends stack vertically and move above the plot on narrow screens."
+    },
+    "legendToggleable": {
+      "type": "boolean",
+      "default": "true when there is more than one series",
+      "description": "Makes legend entries toggle buttons that hide and show their series."
+    },
+    "hiddenSeries": {
+      "type": "string[]",
+      "description": "Keys of the hidden series, to control the legend from your own state. Use with onHiddenSeriesChange."
+    },
+    "defaultHiddenSeries": {
+      "type": "string[]",
+      "description": "Keys of the series hidden at first when the legend manages its own state."
+    },
+    "onHiddenSeriesChange": {
+      "type": "(hidden: string[]) => void",
+      "description": "Called with the new list of hidden series keys when a legend entry is toggled."
+    },
+    "highlightOnLegendHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Hovering or focusing a legend entry fades the other series."
+    },
+    "dimOnHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Fades the bars that are not hovered or focused."
+    },
+    "referenceLines": {
+      "type": "Array<{ value: number; label?: string; color?: BarChartColor; dashed?: boolean }>",
+      "description": "Lines across the plot at fixed values, for example a target or benchmark. Values outside the data range extend the axis unless min / max are set. dashed defaults to true."
+    },
+    "referenceBands": {
+      "type": "Array<{ from: number; to: number; label?: string; color?: BarChartColor }>",
+      "description": "Shaded ranges across the plot, for example a target zone. Bands extend the axis unless min / max are set."
+    },
+    "tooltipMode": {
+      "type": "'category' | 'bar' | 'none'",
+      "default": "'category'",
+      "description": "category shows one tooltip per category with every series, its share in stacked modes and the total, and reacts to the whole category band. bar shows the hovered bar or line point only. none hides the tooltip; keyboard navigation and announcements still work."
+    },
+    "tooltipSort": {
+      "type": "'none' | 'ascending' | 'descending'",
+      "default": "'none'",
+      "description": "Orders the rows of the built-in tooltip by value."
+    },
+    "tooltipShowTotal": {
+      "type": "boolean",
+      "default": "true in stacked and percent modes",
+      "description": "Adds a total row to the built-in tooltip when a category has more than one bar."
+    },
+    "tooltipFollowPointer": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Places the tooltip just above the mouse pointer and moves it with the pointer. When false, or for touch and keyboard, the tooltip sits at the end of the hovered bar or category."
+    },
+    "getBarColor": {
+      "type": "(info: BarChartBarInfo) => BarChartColor | undefined",
+      "description": "Per-bar color override, for example to color by sign or against a benchmark. Return undefined to fall back to negativeColor, the datum color, colorBy and then the series color. Not applied to line series."
+    },
+    "formatValue": {
+      "type": "(value: number, info?: BarChartBarInfo) => string",
+      "description": "Formats values in tooltips, announcements, the screen reader table and value labels when formatLabel is not set. info is omitted for stack totals."
+    },
+    "formatLabel": {
+      "type": "(value: number, info?: BarChartBarInfo) => string",
+      "description": "Formats value labels only, so labels can be shorter than tooltip values. Falls back to formatValue. info is omitted for stack totals."
+    },
+    "formatTick": {
+      "type": "(value: number) => string",
+      "description": "Formats value axis tick labels."
+    },
+    "formatSecondaryTick": {
+      "type": "(value: number) => string",
+      "description": "Formats secondary axis tick labels."
+    },
+    "formatCategory": {
+      "type": "(datum: BarChartDatum, index: number) => string",
+      "description": "Formats the category axis labels. Tooltips and the screen reader table keep datum.label."
+    },
+    "renderTooltip": {
+      "type": "(info: BarChartCategoryInfo) => ReactNode",
+      "description": "Custom tooltip content. Receives the hovered category with all of its bars and their total; in bar tooltip mode info.bar is the hovered bar."
+    },
+    "onBarClick": {
+      "type": "(info: BarChartBarInfo) => void",
+      "description": "Called when a bar is clicked or activated with Enter / Space. Bars show a pointer cursor only when this is set."
+    },
+    "onCategoryClick": {
+      "type": "(info: BarChartCategoryInfo) => void",
+      "description": "Called when a category band is clicked, or with Enter / Space in category tooltip mode. Clicking a bar calls onBarClick when it is set."
+    },
+    "onHover": {
+      "type": "(info: BarChartCategoryInfo | null) => void",
+      "description": "Called when the hovered or focused category or bar changes, and with null when it is cleared. Use it to sync other views with the chart."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Shown when there are no finite values or every series is hidden."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a skeleton instead of the chart and marks the chart busy for assistive technology."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Grows the bars on mount and smoothly morphs bars, lines, labels, grid lines and axes to their new positions when data or props change. Disabled automatically when the user prefers reduced motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "600",
+      "description": "Duration of the mount animation in milliseconds. Updates morph in three quarters of this time."
+    },
+    "initialWidth": {
+      "type": "number",
+      "description": "Plot width in pixels used before the chart can measure itself. Set it for server-side rendering so the server HTML contains the full chart and hydration matches; the chart then resizes to its real width in the browser. Without it the server renders an empty area of the final height and the chart appears after mount."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "Locale for the default number formatting, so server and client render the same text."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name of the chart and caption of the screen reader table. Defaults to a summary of the categories and series."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional class names for the root element. Other div attributes are passed through."
+    }
+  },
+  "barChartBarInfo": {
+    "datum": {
+      "type": "BarChartDatum",
+      "description": "The category the bar belongs to."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the category in data."
+    },
+    "series": {
+      "type": "BarChartSeries",
+      "description": "The series the bar or line point belongs to."
+    },
+    "value": {
+      "type": "number",
+      "description": "The true value of the bar, even when it is clipped by min / max."
+    },
+    "share": {
+      "type": "number | null",
+      "description": "Stacked and percent modes: the value as a fraction of the absolute total of its stack. null in grouped mode."
+    }
+  },
+  "barChartCategoryInfo": {
+    "datum": {
+      "type": "BarChartDatum",
+      "description": "The category."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the category in data."
+    },
+    "bars": {
+      "type": "BarChartBarInfo[]",
+      "description": "Every visible bar and line point of the category, bars first in series order."
+    },
+    "bar": {
+      "type": "BarChartBarInfo | null",
+      "description": "In bar tooltip mode, the hovered bar; otherwise null."
+    },
+    "total": {
+      "type": "number",
+      "description": "Sum of the values of the visible bar series in the category."
+    }
+  }
+}

@@ -28,6 +28,12 @@
     --eui-btn-info-tone: #0e7490;
 
     --eui-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.12);
+    --eui-tooltip-bg: #1f2937;
+    --eui-tooltip-border: #1f2937;
+    --eui-tooltip-text: #f9fafb;
+    --eui-tooltip-title: #ffffff;
+    --eui-tooltip-muted: #d1d5db;
+    --eui-tooltip-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.35);
 
     --eui-font-family: 'Inter', system-ui, -apple-system, sans-serif;
 
@@ -114,6 +120,12 @@ body.mode-dark,
     --eui-btn-info-tone: #22d3ee;
 
     --eui-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.4);
+    --eui-tooltip-bg: #374151;
+    --eui-tooltip-border: #4b5563;
+    --eui-tooltip-text: #f9fafb;
+    --eui-tooltip-title: #ffffff;
+    --eui-tooltip-muted: #e5e7eb;
+    --eui-tooltip-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
 
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);

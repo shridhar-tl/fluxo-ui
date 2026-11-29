@@ -13,6 +13,7 @@ import OnAnyElement from './OnAnyElement';
 import Placements from './Placements';
 import RichContent from './RichContent';
 import SetupSection from './SetupSection';
+import WithTitle from './WithTitle';
 
 
 
@@ -23,6 +24,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'basic-usage', title: 'Basic Usage', description: 'Simple string tooltip' },
     { id: 'placements', title: 'Placements', description: 'Positioning options' },
     { id: 'rich-content', title: 'Rich Content', description: 'JSX tooltip content' },
+    { id: 'with-title', title: 'Title & Delay', description: 'Heading, show delay, width' },
     { id: 'custom-timeout', title: 'Custom Timeout', description: 'Hide delay control' },
     { id: 'on-any-element', title: 'On Any Element', description: 'Tooltip on icons and spans' },
     { id: 'import', title: 'Import', description: 'Import statement' },
@@ -115,6 +117,11 @@ const TooltipPage: React.FC = () => {
                     Rich Content (JSX)
                 </h2>
                 <RichContent />
+            </section>
+
+            <section className="scroll-mt-8" id="with-title">
+                <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>Title &amp; Delay</h2>
+                <WithTitle />
             </section>
 
             <section className="scroll-mt-8" id="custom-timeout">

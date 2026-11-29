@@ -47,6 +47,8 @@
     }
 
     .eui-input-switch-label {
+        flex-shrink: 0;
+        white-space: nowrap;
         font-size: 0.875rem;
         color: var(--eui-text);
         transition: color 0.15s ease;
@@ -60,6 +62,8 @@
         @include btn-reset;
         position: relative;
         display: inline-flex;
+        flex-shrink: 0;
+        box-sizing: border-box;
         align-items: center;
         width: 2.75rem;
         height: 1.5rem;

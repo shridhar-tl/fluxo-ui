@@ -230,16 +230,17 @@ function Counter() {
 
 ### Charts & Gauges
 
-| Component         | Description                                                                                     |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| Progress Bar      | Determinate and indeterminate progress                                                          |
-| Countdown Timer   | Progress-aware countdown with circular, linear, segmented, and numeric variants                 |
-| Knob              | Circular value indicator with optional drag editing                                             |
-| Activity Gauge    | Concentric multi-series ring chart                                                              |
-| Sparkline         | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
-| Treemap           | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends     |
-| Waffle Chart      | Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend   |
-| Heatmap           | Matrix and calendar heatmaps with color scales, legends, summaries and selection                |
+| Component       | Description                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| Progress Bar    | Determinate and indeterminate progress                                                                     |
+| Countdown Timer | Progress-aware countdown with circular, linear, segmented, and numeric variants                            |
+| Knob            | Circular value indicator with optional drag editing                                                        |
+| Activity Gauge  | Concentric multi-series ring chart                                                                         |
+| Bar Chart       | Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend |
+| Sparkline       | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie            |
+| Treemap         | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends                |
+| Waffle Chart    | Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend              |
+| Heatmap         | Matrix and calendar heatmaps with color scales, legends, summaries and selection                           |
 
 ### Codes
 
@@ -375,6 +376,7 @@ function Counter() {
 | ----------------- | ---------------------------------------------- |
 | `useDebounce`     | Debounce value changes with configurable delay |
 | `useMobile`       | Detect mobile viewport with auto-resize        |
+| `useColorMode`    | Follow the system light / dark color mode      |
 | `useClickOutside` | Detect clicks outside a referenced element     |
 | `useKeyboard`     | Register global keyboard event handlers        |
 | `withFieldLabel`  | HOC to add label, error, hint to any input     |

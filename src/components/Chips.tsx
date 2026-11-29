@@ -1,8 +1,11 @@
-import classNames from 'classnames';
 import React, { forwardRef, KeyboardEvent, useEffect, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { TimesIcon } from '../assets/icons';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './Chips.scss';
 
@@ -43,7 +46,7 @@ export const Chips = forwardRef<HTMLDivElement, ChipsProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const [inputValue, setInputValue] = useState('');
         const [focusedChipIndex, setFocusedChipIndex] = useState(-1);

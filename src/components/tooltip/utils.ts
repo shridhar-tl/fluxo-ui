@@ -1,6 +1,7 @@
 import { PlacementCorners } from '../../types';
 
 const margin = 8;
+const arrowInset = 12;
 
 function computeRaw(
     placement: PlacementCorners,
@@ -71,7 +72,7 @@ export function computeTooltipPosition(
     targetRect: DOMRect,
     tooltipRect: DOMRect,
     preferredPlacement?: PlacementCorners
-): { top: number; left: number; placement: PlacementCorners } {
+): { top: number; left: number; placement: PlacementCorners; arrowOffset: number } {
     const preferred = preferredPlacement ?? 'auto';
     const placements = fallbackOrder[preferred] ?? fallbackOrder.auto;
 
@@ -87,5 +88,8 @@ export function computeTooltipPosition(
         }
     }
 
-    return { ...clampToViewport(finalPos, tooltipRect), placement: finalPlacement };
+    const clamped = clampToViewport(finalPos, tooltipRect);
+    const targetCenter = targetRect.left + targetRect.width / 2 - clamped.left;
+    const arrowOffset = Math.max(arrowInset, Math.min(targetCenter, tooltipRect.width - arrowInset));
+    return { ...clamped, placement: finalPlacement, arrowOffset };
 }

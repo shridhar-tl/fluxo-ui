@@ -1,8 +1,11 @@
-import classNames from 'classnames';
 import React, { forwardRef, ReactNode, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { useAutoResize } from '../hooks';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './TextArea.scss';
 
@@ -53,7 +56,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const isControlled = value !== undefined;
         const [internalValue, setInternalValue] = useState(value ?? '');

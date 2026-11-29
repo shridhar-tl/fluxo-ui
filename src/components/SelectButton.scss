@@ -2,6 +2,7 @@
 
 .eui-select-button {
     display: inline-flex;
+    isolation: isolate;
 
     &.eui-select-button-full {
         display: flex;

@@ -1,10 +1,11 @@
-import React, { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import cn from 'classnames';
 
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import '../eui-base.scss';
 import './treemap.scss';
+import { useStableId } from '../../hooks/useStableId';
 import { legendStops, paletteFor } from './treemap-colors';
 import { computeCells, goldenRatio, placeholderRects } from './treemap-layout';
 import { buildModels, createColorContext, resolveInfo } from './treemap-models';
@@ -128,7 +129,7 @@ const TreemapInner = <T,>(
     }: TreemapProps<T>,
     ref: React.ForwardedRef<HTMLDivElement>,
 ) => {
-    const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+    const uid = useStableId();
     const tooltipId = `eui-treemap-tip-${uid}`;
     const reducedMotion = useReducedMotion();
     const [plot, setPlot] = useState<HTMLDivElement | null>(null);

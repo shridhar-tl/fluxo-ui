@@ -1,7 +1,10 @@
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+
 import classNames from 'classnames';
-import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent } from '../types';
-import { generateId, getComponentClasses, getResolvedSize, splitBaseAndNativeProps, splitVisibleAndHiddenProps } from '../utils';
+import { getComponentClasses, getResolvedSize, splitBaseAndNativeProps, splitVisibleAndHiddenProps } from '../utils';
 import './eui-base.scss';
 import './Checkbox.scss';
 
@@ -35,7 +38,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
         const { visibleProps, hiddenInputProps } = splitVisibleAndHiddenProps(nativeProps);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || name || generatedId;
         const innerRef = useRef<HTMLInputElement | null>(null);
 

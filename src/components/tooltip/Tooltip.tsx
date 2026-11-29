@@ -1,11 +1,15 @@
 import React, { Children, cloneElement, isValidElement, useCallback, useEffect, useId, useRef } from 'react';
 import { PlacementCorners } from '../../types';
-import { hideTooltip, hideTooltipById, showTooltip } from './tooltip-api';
+import { hideTooltip, hideTooltipById, showTooltip, TooltipOptions } from './tooltip-api';
 
 interface TooltipProps {
     content: React.ReactNode | string;
+    title?: React.ReactNode;
     placement?: PlacementCorners;
     timeout?: number;
+    showDelay?: number;
+    maxWidth?: string;
+    className?: string;
     children: React.ReactElement;
     longPressMs?: number;
 }
@@ -17,86 +21,122 @@ const canHover = () => {
 
 export const Tooltip: React.FC<TooltipProps> = ({
     content,
+    title,
     placement = 'auto',
     timeout = 1500,
+    showDelay = 0,
+    maxWidth,
+    className,
     children,
     longPressMs = 500,
 }) => {
     const longPressTimerRef = useRef<number | null>(null);
+    const showTimerRef = useRef<number | null>(null);
     const wasLongPressRef = useRef(false);
     const generatedId = useId();
     const tooltipId = `eui-tooltip-${generatedId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
-    const clearLongPressTimer = useCallback(() => {
-        if (longPressTimerRef.current !== null) {
-            window.clearTimeout(longPressTimerRef.current);
-            longPressTimerRef.current = null;
+    const clearTimer = useCallback((timerRef: React.MutableRefObject<number | null>) => {
+        if (timerRef.current !== null) {
+            window.clearTimeout(timerRef.current);
+            timerRef.current = null;
         }
     }, []);
 
-    useEffect(() => () => hideTooltipById(tooltipId), [tooltipId]);
+    useEffect(
+        () => () => {
+            clearTimer(showTimerRef);
+            clearTimer(longPressTimerRef);
+            hideTooltipById(tooltipId);
+        },
+        [tooltipId, clearTimer],
+    );
+
+    const buildOptions = useCallback(
+        (overrides?: Partial<TooltipOptions>): TooltipOptions => ({ content, title, placement, timeout, maxWidth, className, id: tooltipId, ...overrides }),
+        [content, title, placement, timeout, maxWidth, className, tooltipId],
+    );
+
+    const open = useCallback(
+        (target: Element, delay: number) => {
+            clearTimer(showTimerRef);
+            if (delay <= 0) {
+                showTooltip(target, buildOptions());
+                return;
+            }
+            showTimerRef.current = window.setTimeout(() => {
+                showTimerRef.current = null;
+                if (target.isConnected) showTooltip(target, buildOptions());
+            }, delay);
+        },
+        [buildOptions, clearTimer],
+    );
 
     const handleMouseEnter = useCallback(
         (e: React.MouseEvent) => {
             if (!canHover()) return;
-            showTooltip(e, { content, placement, timeout, id: tooltipId });
+            open(e.currentTarget, showDelay);
         },
-        [content, placement, timeout, tooltipId],
+        [open, showDelay],
     );
 
     const handleMouseLeave = useCallback(() => {
         if (!canHover()) return;
+        clearTimer(showTimerRef);
         hideTooltip({ timeout });
-    }, [timeout]);
+    }, [timeout, clearTimer]);
 
     const handleFocus = useCallback(
         (e: React.FocusEvent) => {
-            const cloned = e as unknown as React.MouseEvent;
-            showTooltip(cloned, { content, placement, timeout, id: tooltipId });
+            if (e.target instanceof Element && e.target.matches(':focus-visible')) {
+                open(e.currentTarget, 0);
+            }
         },
-        [content, placement, timeout, tooltipId],
+        [open],
     );
 
     const handleBlur = useCallback(() => {
+        clearTimer(showTimerRef);
         hideTooltip({ timeout: 0 });
-    }, []);
+    }, [clearTimer]);
 
-    const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-        if (e.key === 'Escape') {
-            hideTooltip({ timeout: 0 });
-        }
-    }, []);
+    const handleKeyDown = useCallback(
+        (e: React.KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                clearTimer(showTimerRef);
+                hideTooltip({ timeout: 0 });
+            }
+        },
+        [clearTimer],
+    );
 
     const handlePointerDown = useCallback(
         (e: React.PointerEvent) => {
             if (e.pointerType === 'mouse') return;
             wasLongPressRef.current = false;
-            const cloned = e as unknown as React.MouseEvent;
+            const target = e.currentTarget;
             longPressTimerRef.current = window.setTimeout(() => {
                 wasLongPressRef.current = true;
-                showTooltip(cloned, { content, placement, timeout: 2500, id: tooltipId });
+                showTooltip(target, buildOptions({ timeout: 2500 }));
             }, longPressMs);
         },
-        [content, placement, longPressMs, tooltipId],
+        [buildOptions, longPressMs],
     );
 
     const handlePointerEnd = useCallback(() => {
-        clearLongPressTimer();
+        clearTimer(longPressTimerRef);
         if (wasLongPressRef.current) {
             window.setTimeout(() => hideTooltip({ timeout: 0 }), 1500);
         }
-    }, [clearLongPressTimer]);
+    }, [clearTimer]);
 
-    const handleClick = useCallback(
-        (e: React.MouseEvent) => {
-            if (wasLongPressRef.current) {
-                e.preventDefault();
-                e.stopPropagation();
-                wasLongPressRef.current = false;
-            }
-        },
-        [],
-    );
+    const handleClick = useCallback((e: React.MouseEvent) => {
+        if (wasLongPressRef.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            wasLongPressRef.current = false;
+        }
+    }, []);
 
     const child = Children.only(children);
     if (!isValidElement(child)) return child;
@@ -153,7 +193,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             childOnPointerCancel?.(e);
         },
         onPointerLeave: (e: React.PointerEvent) => {
-            clearLongPressTimer();
+            clearTimer(longPressTimerRef);
             childOnPointerLeave?.(e);
         },
         onClick: (e: React.MouseEvent) => {

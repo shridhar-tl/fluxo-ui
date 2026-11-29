@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { createPortal } from 'react-dom';
 
@@ -8,6 +8,7 @@ import { endOfMonth, startOfDay, startOfMonth, startOfYear } from 'date-fns';
 import { CalendarIcon, TimesIcon } from '../../assets/icons';
 import { useAnchoredPosition, type AnchoredPlacement } from '../../hooks/useAnchoredPosition';
 import { useViewport } from '../../hooks/useMobile';
+import { useStableId } from '../../hooks/useStableId';
 import { lockBodyScroll, unlockBodyScroll } from '../../utils/body-scroll-lock';
 import { pushLayer } from '../../utils/layer-stack';
 import { renderIcon } from '../../utils/render-icon';
@@ -123,7 +124,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
         const popoverRef = useRef<HTMLDivElement>(null);
         const { calculatePosition } = useAnchoredPosition();
         const { isCompact } = useViewport();
-        const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+        const uid = useStableId();
         const popoverId = `eui-dp-pop-${uid}`;
         const inputId = id ?? `eui-dp-input-${uid}`;
 

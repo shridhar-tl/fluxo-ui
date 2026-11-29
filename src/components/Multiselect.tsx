@@ -1,9 +1,12 @@
-import classNames from 'classnames';
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { ChevronDownIcon, TimesIcon } from '../assets/icons';
 import { useDebounce } from '../hooks';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent, ListItem, ListItemGroup } from '../types';
-import { filterItems, generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { filterItems, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import { Checkbox } from './Checkbox';
 import Icon from './Icon';
 import './eui-base.scss';
@@ -99,7 +102,7 @@ export const Multiselect = forwardRef<HTMLDivElement, MultiselectProps>(
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const listboxId = `${inputId}-listbox`;
         const [isOpen, setIsOpen] = useState(false);

@@ -179,6 +179,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/badge': () => import('./badge/BasicUsage'),
     '/components/chip': () => import('./chip/BasicUsage'),
     '/components/alert': () => import('./alert/BasicUsage'),
+    '/components/bar-chart': () => import('./bar-chart/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
     '/components/treemap': () => import('./treemap/BasicUsage'),
     '/components/waffle-chart': () => import('./waffle-chart/BasicUsage'),
@@ -494,6 +495,12 @@ const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     },
     { title: 'Knob', description: 'Circular value indicator with optional drag editing', path: '/components/knob', badge: 'New' },
     { title: 'Activity Gauge', description: 'Concentric multi-series ring chart', path: '/components/activity-gauge', badge: 'New' },
+    {
+        title: 'Bar Chart',
+        description: 'Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend',
+        path: '/components/bar-chart',
+        badge: 'New',
+    },
     {
         title: 'Sparkline',
         description: 'Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie',

@@ -2,10 +2,6 @@ import classNames from 'classnames';
 import { themes } from '../themes';
 import { BaseComponentProps } from '../types';
 
-export const generateId = () => {
-    return `ui-${Math.random().toString(36).substring(2, 9)}`;
-};
-
 const BASE_STYLE_PROP_KEYS = [
     'size',
     'theme',

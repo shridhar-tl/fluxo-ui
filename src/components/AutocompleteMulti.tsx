@@ -1,9 +1,12 @@
-import classNames from 'classnames';
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { TimesIcon } from '../assets/icons';
 import { useDebounce } from '../hooks';
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent, ListItem } from '../types';
-import { generateId, getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
+import { getComponentClasses, getComponentStyles, getResolvedSize, splitBaseAndNativeProps } from '../utils';
 import './eui-base.scss';
 import './AutocompleteMulti.scss';
 import { Checkbox } from './Checkbox';
@@ -71,7 +74,7 @@ export const AutocompleteMulti = forwardRef<HTMLDivElement, AutocompleteMultiPro
         ref,
     ) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
         const listboxId = `${inputId}-listbox`;
         const [isOpen, setIsOpen] = useState(false);

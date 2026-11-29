@@ -30,6 +30,7 @@ function Table({
     paginationProps,
     containerClassName,
     onRowClick,
+    rowClassName,
     bordered,
     striped,
     compact,
@@ -75,7 +76,7 @@ function Table({
     const sortedRows = useSortedData(rows, sortColumn?.field as string, sortAsc, totalRows === rows?.length);
 
     const isClientSidePagination = totalRows === rows?.length;
-    const paginatedRows = isClientSidePagination
+    const paginatedRows = isClientSidePagination && pagination !== false
         ? sortedRows.slice((activePage - 1) * count, activePage * count)
         : sortedRows;
 
@@ -142,7 +143,7 @@ function Table({
             <table className={tableClasses} {...accessibleNameProps}>
                 {caption && <caption id={captionId} className="eui-table-caption">{caption}</caption>}
                 <TableHeader columns={columns} sortColumn={sortColumn} sortAsc={sortAsc} onSort={handleSort} />
-                <TableBody columns={columns} rows={paginatedRows} noRowsMessage={noRowsMessage} onRowClick={onRowClick} keyField={keyField} />
+                <TableBody columns={columns} rows={paginatedRows} noRowsMessage={noRowsMessage} onRowClick={onRowClick} keyField={keyField} rowClassName={rowClassName} />
                 {pagination !== false && (
                     <TableFooter
                         colSpan={columns.length}
@@ -182,6 +183,7 @@ export type TableProps = {
     paginationProps?: TablePaginationOptions;
     containerClassName?: string;
     onRowClick?: (arg: { row: any; index: number; event: React.MouseEvent | React.KeyboardEvent }) => void;
+    rowClassName?: (row: any, index: number) => string | undefined;
     bordered?: boolean;
     striped?: boolean;
     compact?: boolean;

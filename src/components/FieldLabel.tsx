@@ -1,7 +1,10 @@
-import classNames from 'classnames';
 import React, { ReactNode, useEffect, useState } from 'react';
+
+import classNames from 'classnames';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps } from '../types';
-import { generateId } from '../utils';
+
 import './eui-base.scss';
 import './FieldLabel.scss';
 
@@ -66,7 +69,7 @@ export const FieldLabel: React.FC<FieldLabelProps> = ({
     className,
     disabled = false,
 }) => {
-    const [generatedId] = useState(() => generateId());
+    const generatedId = useStableId('ui');
     const fieldId = id || generatedId;
     const labelHtmlFor = htmlFor || fieldId;
     const errorId = error ? `${fieldId}-error` : undefined;

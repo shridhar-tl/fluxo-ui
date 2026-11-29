@@ -12,8 +12,10 @@ $sizes: (
 
 @each $name, $config in $sizes {
     .eui-menu-nav-#{$name} {
+        --eui-menu-nav-item-px: #{map.get($config, item-px)};
+
         .eui-menu-nav-item {
-            padding: map.get($config, item-py) map.get($config, item-px);
+            padding: map.get($config, item-py) var(--eui-menu-nav-item-px);
             font-size: map.get($config, font);
         }
 
@@ -109,13 +111,25 @@ $sizes: (
             align-items: center;
         }
 
-        .eui-menu-nav-header-slot {
+        .eui-menu-nav-header-slot,
+        .eui-menu-nav-footer-slot {
             flex-shrink: 0;
+            border: none;
         }
 
         .eui-menu-nav-footer-slot {
-            flex-shrink: 0;
             margin-left: auto;
+        }
+
+        .eui-menu-nav-item.eui-menu-nav-select-border-bottom {
+            &:hover:not(.eui-menu-nav-item-disabled) {
+                background-color: transparent;
+            }
+
+            &:hover:not(.eui-menu-nav-item-disabled):not(.eui-menu-nav-item-selected)::after {
+                transform: scaleX(1);
+                background-color: var(--eui-border);
+            }
         }
     }
 
@@ -187,6 +201,10 @@ $sizes: (
     .eui-menu-nav-glow-indicator {
         transition: opacity 0.16s ease;
     }
+
+    .eui-menu-nav-item.eui-menu-nav-select-border-bottom::after {
+        transition: none;
+    }
 }
 
 .eui-menu-nav-body {
@@ -220,7 +238,8 @@ $sizes: (
     text-decoration: none;
     color: var(--eui-text-muted);
     border-radius: var(--eui-radius-sm);
-    transition: all 0.15s ease;
+    box-sizing: border-box;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     white-space: nowrap;
     position: relative;
 
@@ -250,11 +269,6 @@ $sizes: (
             border-radius: 0;
             padding-left: calc(0.75rem - 3px);
             background-color: var(--eui-primary-subtle);
-        }
-
-        &.eui-menu-nav-select-border-bottom {
-            border-bottom: 2px solid var(--eui-primary);
-            border-radius: 0;
         }
 
         &.eui-menu-nav-select-background {
@@ -298,11 +312,24 @@ $sizes: (
     &.eui-menu-nav-item-child-selected {
         color: var(--eui-primary);
         font-weight: 500;
+    }
 
-        &.eui-menu-nav-select-border-bottom {
-            border-bottom: 2px solid var(--eui-primary);
-            border-radius: 0;
-        }
+    &.eui-menu-nav-select-border-bottom::after {
+        content: '';
+        position: absolute;
+        left: var(--eui-menu-nav-item-px, 0.75rem);
+        right: var(--eui-menu-nav-item-px, 0.75rem);
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+        background-color: var(--eui-primary);
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+    }
+
+    &.eui-menu-nav-item-selected.eui-menu-nav-select-border-bottom::after,
+    &.eui-menu-nav-item-child-selected.eui-menu-nav-select-border-bottom::after {
+        transform: scaleX(1);
     }
 
     // Depth indentation

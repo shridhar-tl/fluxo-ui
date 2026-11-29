@@ -1,6 +1,9 @@
-import classNames from 'classnames';
 import React from 'react';
-import { ChevronDownIcon, ChevronUpIcon, SortIcon } from '../../assets/icons';
+
+import classNames from 'classnames';
+
+import { ChevronDownIcon, ChevronUpIcon, InfoIcon, SortIcon } from '../../assets/icons';
+import { useStableId } from '../../hooks/useStableId';
 import Tooltip from '../tooltip/Tooltip';
 import { Column } from './table-types';
 
@@ -32,57 +35,76 @@ const SortIndicator: React.FC<{ ariaSort: 'ascending' | 'descending' | 'none' }>
     </span>
 );
 
-const TableHeader = ({ columns, sortColumn, sortAsc, onSort }: TableHeaderProps) => (
-    <thead className="eui-table-header">
-        <tr>
-            {columns.map((col, index) => {
-                const isSorted = !!col.sortable && sortColumn?.field === col.field;
-                const ariaSort: 'ascending' | 'descending' | 'none' = isSorted
-                    ? (sortAsc ? 'ascending' : 'descending')
-                    : 'none';
-                const headerInner = col.sortable ? (
-                    <button
-                        type="button"
-                        className="eui-table-th-sort-btn"
-                        onClick={() => onSort?.(col)}
-                        aria-label={`Sort by ${col.title}${isSorted ? (sortAsc ? ', currently ascending' : ', currently descending') : ''}`}
-                    >
-                        <span>{col.title}</span>
-                        <SortIndicator ariaSort={ariaSort} />
-                        {isSorted && (
-                            <span className="eui-visually-hidden">{sortAsc ? '(sorted ascending)' : '(sorted descending)'}</span>
-                        )}
-                    </button>
-                ) : (
-                    <span>{col.title}</span>
-                );
-                const wrappedHeader = col.helpText ? (
-                    <Tooltip content={col.helpText}>
-                        <span>{headerInner}</span>
-                    </Tooltip>
-                ) : (
-                    headerInner
-                );
-                return (
-                    <th
-                        key={index}
-                        scope="col"
-                        aria-sort={col.sortable ? ariaSort : undefined}
-                        className={classNames(
-                            {
-                                'eui-table-th-sortable': col.sortable,
-                                'eui-table-th-sorted': isSorted,
-                                ...hideColClass(col.hideBelow),
-                            },
-                            col.headerClassName
-                        )}
-                    >
-                        {wrappedHeader}
-                    </th>
-                );
-            })}
-        </tr>
-    </thead>
+const HelpIndicator = () => (
+    <span className="eui-table-th-help" aria-hidden="true">
+        <InfoIcon />
+    </span>
 );
+
+const TableHeader = ({ columns, sortColumn, sortAsc, onSort }: TableHeaderProps) => {
+    const idPrefix = useStableId();
+    return (
+        <thead className="eui-table-header">
+            <tr>
+                {columns.map((col, index) => {
+                    const isSorted = !!col.sortable && sortColumn?.field === col.field;
+                    const ariaSort: 'ascending' | 'descending' | 'none' = isSorted ? (sortAsc ? 'ascending' : 'descending') : 'none';
+                    const hasHelp = col.helpText !== undefined && col.helpText !== null && col.helpText !== '';
+                    const helpId = hasHelp ? `eui-table-help-${idPrefix}-${index}` : undefined;
+                    const headerInner = col.sortable ? (
+                        <button
+                            type="button"
+                            className="eui-table-th-sort-btn"
+                            onClick={() => onSort?.(col)}
+                            aria-label={`Sort by ${col.title}${isSorted ? (sortAsc ? ', currently ascending' : ', currently descending') : ''}`}
+                            aria-describedby={helpId}
+                        >
+                            <span>{col.title}</span>
+                            {hasHelp && <HelpIndicator />}
+                            <SortIndicator ariaSort={ariaSort} />
+                            {isSorted && <span className="eui-visually-hidden">{sortAsc ? '(sorted ascending)' : '(sorted descending)'}</span>}
+                        </button>
+                    ) : hasHelp ? (
+                        <span className="eui-table-th-label" tabIndex={0} aria-describedby={helpId}>
+                            <span>{col.title}</span>
+                            <HelpIndicator />
+                        </span>
+                    ) : (
+                        <span>{col.title}</span>
+                    );
+                    return (
+                        <th
+                            key={index}
+                            scope="col"
+                            aria-sort={col.sortable ? ariaSort : undefined}
+                            className={classNames(
+                                {
+                                    'eui-table-th-sortable': col.sortable,
+                                    'eui-table-th-sorted': isSorted,
+                                    'eui-table-th-with-help': hasHelp,
+                                    ...hideColClass(col.hideBelow),
+                                },
+                                col.headerClassName,
+                            )}
+                        >
+                            {hasHelp ? (
+                                <>
+                                    <Tooltip title={col.title} content={col.helpText} placement="bottomRight" showDelay={150} timeout={150}>
+                                        <span className="eui-table-th-content">{headerInner}</span>
+                                    </Tooltip>
+                                    <span id={helpId} className="eui-visually-hidden">
+                                        {col.helpText}
+                                    </span>
+                                </>
+                            ) : (
+                                headerInner
+                            )}
+                        </th>
+                    );
+                })}
+            </tr>
+        </thead>
+    );
+};
 
 export default TableHeader;

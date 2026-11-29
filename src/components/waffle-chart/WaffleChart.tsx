@@ -1,9 +1,10 @@
-import React, { forwardRef, useCallback, useId, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 
 import cn from 'classnames';
 
 import '../eui-base.scss';
 import './waffle-chart.scss';
+import { useStableId } from '../../hooks/useStableId';
 import { useWaffleInteraction } from './use-waffle-interaction';
 import {
     computeLayout,
@@ -101,7 +102,7 @@ const WaffleChart = forwardRef<HTMLDivElement, WaffleChartProps>(
         },
         ref,
     ) => {
-        const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+        const uid = useStableId();
         const tooltipId = `eui-waffle-tip-${uid}`;
         const titleId = `eui-waffle-title-${uid}`;
         const rootRef = useRef<HTMLDivElement | null>(null);

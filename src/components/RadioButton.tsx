@@ -1,7 +1,10 @@
-import classNames from 'classnames';
 import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
+import { useStableId } from '../hooks/useStableId';
 import { BaseComponentProps, ComponentEvent, ListItem } from '../types';
-import { generateId, getComponentClasses, splitBaseAndNativeProps, splitVisibleAndHiddenProps } from '../utils';
+import { getComponentClasses, splitBaseAndNativeProps, splitVisibleAndHiddenProps } from '../utils';
 import './eui-base.scss';
 import './RadioButton.scss';
 
@@ -19,7 +22,7 @@ export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
     ({ checked = false, onChange, label, value, required = false, id, disabled = false, className, name, args, tabIndex, ...rest }, ref) => {
         const { styleProps: baseProps, nativeProps } = splitBaseAndNativeProps(rest);
         const { visibleProps, hiddenInputProps } = splitVisibleAndHiddenProps(nativeProps);
-        const [generatedId] = useState(() => generateId());
+        const generatedId = useStableId('ui');
         const inputId = id || generatedId;
 
         const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

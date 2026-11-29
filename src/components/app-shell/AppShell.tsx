@@ -1,7 +1,8 @@
-import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import cn from 'classnames';
 
+import { useStableId } from '../../hooks/useStableId';
 import { lockBodyScroll, unlockBodyScroll } from '../../utils/body-scroll-lock';
 import '../eui-base.scss';
 import './AppShell.scss';
@@ -79,7 +80,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
         },
         ref,
     ) => {
-        const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+        const uid = useStableId();
         const sidebarId = `eui-shell-sidebar-${uid}`;
         const mainId = mainIdProp ?? `eui-shell-main-${uid}`;
         const rootRef = useRef<HTMLDivElement | null>(null);
