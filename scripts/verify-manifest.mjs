@@ -175,8 +175,8 @@ async function main() {
     !!ganttChart && ganttChart.dependencies.components.includes('splitter')
   );
   check(
-    'gantt-chart category is Charts & Boards',
-    !!ganttChart && ganttChart.category === 'Charts & Boards'
+    'gantt-chart category is Boards & Timelines',
+    !!ganttChart && ganttChart.category === 'Boards & Timelines'
   );
 
   const reportBuilder = byId.get('report-builder');

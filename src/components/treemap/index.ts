@@ -1,0 +1,23 @@
+export { Treemap } from './Treemap';
+export type {
+    TreemapAppearance,
+    TreemapCategoricalScheme,
+    TreemapCellRenderContext,
+    TreemapColorMode,
+    TreemapColorScale,
+    TreemapColorScheme,
+    TreemapDisplay,
+    TreemapDivergingScheme,
+    TreemapLabelPosition,
+    TreemapLayout,
+    TreemapLegendPosition,
+    TreemapNode,
+    TreemapNodeInfo,
+    TreemapNodeKind,
+    TreemapProps,
+    TreemapRect,
+    TreemapSelectionMode,
+    TreemapSequentialScheme,
+    TreemapSize,
+    TreemapSort,
+} from './treemap-types';

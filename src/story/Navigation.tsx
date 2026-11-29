@@ -115,19 +115,26 @@ const navSections: NavSection[] = [
         ],
     },
     {
-        title: 'Charts & Boards',
-        key: 'charts-boards',
+        title: 'Boards & Timelines',
+        key: 'boards-timelines',
         items: [
             { label: 'Gantt Chart', path: '/components/gantt-chart' },
             { label: 'Kanban Board', path: '/components/kanban-board' },
             { label: 'Flow Designer', path: '/components/flow-designer' },
             { label: 'Resource Timeline', path: '/components/resource-timeline' },
             { label: 'Timeline', path: '/components/timeline' },
+        ],
+    },
+    {
+        title: 'Charts & Gauges',
+        key: 'charts-gauges',
+        items: [
             { label: 'Progress Bar', path: '/components/progress-bar' },
             { label: 'Countdown Timer', path: '/components/countdown-timer' },
             { label: 'Knob', path: '/components/knob' },
             { label: 'Activity Gauge', path: '/components/activity-gauge' },
             { label: 'Sparkline', path: '/components/sparkline' },
+            { label: 'Treemap', path: '/components/treemap' },
             { label: 'Heatmap', path: '/components/heatmap' },
         ],
     },

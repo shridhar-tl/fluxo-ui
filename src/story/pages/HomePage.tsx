@@ -32,6 +32,7 @@ const largeComponents = new Set([
     'Stepper',
     'Kanban Board',
     'Flow Designer',
+    'Treemap',
     'Diff Viewer',
     'Docked Layout',
     'PDF Toolkit',
@@ -179,6 +180,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/chip': () => import('./chip/BasicUsage'),
     '/components/alert': () => import('./alert/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
+    '/components/treemap': () => import('./treemap/BasicUsage'),
     '/components/heatmap': () => import('./heatmap/BasicUsage'),
     '/components/date-picker': () => import('./date-picker/BasicUsage'),
     '/components/app-shell': () => import('./app-shell/BasicUsage'),
@@ -468,7 +470,7 @@ const editorComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     },
 ];
 
-const chartBoardComponents: Omit<ComponentCardProps, 'isDark'>[] = [
+const boardComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     { title: 'Gantt Chart', description: 'Project timeline and task visualization', path: '/components/gantt-chart' },
     { title: 'Kanban Board', description: 'Drag-and-drop task board with columns', path: '/components/kanban-board' },
     {
@@ -479,6 +481,9 @@ const chartBoardComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     },
     { title: 'Resource Timeline', description: 'Day-based scheduler with rows per resource, drag to reschedule and reassign', path: '/components/resource-timeline' },
     { title: 'Timeline', description: 'Vertical/horizontal event sequence', path: '/components/timeline' },
+];
+
+const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     { title: 'Progress Bar', description: 'Determinate and indeterminate progress', path: '/components/progress-bar' },
     {
         title: 'Countdown Timer',
@@ -492,6 +497,12 @@ const chartBoardComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Sparkline',
         description: 'Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie',
         path: '/components/sparkline',
+        badge: 'New',
+    },
+    {
+        title: 'Treemap',
+        description: 'Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends',
+        path: '/components/treemap',
         badge: 'New',
     },
     {
@@ -879,9 +890,15 @@ const HomePage: React.FC = () => {
                         isDark={isDark}
                     />
                     <CategorySection
-                        title="Charts & Boards"
+                        title="Boards & Timelines"
                         icon="&#9646;"
-                        items={chartBoardComponents.map((i) => ({ ...i, isDark }))}
+                        items={boardComponents.map((i) => ({ ...i, isDark }))}
+                        isDark={isDark}
+                    />
+                    <CategorySection
+                        title="Charts & Gauges"
+                        icon="&#9636;"
+                        items={chartGaugeComponents.map((i) => ({ ...i, isDark }))}
                         isDark={isDark}
                     />
                     <CategorySection title="Codes" icon="&#9647;" items={codeComponents.map((i) => ({ ...i, isDark }))} isDark={isDark} />

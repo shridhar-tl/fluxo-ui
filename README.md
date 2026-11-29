@@ -218,20 +218,26 @@ function Counter() {
 | JSON Editor     | Interactive JSON viewer and editor                                                            |
 | Diff Viewer     | High-performance text diff with unified, split, inline variants and large-file virtualization |
 
-### Charts & Boards
+### Boards & Timelines
+
+| Component         | Description                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| Gantt Chart       | Project timeline and task visualization                                              |
+| Kanban Board      | Drag-and-drop task board with columns                                                |
+| Flow Designer     | Visual builder for workflows and chatbot flows with free canvas and pipeline layouts |
+| Resource Timeline | Day-based scheduler with rows per resource, drag to reschedule and reassign          |
+| Timeline          | Vertical/horizontal event sequence                                                   |
+
+### Charts & Gauges
 
 | Component         | Description                                                                                     |
 | ----------------- | ----------------------------------------------------------------------------------------------- |
-| Gantt Chart       | Project timeline and task visualization                                                         |
-| Kanban Board      | Drag-and-drop task board with columns                                                           |
-| Flow Designer     | Visual builder for workflows and chatbot flows with free canvas and pipeline layouts            |
-| Resource Timeline | Day-based scheduler with rows per resource, drag to reschedule and reassign                     |
-| Timeline          | Vertical/horizontal event sequence                                                              |
 | Progress Bar      | Determinate and indeterminate progress                                                          |
 | Countdown Timer   | Progress-aware countdown with circular, linear, segmented, and numeric variants                 |
 | Knob              | Circular value indicator with optional drag editing                                             |
 | Activity Gauge    | Concentric multi-series ring chart                                                              |
 | Sparkline         | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
+| Treemap           | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends     |
 | Heatmap           | Matrix and calendar heatmaps with color scales, legends, summaries and selection                |
 
 ### Codes

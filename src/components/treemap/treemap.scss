@@ -1,0 +1,655 @@
+@use '../eui-vars' as *;
+
+.eui-treemap {
+    --eui-treemap-radius: 0px;
+    --eui-treemap-duration: 450ms;
+    --eui-treemap-header: 24px;
+    --eui-treemap-font: 0.8125rem;
+    --eui-treemap-value-font: 0.75rem;
+    --eui-treemap-pad: 0.375rem 0.5rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-family: var(--eui-font-family);
+    color: var(--eui-text);
+
+    &.eui-treemap-sm {
+        --eui-treemap-font: 0.75rem;
+        --eui-treemap-value-font: 0.6875rem;
+        --eui-treemap-pad: 0.25rem 0.375rem;
+    }
+
+    &.eui-treemap-lg {
+        --eui-treemap-font: 0.9375rem;
+        --eui-treemap-value-font: 0.8125rem;
+        --eui-treemap-pad: 0.5rem 0.75rem;
+    }
+}
+
+.eui-treemap-body {
+    display: flex;
+    gap: 0.75rem;
+    min-width: 0;
+
+    .eui-treemap-legend-at-right & {
+        @media (max-width: $bp-sm) {
+            flex-direction: column;
+        }
+    }
+}
+
+.eui-treemap-plot {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 60px;
+    overflow: hidden;
+    border-radius: var(--eui-treemap-radius);
+    background-color: var(--eui-bg);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus {
+        outline: none;
+    }
+}
+
+.eui-treemap-cell {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: var(--eui-treemap-radius);
+    background-color: var(--eui-treemap-cell);
+    color: var(--eui-treemap-cell-text);
+    outline: none;
+    transition:
+        opacity 0.18s ease,
+        filter 0.18s ease,
+        box-shadow 0.18s ease;
+
+    &.eui-treemap-clickable {
+        cursor: pointer;
+    }
+
+    &.eui-treemap-leaf.eui-treemap-clickable:hover,
+    &.eui-treemap-leaf.eui-treemap-hovered {
+        filter: brightness(1.08) saturate(1.05);
+    }
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    &.eui-treemap-selected::after {
+        box-shadow:
+            inset 0 0 0 2px var(--eui-bg),
+            inset 0 0 0 4px var(--eui-text),
+            inset 0 0 0 5px var(--eui-bg);
+    }
+
+    &:focus-visible {
+        z-index: 3;
+    }
+
+    &:focus-visible::before {
+        z-index: 2;
+        box-shadow:
+            inset 0 0 0 3px var(--eui-primary),
+            inset 0 0 0 5px var(--eui-bg);
+    }
+
+    &.eui-treemap-selected:focus-visible::before {
+        inset: 5px;
+        border-radius: max(0px, calc(var(--eui-treemap-radius) - 5px));
+    }
+
+    &.eui-treemap-dimmed {
+        opacity: 0.45;
+    }
+
+    &.eui-treemap-disabled {
+        cursor: not-allowed;
+        filter: grayscale(0.7);
+        opacity: 0.6;
+    }
+
+    &.eui-treemap-tiny {
+        border-radius: min(var(--eui-treemap-radius), 2px);
+    }
+}
+
+.eui-treemap-check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 999px;
+    background-color: var(--eui-text);
+    color: var(--eui-bg);
+    box-shadow: 0 0 0 2px var(--eui-bg);
+    pointer-events: none;
+
+    svg {
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+
+    [dir='rtl'] & {
+        right: auto;
+        left: 6px;
+    }
+}
+
+.eui-treemap-group > .eui-treemap-check {
+    top: calc((var(--eui-treemap-header) - 1.125rem) / 2);
+}
+
+.eui-treemap-group {
+    background-color: color-mix(in srgb, var(--eui-treemap-cell) 16%, var(--eui-bg));
+    color: var(--eui-text);
+
+    &.eui-treemap-level-2,
+    &.eui-treemap-level-3,
+    &.eui-treemap-level-4,
+    &.eui-treemap-level-5,
+    &.eui-treemap-level-6 {
+        background-color: color-mix(in srgb, var(--eui-treemap-cell) 22%, var(--eui-bg));
+    }
+
+    &.eui-treemap-drillable:hover .eui-treemap-header,
+    &.eui-treemap-hovered .eui-treemap-header {
+        background-color: color-mix(in srgb, var(--eui-treemap-cell) 26%, transparent);
+    }
+}
+
+.eui-treemap-header {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    height: var(--eui-treemap-header);
+    padding: 0 0.5rem;
+    font-size: var(--eui-treemap-font);
+    font-weight: 600;
+    line-height: 1;
+    border-radius: var(--eui-treemap-radius) var(--eui-treemap-radius) 0 0;
+    transition: background-color 0.15s ease;
+
+    .eui-treemap-label {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .eui-treemap-value {
+        flex: 0 0 auto;
+        color: var(--eui-text);
+        font-weight: 500;
+        font-size: var(--eui-treemap-value-font);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.eui-treemap-header-icon {
+    flex: 0 0 auto;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--eui-text-muted);
+
+    [dir='rtl'] & {
+        transform: scaleX(-1);
+    }
+}
+
+.eui-treemap-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: var(--eui-treemap-pad);
+    font-size: var(--eui-treemap-font);
+    line-height: 1.25;
+    pointer-events: none;
+
+    &.eui-treemap-content-center {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    &.eui-treemap-content-bottom-left {
+        justify-content: flex-end;
+    }
+
+    .eui-treemap-label {
+        display: -webkit-box;
+        max-width: 100%;
+        overflow: hidden;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .eui-treemap-value {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.86em;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.eui-treemap-other .eui-treemap-content .eui-treemap-label {
+    font-style: italic;
+}
+
+.eui-treemap-remainder {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(-45deg, var(--eui-border-subtle) 0 6px, transparent 6px 12px);
+    box-shadow: inset 0 0 0 1px var(--eui-border-subtle);
+    cursor: default;
+}
+
+.eui-treemap-bordered {
+    .eui-treemap-plot {
+        border: 1px solid var(--eui-border);
+    }
+
+    .eui-treemap-leaf:not(.eui-treemap-remainder) {
+        box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--eui-bg) 85%, transparent);
+    }
+
+    .eui-treemap-group {
+        box-shadow: inset 0 0 0 1.5px var(--eui-bg);
+    }
+}
+
+.eui-treemap-rounded {
+    .eui-treemap-leaf:not(.eui-treemap-remainder) {
+        box-shadow: 0 1px 2px color-mix(in srgb, var(--eui-text) 12%, transparent);
+    }
+}
+
+.eui-treemap-gradient {
+    .eui-treemap-leaf:not(.eui-treemap-remainder) {
+        background-image: linear-gradient(
+            145deg,
+            var(--eui-treemap-cell) 0%,
+            var(--eui-treemap-cell) 50%,
+            oklch(from var(--eui-treemap-cell) calc(l - 0.12) c h) 100%
+        );
+    }
+}
+
+.eui-treemap-outline {
+    .eui-treemap-leaf:not(.eui-treemap-remainder) {
+        background-color: color-mix(in srgb, var(--eui-treemap-cell) 14%, var(--eui-bg));
+        box-shadow: inset 0 0 0 1.5px var(--eui-treemap-cell);
+    }
+
+    .eui-treemap-leaf.eui-treemap-clickable:hover,
+    .eui-treemap-leaf.eui-treemap-hovered {
+        filter: none;
+        background-color: color-mix(in srgb, var(--eui-treemap-cell) 24%, var(--eui-bg));
+    }
+
+    .eui-treemap-group {
+        background-color: transparent;
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-treemap-cell) 45%, transparent);
+    }
+}
+
+.eui-treemap-glass {
+    .eui-treemap-plot {
+        background-image:
+            radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--eui-primary) 18%, transparent), transparent 55%),
+            radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--eui-primary) 12%, transparent), transparent 50%);
+        background-color: var(--eui-bg-subtle);
+    }
+
+    .eui-treemap-leaf:not(.eui-treemap-remainder) {
+        background-color: color-mix(in srgb, var(--eui-treemap-cell) 30%, color-mix(in srgb, var(--eui-bg) 70%, transparent));
+        box-shadow:
+            inset 0 1px 0 color-mix(in srgb, var(--eui-bg) 45%, transparent),
+            inset 0 0 0 1px color-mix(in srgb, var(--eui-treemap-cell) 50%, transparent);
+        backdrop-filter: blur(8px) saturate(1.3);
+        -webkit-backdrop-filter: blur(8px) saturate(1.3);
+    }
+
+    .eui-treemap-group {
+        background-color: color-mix(in srgb, var(--eui-treemap-cell) 10%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-treemap-cell) 30%, transparent);
+    }
+}
+
+.eui-treemap-animate {
+    .eui-treemap-cell {
+        transition:
+            transform var(--eui-treemap-duration) cubic-bezier(0.22, 1, 0.36, 1),
+            width var(--eui-treemap-duration) cubic-bezier(0.22, 1, 0.36, 1),
+            height var(--eui-treemap-duration) cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.18s ease,
+            filter 0.18s ease,
+            box-shadow 0.18s ease;
+        animation: euiTreemapEnter var(--eui-treemap-duration) ease-out both;
+    }
+}
+
+.eui-treemap-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    border-radius: var(--eui-treemap-radius);
+    background: linear-gradient(90deg, var(--eui-border-subtle) 0%, var(--eui-bg-subtle) 50%, var(--eui-border-subtle) 100%);
+    background-size: 200% 100%;
+    animation: euiTreemapShimmer 1.4s ease-in-out infinite;
+}
+
+.eui-treemap-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    color: var(--eui-text-muted);
+    font-size: 0.875rem;
+    border: 1px dashed var(--eui-border);
+    border-radius: var(--eui-treemap-radius);
+    background-color: var(--eui-bg-subtle);
+}
+
+.eui-treemap-trail {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+
+    .eui-treemap-breadcrumb {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.eui-treemap-back {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--eui-radius-md);
+    background: transparent;
+    color: var(--eui-text);
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+
+    svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    &:hover:not(:disabled) {
+        background-color: var(--eui-bg-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--eui-primary);
+        outline-offset: 1px;
+    }
+
+    &:disabled {
+        color: var(--eui-text-disabled);
+        cursor: not-allowed;
+    }
+
+    [dir='rtl'] & svg {
+        transform: scaleX(-1);
+    }
+}
+
+.eui-treemap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--eui-text-muted);
+
+    &.eui-treemap-legend-right {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: 12rem;
+
+        @media (max-width: $bp-sm) {
+            max-width: none;
+            flex-direction: row;
+        }
+    }
+}
+
+.eui-treemap-legend-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .eui-treemap-legend-right & {
+        flex-direction: column;
+
+        @media (max-width: $bp-sm) {
+            flex-direction: row;
+        }
+    }
+}
+
+.eui-treemap-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+    color: var(--eui-text);
+    transition: opacity 0.15s ease;
+
+    &.eui-treemap-legend-item-dim {
+        opacity: 0.45;
+    }
+}
+
+.eui-treemap-legend-swatch {
+    flex: 0 0 auto;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0.1875rem;
+}
+
+.eui-treemap-legend-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.eui-treemap-legend-scale {
+    display: grid;
+    grid-template-columns: minmax(8rem, 16rem);
+    gap: 0.25rem;
+
+    .eui-treemap-legend-right & {
+        grid-template-columns: auto auto;
+        grid-template-rows: auto 1fr;
+        column-gap: 0.5rem;
+        height: 100%;
+        min-height: 8rem;
+
+        .eui-treemap-legend-title {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: $bp-sm) {
+            grid-template-columns: minmax(8rem, 16rem);
+            grid-template-rows: none;
+            min-height: 0;
+        }
+    }
+}
+
+.eui-treemap-legend-title {
+    color: var(--eui-text);
+    font-weight: 600;
+}
+
+.eui-treemap-legend-gradient {
+    display: block;
+    height: 0.625rem;
+    border-radius: 999px;
+
+    .eui-treemap-legend-right & {
+        width: 0.625rem;
+        height: auto;
+        min-height: 6rem;
+
+        @media (max-width: $bp-sm) {
+            width: auto;
+            height: 0.625rem;
+            min-height: 0;
+        }
+    }
+}
+
+.eui-treemap-legend-ticks {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-variant-numeric: tabular-nums;
+
+    .eui-treemap-legend-right & {
+        flex-direction: column;
+
+        @media (max-width: $bp-sm) {
+            flex-direction: row;
+        }
+    }
+}
+
+.eui-treemap-tooltip {
+    position: absolute;
+    z-index: 10050;
+    min-width: 9rem;
+    max-width: min(18rem, calc(100vw - 16px));
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--eui-radius-md);
+    background-color: var(--eui-text);
+    color: var(--eui-bg);
+    font-family: var(--eui-font-family);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    box-shadow: var(--eui-shadow);
+    pointer-events: none;
+}
+
+.eui-treemap-tooltip-path {
+    margin-bottom: 0.125rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.75;
+}
+
+.eui-treemap-tooltip-title {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.eui-treemap-tooltip-swatch {
+    flex: 0 0 auto;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.125rem;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--eui-bg) 40%, transparent);
+}
+
+.eui-treemap-tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    strong {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.eui-treemap-tooltip-hint {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--eui-bg) 25%, transparent);
+    opacity: 0.8;
+}
+
+@keyframes euiTreemapEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes euiTreemapShimmer {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eui-treemap-cell,
+    .eui-treemap-animate .eui-treemap-cell {
+        transition: none;
+        animation: none;
+    }
+
+    .eui-treemap-placeholder {
+        animation: none;
+    }
+}

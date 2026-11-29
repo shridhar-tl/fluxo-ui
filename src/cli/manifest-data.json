@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-29T08:01:00.021Z",
+  "generatedAt": "2026-11-29T08:59:53.917Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -75,7 +75,7 @@
         "ActivityGauge.tsx",
         "index.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Charts & Gauges",
       "label": "Activity Gauge",
       "description": "",
       "private": false,
@@ -1020,7 +1020,7 @@
         "CountdownTimer.tsx",
         "index.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Charts & Gauges",
       "label": "Countdown Timer",
       "description": "",
       "private": false,
@@ -1641,7 +1641,7 @@
         "useFlowKeyboard.ts",
         "useFlowMenuItems.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Boards & Timelines",
       "label": "Flow Designer",
       "description": "",
       "private": false,
@@ -1694,7 +1694,7 @@
         "gantt-utils.ts",
         "index.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Boards & Timelines",
       "label": "Gantt Chart",
       "description": "",
       "private": false,
@@ -1736,7 +1736,7 @@
         "heatmap-types.ts",
         "index.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Charts & Gauges",
       "label": "Heatmap",
       "description": "",
       "private": false,
@@ -1986,7 +1986,7 @@
         "kanban-types.ts",
         "kanban-utils.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Boards & Timelines",
       "label": "Kanban Board",
       "description": "",
       "private": false,
@@ -2015,7 +2015,7 @@
         "Knob.tsx",
         "index.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Charts & Gauges",
       "label": "Knob",
       "description": "",
       "private": false,
@@ -2802,7 +2802,7 @@
         "ProgressBar.scss",
         "ProgressBar.tsx"
       ],
-      "category": "Charts & Boards",
+      "category": "Charts & Gauges",
       "label": "Progress Bar",
       "description": "",
       "private": false,
@@ -3193,7 +3193,7 @@
         "resource-timeline-types.ts",
         "resource-timeline-utils.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Boards & Timelines",
       "label": "Resource Timeline",
       "description": "",
       "private": false,
@@ -3446,7 +3446,7 @@
         "sparkline-geometry.ts",
         "sparkline-types.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Charts & Gauges",
       "label": "Sparkline",
       "description": "",
       "private": false,
@@ -3888,7 +3888,7 @@
         "TimelineItem.tsx",
         "index.ts"
       ],
-      "category": "Charts & Boards",
+      "category": "Boards & Timelines",
       "label": "Timeline",
       "description": "",
       "private": false,
@@ -4151,6 +4151,51 @@
         "external": [
           "classnames",
           "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "treemap",
+      "name": "Treemap",
+      "kind": "directory",
+      "sourcePath": "components/treemap",
+      "entryFile": "components/treemap/index.ts",
+      "files": [
+        "Treemap.tsx",
+        "TreemapBreadcrumb.tsx",
+        "TreemapCell.tsx",
+        "TreemapLegend.tsx",
+        "TreemapTooltip.tsx",
+        "index.ts",
+        "treemap-colors.ts",
+        "treemap-layout.ts",
+        "treemap-models.ts",
+        "treemap-navigation.ts",
+        "treemap-types.ts",
+        "treemap-utils.ts",
+        "treemap.scss",
+        "use-treemap-size.ts"
+      ],
+      "category": "Charts & Gauges",
+      "label": "Treemap",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [
+          "breadcrumb"
+        ],
+        "hooks": [
+          "useReducedMotion"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
         ],
         "optionalPeers": []
       }
