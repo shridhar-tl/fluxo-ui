@@ -1334,6 +1334,57 @@
       }
     },
     {
+      "id": "donut-chart",
+      "name": "DonutChart",
+      "kind": "directory",
+      "sourcePath": "components/donut-chart",
+      "entryFile": "components/donut-chart/index.ts",
+      "files": [
+        "DonutChart.tsx",
+        "DonutChartCenter.tsx",
+        "DonutChartDataTable.tsx",
+        "DonutChartDefs.tsx",
+        "DonutChartLabels.tsx",
+        "DonutChartLegend.tsx",
+        "DonutChartSkeleton.tsx",
+        "DonutChartSlices.tsx",
+        "DonutChartTooltip.tsx",
+        "DonutChartTooltipContent.tsx",
+        "donut-chart-colors.ts",
+        "donut-chart-data.ts",
+        "donut-chart-format.ts",
+        "donut-chart-geometry.ts",
+        "donut-chart-hit.ts",
+        "donut-chart-layout.ts",
+        "donut-chart-types.ts",
+        "donut-chart.scss",
+        "index.ts",
+        "use-donut-chart-width.ts",
+        "use-donut-tween.ts"
+      ],
+      "category": "Charts & Gauges",
+      "label": "Donut Chart",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect",
+          "useStableId"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "drag-drop",
       "name": "DragDrop",
       "kind": "directory",

@@ -184,6 +184,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/alert': () => import('./alert/BasicUsage'),
     '/components/bar-chart': () => import('./bar-chart/BasicUsage'),
     '/components/line-chart': () => import('./line-chart/BasicUsage'),
+    '/components/donut-chart': () => import('./donut-chart/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
     '/components/treemap': () => import('./treemap/BasicUsage'),
     '/components/waffle-chart': () => import('./waffle-chart/BasicUsage'),
@@ -509,6 +510,12 @@ const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Line Chart',
         description: 'Line, spline, step and area charts with stacked and 100% areas, numeric, time and category axes, log scale, dual axes, threshold zones, drag-to-zoom with a range navigator, reference lines and bands, end labels and downsampling for huge datasets',
         path: '/components/line-chart',
+        badge: 'New',
+    },
+    {
+        title: 'Donut Chart',
+        description: 'Donut, pie, semicircle and gauge charts with padded and rounded slices, collision-free outside labels, a total or active-slice center, a nested breakdown ring, grouping into Other, selectable exploded slices and a toggleable legend',
+        path: '/components/donut-chart',
         badge: 'New',
     },
     {

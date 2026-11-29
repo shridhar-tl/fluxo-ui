@@ -1,0 +1,315 @@
+{
+  "donutChartProps": {
+    "data": {
+      "type": "Array<DonutChartDatum>",
+      "description": "Slices of the chart in drawing order, starting at startAngle and running clockwise. Each slice has a label and a value; null, undefined, NaN, Infinity and negative values count as missing and draw nothing. Add children to a slice to draw a second, outer ring that breaks that slice down."
+    },
+    "height": {
+      "type": "number",
+      "default": "280",
+      "description": "Pixel height of the chart area. The chart is as wide as its container; the ring is sized to fit both. Legends above or below are rendered outside this height. Minimum 120."
+    },
+    "innerRadius": {
+      "type": "number",
+      "default": "0.6",
+      "description": "Size of the hole as a fraction (0 – 0.95) of the outer radius. 0 draws a pie chart."
+    },
+    "startAngle": {
+      "type": "number",
+      "default": "0",
+      "description": "Angle in degrees where the first slice starts. 0 is 12 o'clock and angles grow clockwise, so -90 starts at 9 o'clock."
+    },
+    "endAngle": {
+      "type": "number",
+      "default": "360",
+      "description": "Angle in degrees where the last slice ends. Use startAngle={-90} and endAngle={90} for a semicircle. The chart is scaled and centered to fill the space the arc actually covers."
+    },
+    "padAngle": {
+      "type": "number",
+      "default": "1",
+      "description": "Gap between slices in degrees (0 – 20), measured at the outer edge. The gap keeps a constant width from the outer to the inner edge."
+    },
+    "cornerRadius": {
+      "type": "number",
+      "default": "0",
+      "description": "Pixel radius of rounded slice corners. Thin slices automatically use a smaller radius so their shape is never distorted."
+    },
+    "childRingWidth": {
+      "type": "number",
+      "default": "0.22",
+      "description": "Thickness of the outer ring drawn from children, as a fraction (0.05 – 0.5) of the outer radius."
+    },
+    "ringGap": {
+      "type": "number",
+      "default": "2",
+      "description": "Pixel gap between the main ring and the outer children ring."
+    },
+    "sort": {
+      "type": "'none' | 'ascending' | 'descending'",
+      "default": "'none'",
+      "description": "Orders slices (and the children inside each slice) by value. none keeps the order of data. The grouped Other slice is always last."
+    },
+    "groupThreshold": {
+      "type": "number",
+      "default": "0",
+      "description": "Share (0 – 1) below which slices are combined into a single Other slice. Grouping happens only when at least two slices fall below the threshold. Hover the Other slice to see what it contains. Children of grouped slices are not drawn."
+    },
+    "otherLabel": {
+      "type": "string",
+      "default": "'Other'",
+      "description": "Label of the grouped slice created by groupThreshold."
+    },
+    "otherColor": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "default": "'secondary'",
+      "description": "Color of the grouped Other slice."
+    },
+    "fill": {
+      "type": "'solid' | 'gradient'",
+      "default": "'solid'",
+      "description": "gradient shades each main-ring slice from slightly lighter at the inner edge to full color at the outer edge."
+    },
+    "labelPosition": {
+      "type": "'none' | 'inside' | 'outside' | 'auto'",
+      "default": "'auto'",
+      "description": "inside places labels on the slices and skips slices that are too small to hold them. outside draws labels around the outermost ring with leader lines and spreads them so they never overlap. auto keeps labels inside where they fit and moves the rest outside. Inner rings always use inside labels."
+    },
+    "labelContent": {
+      "type": "'value' | 'percent' | 'label' | 'label-value' | 'label-percent'",
+      "default": "'percent'",
+      "description": "What slice labels show. For label-value and label-percent, inside labels fall back to just the number when the full text does not fit."
+    },
+    "minLabelAngle": {
+      "type": "number",
+      "default": "10",
+      "description": "Slices narrower than this many degrees get no inside label. In auto mode they are labelled outside."
+    },
+    "labelFontSize": {
+      "type": "number",
+      "default": "11",
+      "description": "Pixel font size of slice labels."
+    },
+    "centerContent": {
+      "type": "'total' | 'active' | 'none'",
+      "default": "'active'",
+      "description": "What the hole shows. total always shows the total; active shows the hovered or focused slice and the total otherwise; none leaves the hole empty. The center is shown when the hole is at least 24px in radius."
+    },
+    "centerLabel": {
+      "type": "ReactNode",
+      "default": "'Total'",
+      "description": "Caption above the total in the center."
+    },
+    "centerValue": {
+      "type": "ReactNode",
+      "default": "the formatted total",
+      "description": "Content shown as the total in the center."
+    },
+    "renderCenter": {
+      "type": "(active: DonutChartSliceInfo | null, total: number) => ReactNode",
+      "description": "Renders your own center content. active is the hovered or focused slice when centerContent is active, otherwise null."
+    },
+    "showLegend": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a legend of the main slices."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "'right'",
+      "description": "Where the legend is placed. Left and right legends move below the chart on narrow screens."
+    },
+    "legendValue": {
+      "type": "'none' | 'value' | 'percent'",
+      "default": "'percent'",
+      "description": "Value shown next to each legend entry. Hidden slices show no value."
+    },
+    "legendToggleable": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Lets users hide and show slices by clicking legend entries. The remaining slices are redrawn to fill the ring."
+    },
+    "hiddenSlices": {
+      "type": "string[]",
+      "description": "Controlled keys of hidden slices. Use with onHiddenSlicesChange."
+    },
+    "defaultHiddenSlices": {
+      "type": "string[]",
+      "default": "[]",
+      "description": "Keys of slices hidden on first render when the legend is uncontrolled."
+    },
+    "onHiddenSlicesChange": {
+      "type": "(hidden: string[]) => void",
+      "description": "Called with the new hidden keys when a legend entry is toggled."
+    },
+    "highlightOnLegendHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Dims the other slices while a legend entry is hovered or focused."
+    },
+    "dimOnHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Dims the other slices while a slice is hovered or focused. A slice's parent and children stay highlighted with it."
+    },
+    "hoverOffset": {
+      "type": "number",
+      "default": "6",
+      "description": "Pixels the hovered or focused slice moves outward. 0 keeps it in place."
+    },
+    "selectionMode": {
+      "type": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "description": "Lets users select slices by clicking them or pressing Enter or Space. Selected slices are pulled out by explodeOffset and outlined."
+    },
+    "selectedKeys": {
+      "type": "string[]",
+      "description": "Controlled keys of selected slices. Use with onSelectionChange."
+    },
+    "defaultSelectedKeys": {
+      "type": "string[]",
+      "default": "[]",
+      "description": "Keys selected on first render when selection is uncontrolled."
+    },
+    "onSelectionChange": {
+      "type": "(keys: string[]) => void",
+      "description": "Called with the new selected keys."
+    },
+    "explodeOffset": {
+      "type": "number",
+      "default": "10",
+      "description": "Pixels selected slices move outward. Children move together with their selected parent."
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a tooltip with the value and share of the hovered or focused slice."
+    },
+    "tooltipFollowPointer": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Places the tooltip at the mouse pointer. Otherwise it is anchored to the outer edge of the slice."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "Locale used to format values and percentages. Set it explicitly so server and browser output match."
+    },
+    "formatValue": {
+      "type": "(value: number, info?: DonutChartSliceInfo) => string",
+      "description": "Formats values in tooltips, labels, the legend, the center and the screen reader table."
+    },
+    "formatPercent": {
+      "type": "(share: number, info?: DonutChartSliceInfo) => string",
+      "description": "Formats shares (0 – 1) as text. Defaults to a percentage with up to one decimal."
+    },
+    "formatLabel": {
+      "type": "(info: DonutChartSliceInfo) => string",
+      "description": "Builds the slice label text, replacing labelContent."
+    },
+    "renderTooltip": {
+      "type": "(info: DonutChartSliceInfo) => ReactNode",
+      "description": "Renders your own tooltip content."
+    },
+    "onSliceClick": {
+      "type": "(info: DonutChartSliceInfo) => void",
+      "description": "Called when a slice is clicked or activated with Enter or Space."
+    },
+    "onHover": {
+      "type": "(info: DonutChartSliceInfo | null) => void",
+      "description": "Called when the hovered or focused slice changes, with null when it is cleared."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a pulsing ring placeholder and sets aria-busy."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Shown when no visible slice has a value above zero."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Sweeps the slices in on first render and smoothly resizes them when data changes or slices are hidden. Animations are skipped when the user prefers reduced motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "700",
+      "description": "Duration of the animations in milliseconds."
+    },
+    "initialWidth": {
+      "type": "number",
+      "description": "Width in pixels to render with before the container can be measured. Set it to render the full chart during server-side rendering; otherwise the server renders a sized placeholder and the chart appears once the browser has measured the container."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": "'Donut chart with N slices, total T'",
+      "description": "Accessible name of the chart. Describe what the data shows."
+    }
+  },
+  "donutChartDatum": {
+    "key": {
+      "type": "string",
+      "description": "Stable id used for hiding, selection and animation. Defaults to the slice position."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name shown in the legend, labels, tooltip and screen reader table."
+    },
+    "value": {
+      "type": "number | null | undefined",
+      "description": "Size of the slice. Missing and negative values draw nothing."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Tone name or any CSS color. Main slices without a color take the next palette color; children without a color use lighter and darker shades of their parent."
+    },
+    "description": {
+      "type": "string",
+      "description": "Extra text shown in the tooltip."
+    },
+    "children": {
+      "type": "DonutChartDatum[]",
+      "description": "Breakdown of this slice drawn in an outer ring. Children share the parent's angle in proportion to their values; if they add up to less than the parent, the rest of the parent's angle stays empty."
+    }
+  },
+  "donutChartSliceInfo": {
+    "key": {
+      "type": "string",
+      "description": "Key of the slice."
+    },
+    "datum": {
+      "type": "DonutChartDatum",
+      "description": "The slice data. For the grouped Other slice this is a generated datum."
+    },
+    "path": {
+      "type": "number[]",
+      "description": "Index of the slice in data, followed by the child index for outer-ring slices. Empty for the grouped Other slice."
+    },
+    "ring": {
+      "type": "number",
+      "description": "0 for the main ring, 1 for the children ring."
+    },
+    "value": {
+      "type": "number",
+      "description": "Value of the slice."
+    },
+    "share": {
+      "type": "number",
+      "description": "Value as a fraction of the total of all visible main slices."
+    },
+    "parentShare": {
+      "type": "number | null",
+      "description": "Children ring: the value as a fraction of the parent's value. null for main slices."
+    },
+    "parent": {
+      "type": "DonutChartDatum | null",
+      "description": "Children ring: the parent slice. null for main slices."
+    },
+    "grouped": {
+      "type": "DonutChartDatum[] | null",
+      "description": "The Other slice: the slices it combines, largest first. null for every other slice."
+    }
+  }
+}

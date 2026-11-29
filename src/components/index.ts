@@ -174,6 +174,7 @@ export * from './chip';
 export * from './alert';
 export * from './bar-chart';
 export * from './line-chart';
+export * from './donut-chart';
 export * from './sparkline';
 export * from './waffle-chart';
 export * from './treemap';

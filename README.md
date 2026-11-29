@@ -238,6 +238,7 @@ function Counter() {
 | Activity Gauge  | Concentric multi-series ring chart                                                                         |
 | Bar Chart       | Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend |
 | Line Chart      | Line, spline, step and area charts with stacked and 100% areas, numeric, time and category axes, log scale, dual axes, threshold zones, drag-to-zoom with a range navigator, reference lines and bands, end labels and downsampling for huge datasets |
+| Donut Chart     | Donut, pie, semicircle and gauge charts with padded and rounded slices, collision-free outside labels, a total or active-slice center, a nested breakdown ring, grouping into Other, selectable exploded slices and a toggleable legend |
 | Sparkline       | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie            |
 | Treemap         | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends                |
 | Waffle Chart    | Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend              |

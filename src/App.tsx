@@ -115,6 +115,7 @@ const AlertPage = React.lazy(() => import('./story/pages/alert/AlertPage'));
 const TreemapPage = React.lazy(() => import('./story/pages/treemap/TreemapPage'));
 const BarChartPage = React.lazy(() => import('./story/pages/bar-chart/BarChartPage'));
 const LineChartPage = React.lazy(() => import('./story/pages/line-chart/LineChartPage'));
+const DonutChartPage = React.lazy(() => import('./story/pages/donut-chart/DonutChartPage'));
 const SparklinePage = React.lazy(() => import('./story/pages/sparkline/SparklinePage'));
 const WaffleChartPage = React.lazy(() => import('./story/pages/waffle-chart/WaffleChartPage'));
 const HeatmapPage = React.lazy(() => import('./story/pages/heatmap/HeatmapPage'));
@@ -697,6 +698,7 @@ const App: React.FC = () => {
                     <Route path="/components/alert" element={<LayoutWrapper><AlertPage /></LayoutWrapper>} />
                     <Route path="/components/bar-chart" element={<LayoutWrapper><BarChartPage /></LayoutWrapper>} />
                     <Route path="/components/line-chart" element={<LayoutWrapper><LineChartPage /></LayoutWrapper>} />
+                    <Route path="/components/donut-chart" element={<LayoutWrapper><DonutChartPage /></LayoutWrapper>} />
                     <Route path="/components/sparkline" element={<LayoutWrapper><SparklinePage /></LayoutWrapper>} />
                     <Route path="/components/treemap" element={<LayoutWrapper><TreemapPage /></LayoutWrapper>} />
                     <Route path="/components/waffle-chart" element={<LayoutWrapper><WaffleChartPage /></LayoutWrapper>} />
