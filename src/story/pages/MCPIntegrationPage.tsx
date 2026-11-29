@@ -45,6 +45,15 @@ const mcpConfigCursor = `{
   }
 }`;
 
+const mcpConfigWindowsDirect = `{
+  "mcpServers": {
+    "fluxo-ui": {
+      "command": "node",
+      "args": ["node_modules/fluxo-ui/mcp/server.mjs"]
+    }
+  }
+}`;
+
 const demoWithoutMcp = `// Hallucinated API — looks plausible, but wrong
 import { Button } from 'fluxo-ui';
 
@@ -306,6 +315,20 @@ const MCPIntegrationPage: React.FC = () => {
                             Upgrading the <code>fluxo-ui</code> package upgrades the integration automatically. There's nothing separate to
                             sync.
                         </p>
+                    </div>
+                    <div className={cardClass}>
+                        <h3 className={cn('text-lg font-semibold mb-2', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>
+                            The server fails to connect on Windows. What now?
+                        </h3>
+                        <p className={mutedClass}>
+                            Recent npm versions launch <code>npx</code> binaries on Windows in a way that makes the generated{' '}
+                            <code>.cmd</code> shim resolve the wrong folder, so the server exits with <code>Cannot find module</code>{' '}
+                            before your editor can connect. This affects every <code>npx</code> binary, not only Fluxo UI. Start the
+                            bundled server with <code>node</code> directly instead. The path is relative to your project root:
+                        </p>
+                        <div className="mt-3">
+                            <CodeBlock title="Windows-safe MCP config" code={mcpConfigWindowsDirect} language="json" />
+                        </div>
                     </div>
                     <div className={cardClass}>
                         <h3 className={cn('text-lg font-semibold mb-2', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>

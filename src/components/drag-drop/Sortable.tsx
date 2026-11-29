@@ -54,6 +54,8 @@ export interface SortableProps<T = unknown> {
     itemTemplate?: (item: T, index: number, refs: { draggable?: DraggableRenderProps; droppable?: DroppableRenderProps }) => ReactNode;
 }
 
+const interactiveSelector = 'input, textarea, select, button, a[href], [contenteditable=""], [contenteditable="true"], [role="textbox"]';
+
 function Sortable<T = unknown>(props: SortableProps<T>) {
     const propsRef = useRef(props);
     propsRef.current = props;
@@ -176,6 +178,8 @@ function Sortable<T = unknown>(props: SortableProps<T>) {
             const target = e.target as HTMLElement;
             const slot = target.closest('[data-eui-sortable-slot]') as HTMLElement | null;
             if (!slot || !containerRef.current?.contains(slot)) return;
+            const interactive = target.closest(interactiveSelector);
+            if (interactive && interactive !== slot && slot.contains(interactive)) return;
             const idxAttr = slot.getAttribute('data-eui-sortable-slot');
             const idx = idxAttr !== null ? parseInt(idxAttr, 10) : -1;
             if (idx < 0) return;
@@ -188,6 +192,11 @@ function Sortable<T = unknown>(props: SortableProps<T>) {
             if (e.key === ' ' || e.key === 'Enter') {
                 e.preventDefault();
                 if (grabbedIndex === null) {
+                    const { canDragItem: canDrag, items: currentItems } = propsRef.current;
+                    if (canDrag && !canDrag(currentItems[idx], idx)) {
+                        setAnnouncement(`Item ${idx + 1} of ${total} cannot be moved.`);
+                        return;
+                    }
                     setGrabbedIndex(idx);
                     grabOriginRef.current = { originalIndex: idx, currentIndex: idx };
                     setAnnouncement(`Item ${idx + 1} of ${total} grabbed. Use arrow keys to move, Enter to drop, Escape to cancel.`);
@@ -222,6 +231,21 @@ function Sortable<T = unknown>(props: SortableProps<T>) {
                 if (!origin) return;
                 const nextIdx = Math.min(Math.max(origin.currentIndex + dir, 0), total - 1);
                 if (nextIdx === origin.currentIndex) return;
+                const { canDropItem: canDrop, items: currentItems, itemType: currentItemType, itemTypeProp: currentItemTypeProp, args: currentArgs } =
+                    propsRef.current;
+                if (canDrop) {
+                    const movingItem = currentItems[origin.currentIndex];
+                    const typeFromItem = currentItemTypeProp ? (movingItem as Record<string, unknown>)[currentItemTypeProp] : undefined;
+                    const source: DragItem = {
+                        index: origin.currentIndex,
+                        item: movingItem,
+                        itemType: typeof typeFromItem === 'string' && typeFromItem ? typeFromItem : (currentItemType ?? 'any'),
+                        id: getItemId(movingItem, origin.currentIndex),
+                        containerId,
+                        args: currentArgs,
+                    };
+                    if (!canDrop(source, nextIdx)) return;
+                }
                 moveItemKeyboard(origin.currentIndex, nextIdx);
                 grabOriginRef.current = { ...origin, currentIndex: nextIdx };
                 setAnnouncement(`Moved to position ${nextIdx + 1} of ${total}.`);
@@ -235,7 +259,7 @@ function Sortable<T = unknown>(props: SortableProps<T>) {
                 focusSlotByIndex(targetIdx);
             }
         },
-        [keyboardReorder, grabbedIndex, focusSlotByIndex, moveItemKeyboard],
+        [keyboardReorder, grabbedIndex, focusSlotByIndex, moveItemKeyboard, getItemId, containerId],
     );
 
     const containerStyle = useMemo<CSSProperties>(
