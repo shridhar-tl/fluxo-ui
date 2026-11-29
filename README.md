@@ -413,6 +413,7 @@ Import the chat components from `fluxo-ui/chat`: `import { ChatWindow } from 'fl
 | `showSnackbar`    | Trigger toast notifications imperatively       |
 | `showTooltip`     | Show tooltips programmatically                 |
 | `showContextMenu` | Open context menus on right-click              |
+| `chartToImage`    | Draw a rendered chart with its legend to a PNG (`fluxo-ui/charts`) |
 
 ## State Management
 

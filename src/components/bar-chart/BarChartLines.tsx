@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 
 import cn from 'classnames';
 
@@ -17,26 +17,36 @@ interface BarChartLinesProps {
     clipId: string;
 }
 
+const LineGroup: React.FC<{ line: LineShape; highlightSeries: string | null; children: React.ReactNode }> = ({ line, highlightSeries, children }) => {
+    const tone = toneProps(line.color);
+    return (
+        <g
+            className={cn('eui-bar-chart-line', tone.className, { 'eui-bar-chart-line-dim': highlightSeries !== null && highlightSeries !== line.seriesKey })}
+            style={tone.style}
+            opacity={line.opacity}
+        >
+            {children}
+        </g>
+    );
+};
+
 const BarChartLinesBase: React.FC<BarChartLinesProps> = ({ lines, bars, byCategory, activeBar, activeCategory, highlightSeries, dimOnHover, clipId }) => {
+    const areas = useMemo(() => lines.filter((line) => line.area).sort((a, b) => b.areaSize - a.areaSize), [lines]);
     if (!lines.length) return null;
     const anyActive = dimOnHover && !byCategory && activeBar !== null;
     return (
         <g className="eui-bar-chart-lines" aria-hidden="true">
             <g clipPath={`url(#${clipId})`}>
-                {lines.map((line) => {
-                    const tone = toneProps(line.color);
-                    const dimmed = highlightSeries !== null && highlightSeries !== line.seriesKey;
-                    return (
-                        <g key={line.id} className={cn('eui-bar-chart-line', tone.className, { 'eui-bar-chart-line-dim': dimmed })} style={tone.style} opacity={line.opacity}>
-                            {line.area && <path d={line.area} className="eui-bar-chart-line-area" style={pathStyle(line.area)} />}
-                            <path
-                                d={line.path}
-                                className={cn('eui-bar-chart-line-path', { 'eui-bar-chart-line-dashed': line.dashed })}
-                                style={{ ...pathStyle(line.path), strokeWidth: line.width }}
-                            />
-                        </g>
-                    );
-                })}
+                {areas.map((line) => (
+                    <LineGroup key={`a-${line.id}`} line={line} highlightSeries={highlightSeries}>
+                        <path d={line.area} className="eui-bar-chart-line-area" style={pathStyle(line.area)} />
+                    </LineGroup>
+                ))}
+                {lines.map((line) => (
+                    <LineGroup key={line.id} line={line} highlightSeries={highlightSeries}>
+                        <path d={line.path} className={cn('eui-bar-chart-line-path', { 'eui-bar-chart-line-dashed': line.dashed })} style={{ ...pathStyle(line.path), strokeWidth: line.width }} />
+                    </LineGroup>
+                ))}
             </g>
             {bars.map((bar, index) => {
                 if (bar.kind !== 'point') return null;

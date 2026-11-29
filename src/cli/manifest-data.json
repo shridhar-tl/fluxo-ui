@@ -359,7 +359,7 @@
         "bar-chart-types.ts",
         "bar-chart.scss",
         "index.ts",
-        "use-bar-chart-width.ts"
+        "use-bar-chart-size.ts"
       ],
       "category": "Charts",
       "label": "Bar Chart",
@@ -2217,7 +2217,7 @@
         "line-chart-time.ts",
         "line-chart-types.ts",
         "line-chart.scss",
-        "use-line-chart-width.ts"
+        "use-line-chart-size.ts"
       ],
       "category": "Charts",
       "label": "Line Chart",
@@ -3446,7 +3446,9 @@
           "text-input"
         ],
         "hooks": [],
-        "utils": [],
+        "utils": [
+          "svg-serialize"
+        ],
         "shared": [
           "store",
           "styles",
@@ -5040,6 +5042,22 @@
         "external": [
           "react"
         ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "svg-serialize",
+      "name": "svg-serialize",
+      "sourcePath": "utils/svg-serialize.ts",
+      "files": [
+        "svg-serialize.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "hooks": [],
+        "utils": [],
+        "shared": [],
+        "external": [],
         "optionalPeers": []
       }
     },

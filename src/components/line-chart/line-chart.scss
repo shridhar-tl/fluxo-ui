@@ -552,6 +552,31 @@
     }
 }
 
+.eui-line-chart-fill {
+    height: 100%;
+    min-height: min-content;
+
+    .eui-line-chart-body,
+    .eui-line-chart-frame,
+    .eui-line-chart-plot {
+        flex: 1 1 auto;
+    }
+
+    .eui-line-chart-frame {
+        align-self: stretch;
+    }
+
+    .eui-line-chart-plot {
+        min-height: 80px;
+    }
+
+    .eui-line-chart-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
 .eui-line-chart-legend-right .eui-line-chart-body > .eui-line-chart-legend {
     order: -1;
 }

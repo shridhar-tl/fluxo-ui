@@ -8,3 +8,5 @@ export * from '../components/sparkline';
 export * from '../components/waffle-chart';
 export * from '../components/treemap';
 export * from '../components/heatmap';
+export { chartToImage } from './chart-to-image';
+export type { ChartImage, ChartImageOptions } from './chart-to-image';

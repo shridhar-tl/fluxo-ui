@@ -122,6 +122,7 @@ export interface LineShape {
     color: BarChartColor;
     path: string;
     area: string;
+    areaSize: number;
     dashed: boolean;
     width: number;
     opacity: number;
@@ -825,6 +826,7 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
             color: firstColor ?? getColor({ datum: data[0], datumIndex: 0, series: s0, value: 0, share: null }, series[j].index),
             path: segments.map((segment) => curvePath(segment, curve, vertical)).join(' '),
             area: s0.area ? segments.map((segment) => areaPath(segment, curve, vertical, base)).join(' ') : '',
+            areaSize: s0.area ? segments.flat().reduce((sum, point) => sum + Math.abs(point.v - base), 0) : 0,
             dashed: Boolean(s0.dashed),
             width: Math.max(0.5, s0.lineWidth ?? 2),
             opacity: s0.opacity === undefined ? 1 : Math.min(1, Math.max(0.05, s0.opacity)),

@@ -35,7 +35,7 @@ import { LineChartSeriesLayer } from './LineChartSeriesLayer';
 import { LineChartSkeleton } from './LineChartSkeleton';
 import { LineChartTooltip, type TooltipPointer } from './LineChartTooltip';
 import { LineChartTooltipContent, type TooltipRow } from './LineChartTooltipContent';
-import { useLineChartWidth } from './use-line-chart-width';
+import { useLineChartSize } from './use-line-chart-size';
 
 const noReferenceLines: LineChartReferenceLine[] = [];
 const noReferenceBands: LineChartReferenceBand[] = [];
@@ -191,7 +191,8 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
         const pointerRef = useRef<TooltipPointer | null>(null);
         const repositionRef = useRef<(() => void) | null>(null);
         const suppressClickRef = useRef(false);
-        const width = useLineChartWidth(plotElement, initialWidth);
+        const { width, height: plotHeight } = useLineChartSize(plotElement, initialWidth);
+        const fillHeight = height === 'fill';
         const uid = useStableId();
         const defsId = `eui-line-chart-${uid}`;
         const clipId = `${defsId}-clip`;
@@ -272,6 +273,11 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             [prepared, data, formatX, xType, resolution, locale, zone, numberFormat],
         );
 
+        const categoryTick = useCallback(
+            (position: number) => (formatXTick ? formatXTick(prepared.order[position]) : titleFor(position)),
+            [formatXTick, prepared, titleFor],
+        );
+
         const rangeValueText = useCallback(
             (value: number) => {
                 if (xType === 'category') {
@@ -319,8 +325,8 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
         const xMaxValue = xMax === undefined ? undefined : resolveXValue(xMax, prepared);
         const fullDomain = useMemo(() => fullDomainOf(prepared, xMinValue, xMaxValue), [prepared, xMinValue, xMaxValue]);
 
-        const chartHeight = Math.max(80, height ?? 280);
-        const ready = hasData && !loading && width > 0;
+        const chartHeight = Math.max(80, height === 'fill' ? plotHeight : (height ?? 280));
+        const ready = hasData && !loading && width > 0 && (!fillHeight || plotHeight > 0);
         const resolvedIncludeZero = includeZero ?? (mode !== 'normal' || styles.some((s) => s.area));
 
         const layout = useMemo<LineChartLayout | null>(
@@ -364,7 +370,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                           formatTick: yTickFormat,
                           formatSecondaryTick: secondaryTickFormat,
                           formatXTick: xTickFormat,
-                          categoryLabel: titleFor,
+                          categoryLabel: categoryTick,
                           formatLabel: labelFor,
                           pointColor,
                       })
@@ -408,7 +414,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                 yTickFormat,
                 secondaryTickFormat,
                 xTickFormat,
-                titleFor,
+                categoryTick,
                 labelFor,
                 pointColor,
             ],
@@ -806,7 +812,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                 <div
                     ref={setPlotElement}
                     className={cn('eui-line-chart-plot', { 'eui-line-chart-interactive': interactive })}
-                    style={{ height: `${chartHeight}px` }}
+                    style={fillHeight ? undefined : { height: `${chartHeight}px` }}
                     role={interactive ? 'group' : 'img'}
                     aria-roledescription={interactive ? 'line chart' : undefined}
                     aria-label={interactive || (hasData && !loading) ? summary : `${summary}: ${loading ? 'Loading' : missingText}`}
@@ -947,6 +953,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                     `eui-line-chart-legend-${legendPosition}`,
                     {
                         'eui-line-chart-animate': animate,
+                        'eui-line-chart-fill': fillHeight,
                         'eui-line-chart-morph': animate && morph,
                         'eui-line-chart-clickable': clickable,
                         'eui-line-chart-zoomable': zoomable,

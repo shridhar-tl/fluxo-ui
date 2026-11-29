@@ -35,6 +35,33 @@ export const barChartSsr: SsrSuite = {
             notContains: [svgPresent, ': No data"', 'role="tooltip"', 'tabindex'],
         },
         {
+            name: 'draws larger line areas behind smaller ones and every line above every area',
+            render: () => (
+                <BarChart
+                    data={data}
+                    series={[
+                        { key: 'margin', label: 'Margin', type: 'line', area: true, color: '#0d9488' },
+                        { key: 'online', label: 'Online', type: 'line', area: true, color: '#d97706' },
+                    ]}
+                    initialWidth={640}
+                />
+            ),
+            contains: [svgPresent],
+            assert: [
+                (html) => {
+                    const layer = html.slice(html.indexOf('eui-bar-chart-lines'));
+                    return layer.indexOf('--eui-tone-base:#d97706') < layer.indexOf('--eui-tone-base:#0d9488') ? null : 'expected the larger Online area to be drawn first';
+                },
+                (html) => (html.lastIndexOf('class="eui-bar-chart-line-area') < html.indexOf('class="eui-bar-chart-line-path') ? null : 'expected every line after every area'),
+            ],
+        },
+        {
+            name: 'renders a fill-height chart that waits to measure its parent',
+            render: () => <BarChart data={data} series={barSeries} height="fill" initialWidth={640} />,
+            contains: ['eui-bar-chart-fill', 'role="img"', 'eui-bar-chart-legend'],
+            notContains: [svgPresent, 'height:240px', 'role="tooltip"'],
+        },
+        {
             name: 'renders the full chart with initialWidth',
             render: () => <BarChart data={data} series={barSeries} initialWidth={640} showValues />,
             contains: [svgPresent, 'role="group"', 'aria-roledescription="bar chart"', 'tabindex="0"', '<table', '>January<', 'eui-bar-chart-value'],

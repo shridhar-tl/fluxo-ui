@@ -109,7 +109,7 @@ export interface LineChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
     data: LineChartDatum[];
     series: LineChartSeries[];
     mode?: LineChartMode;
-    height?: number;
+    height?: number | 'fill';
     xAxisType?: LineChartXAxisType;
     yScale?: LineChartYScale;
     curve?: LineChartCurve;

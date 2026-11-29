@@ -14,14 +14,14 @@
       "description": "normal draws every series from its own values. stacked accumulates series on top of each other (positive and negative values stack separately, missing values count as 0). percent stacks each x to 100% so shares can be compared; tooltips still show the true values with their share. Series with the same stack id stack together; series on the secondary axis stack separately."
     },
     "height": {
-      "type": "number",
+      "type": "number | 'fill'",
       "default": "280",
-      "description": "Pixel height of the plot including axes. The legend and navigator are rendered outside it. Minimum 80."
+      "description": "Pixel height of the plot including axes. The legend and navigator are rendered outside it. Minimum 80. 'fill' makes the chart take the full height of its parent, which must have a definite height (for example a fixed height or a flex item that is stretched); the plot gets the space the legend and navigator leave and resizes with the parent. The plot never shrinks below 80px and the legend never shrinks, so in a shorter parent the chart keeps that minimum height and a scrolling ancestor shows a scrollbar instead of cutting the chart off."
     },
     "xAxisType": {
       "type": "'auto' | 'category' | 'linear' | 'time'",
       "default": "'auto'",
-      "description": "category spaces rows evenly and labels them; linear places rows by numeric x; time places rows by Date or timestamp x with calendar-aware ticks. auto picks time when every x is a Date, linear when every x is a number and category otherwise. On a time axis string x values are parsed with Date.parse."
+      "description": "category spaces rows evenly from the left edge of the plot to the right edge and labels them; linear places rows by numeric x; time places rows by Date or timestamp x with calendar-aware ticks. auto picks time when every x is a Date, linear when every x is a number and category otherwise. On a time axis string x values are parsed with Date.parse."
     },
     "yScale": {
       "type": "'linear' | 'log'",
@@ -46,7 +46,7 @@
     "area": {
       "type": "boolean",
       "default": "true in stacked and percent modes, otherwise false",
-      "description": "Fills the area under each line. In stacked modes the area fills the band between a series and the series below it."
+      "description": "Fills the area under each line. In stacked modes the area fills the band between a series and the series below it. Overlapping areas are drawn largest first, and every line is drawn above every area, so no series is hidden."
     },
     "areaFill": {
       "type": "'solid' | 'gradient'",
@@ -352,7 +352,7 @@
     },
     "formatXTick": {
       "type": "(value: number) => string",
-      "description": "Linear and time axes: formats x tick labels. value is the number or timestamp in milliseconds. Time axes default to multi-level labels that show the larger unit at boundaries (for example the month at the first day)."
+      "description": "Formats x tick labels. Linear and time axes: value is the number or timestamp in milliseconds. Category axes: value is the index of the datum in data, and only the tick changes; the tooltip and the accessible table keep the datum label. Time axes default to multi-level labels that show the larger unit at boundaries (for example the month at the first day)."
     },
     "renderTooltip": {
       "type": "(info: LineChartIndexInfo) => React.ReactNode",

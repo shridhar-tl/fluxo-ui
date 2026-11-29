@@ -46,11 +46,60 @@ export const lineChartSsr: SsrSuite = {
             notContains: [svgPresent, ': No data"', 'role="tooltip"', 'tabindex'],
         },
         {
+            name: 'renders a fill-height chart that waits to measure its parent',
+            render: () => <LineChart data={data} series={series} height="fill" initialWidth={640} />,
+            contains: ['eui-line-chart-fill', 'role="img"', 'eui-line-chart-legend'],
+            notContains: [svgPresent, 'height:280px', 'role="tooltip"'],
+        },
+        {
+            name: 'formats category ticks with formatXTick and keeps the labels in the table',
+            render: () => <LineChart data={data} series={series} initialWidth={640} formatXTick={(index) => `M${index + 1}`} />,
+            contains: [svgPresent, '>M1<', '>M5<', '<th scope="row">January</th>'],
+            notContains: ['role="tooltip"'],
+        },
+        {
             name: 'renders the full chart with initialWidth',
             render: () => <LineChart data={data} series={series} initialWidth={640} valueLabels="all" />,
             contains: [svgPresent, 'role="group"', 'aria-roledescription="line chart"', 'tabindex="0"', '<table', '>January<', 'eui-line-chart-value', 'eui-line-chart-zero'],
             notContains: ['role="tooltip"'],
             assert: [(html) => (countMatches(html, linePaths) === 2 ? null : `expected 2 line paths, got ${countMatches(html, linePaths)}`)],
+        },
+        {
+            name: 'draws larger areas behind smaller ones and every line above every area',
+            render: () => (
+                <LineChart
+                    data={data}
+                    series={[
+                        { key: 'margin', label: 'Margin', color: '#0d9488' },
+                        { key: 'store', label: 'In store', color: '#d97706' },
+                    ]}
+                    area
+                    initialWidth={640}
+                />
+            ),
+            contains: [svgPresent, 'fill:url(#'],
+            assert: [
+                (html) => {
+                    const layer = html.slice(html.indexOf('eui-line-chart-series-layer'));
+                    return layer.indexOf('--eui-tone-base:#d97706') < layer.indexOf('--eui-tone-base:#0d9488') ? null : 'expected the larger In store area to be drawn first';
+                },
+                (html) => (html.lastIndexOf('class="eui-line-chart-area') < html.search(linePaths) ? null : 'expected every line after every area'),
+            ],
+        },
+        {
+            name: 'plots category points from edge to edge of the plot',
+            render: () => <LineChart data={data} series={series} initialWidth={640} />,
+            contains: [svgPresent],
+            assert: [
+                (html) => {
+                    const clip = /class="eui-line-chart-clip-rect" x="([\d.]+)"[^>]*width="([\d.]+)"/.exec(html);
+                    const ticks = [...html.matchAll(/class="eui-line-chart-x-tick"[^>]*style="transform:translate\(([\d.]+)px/g)].map((m) => Number(m[1]));
+                    if (!clip || ticks.length !== data.length) return `expected a clip rect and ${data.length} x ticks`;
+                    const left = Number(clip[1]);
+                    const right = left + Number(clip[2]);
+                    return Math.abs(ticks[0] - left) < 1 && Math.abs(ticks[ticks.length - 1] - right) < 1 ? null : `expected ticks at ${left} and ${right}, got ${ticks[0]} and ${ticks[ticks.length - 1]}`;
+                },
+            ],
         },
         ...(['normal', 'stacked', 'percent'] as const).flatMap((mode) =>
             (['linear', 'smooth', 'step', 'step-before', 'step-after'] as const).map((curve) => ({

@@ -30,7 +30,7 @@ import { BarChartSkeleton } from './BarChartSkeleton';
 import { BarChartTooltip, type TooltipPointer } from './BarChartTooltip';
 import { BarChartTooltipContent, type TooltipRow } from './BarChartTooltipContent';
 import { BarChartHits, BarChartValues } from './BarChartValues';
-import { useBarChartWidth } from './use-bar-chart-width';
+import { useBarChartSize } from './use-bar-chart-size';
 
 const noReferenceLines: BarChartReferenceLine[] = [];
 const noReferenceBands: BarChartReferenceBand[] = [];
@@ -165,7 +165,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         const [highlighted, setHighlighted] = useState<string | null>(null);
         const pointerRef = useRef<TooltipPointer | null>(null);
         const repositionRef = useRef<(() => void) | null>(null);
-        const width = useBarChartWidth(plotElement, initialWidth);
+        const { width, height: plotHeight } = useBarChartSize(plotElement, initialWidth);
+        const fillHeight = height === 'fill';
         const uid = useStableId();
         const defsId = `eui-bar-chart-${uid}`;
         const clipId = `${defsId}-clip`;
@@ -216,7 +217,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
 
         const chartHeight = resolveChartHeight({
             orientation,
-            height,
+            height: height === 'fill' ? plotHeight : height,
             rows: data.length,
             barSize,
             referenceLines,
@@ -226,7 +227,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             showValueAxis,
             axisFontSize,
         });
-        const ready = hasData && !loading && width > 0;
+        const ready = hasData && !loading && width > 0 && (!fillHeight || plotHeight > 0);
 
         const layout = useMemo(
             () =>
@@ -479,7 +480,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             <div
                 ref={setPlotElement}
                 className={cn('eui-bar-chart-plot', { 'eui-bar-chart-interactive': interactive })}
-                style={{ height: `${chartHeight}px` }}
+                style={fillHeight ? undefined : { height: `${chartHeight}px` }}
                 role={interactive ? 'group' : 'img'}
                 aria-roledescription={interactive ? 'bar chart' : undefined}
                 aria-label={interactive || (hasData && !loading) ? summary : `${summary}: ${loading ? 'Loading' : missingText}`}
@@ -601,6 +602,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                     `eui-bar-chart-legend-${legendPosition}`,
                     {
                         'eui-bar-chart-animate': animate,
+                        'eui-bar-chart-fill': fillHeight,
                         'eui-bar-chart-clickable': Boolean(onBarClick || onCategoryClick),
                         'eui-bar-chart-by-category': byCategory,
                     },

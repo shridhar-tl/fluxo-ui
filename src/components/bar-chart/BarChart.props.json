@@ -6,7 +6,7 @@
     },
     "series": {
       "type": "Array<{ key: string; label: string; color?: BarChartColor; stack?: string; type?: 'bar' | 'line'; axis?: 'primary' | 'secondary'; curve?: 'linear' | 'smooth' | 'step'; lineWidth?: number; dashed?: boolean; area?: boolean; marker?: 'circle' | 'square' | 'diamond' | 'triangle' | 'none'; markerSize?: number; connectNulls?: boolean; pattern?: 'none' | 'stripes' | 'dots' | 'crosshatch'; opacity?: number }>",
-      "description": "Series drawn for every category. Series without a color take the next color of the built-in palette. type 'line' draws the series as a line over the bars for combo charts; line series can use the secondary axis and support curve, lineWidth, dashed, area, marker, markerSize and connectNulls. In stacked and percent modes, bar series with the same stack id are stacked together and different stacks sit side by side; without stack ids all bar series form one stack. pattern overlays stripes, dots or crosshatch on the bars so series stay distinguishable without color. opacity (0.05 to 1) fades the series."
+      "description": "Series drawn for every category. Series without a color take the next color of the built-in palette. type 'line' draws the series as a line over the bars for combo charts; line series can use the secondary axis and support curve, lineWidth, dashed, area, marker, markerSize and connectNulls. Line areas are drawn largest first and every line is drawn above every area, so no line is hidden. In stacked and percent modes, bar series with the same stack id are stacked together and different stacks sit side by side; without stack ids all bar series form one stack. pattern overlays stripes, dots or crosshatch on the bars so series stay distinguishable without color. opacity (0.05 to 1) fades the series."
     },
     "orientation": {
       "type": "'vertical' | 'horizontal'",
@@ -19,9 +19,9 @@
       "description": "Grouped places series side by side. Stacked stacks positive values up from 0 and negative values down from 0 separately. Percent stacks each category to 100% so shares can be compared; tooltips still show the true values with their share."
     },
     "height": {
-      "type": "number",
+      "type": "number | 'fill'",
       "default": "240 (vertical) / rows × barSize + axis (horizontal)",
-      "description": "Pixel height of the chart area including axes. The legend is rendered above it. In horizontal mode the height grows with the number of rows when omitted."
+      "description": "Pixel height of the chart area including axes. The legend is rendered above it. In horizontal mode the height grows with the number of rows when omitted. 'fill' makes the chart take the full height of its parent, which must have a definite height (for example a fixed height or a flex item that is stretched); the plot gets the space the legend leaves and resizes with the parent. The plot never shrinks below 80px and the legend never shrinks, so in a shorter parent the chart keeps that minimum height and a scrolling ancestor shows a scrollbar instead of cutting the chart off."
     },
     "barSize": {
       "type": "number",

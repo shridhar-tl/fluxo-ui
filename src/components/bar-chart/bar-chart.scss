@@ -462,6 +462,27 @@
     }
 }
 
+.eui-bar-chart-fill {
+    height: 100%;
+    min-height: min-content;
+
+    .eui-bar-chart-body,
+    .eui-bar-chart-plot {
+        flex: 1 1 auto;
+    }
+
+    .eui-bar-chart-plot {
+        align-self: stretch;
+        min-height: 80px;
+    }
+
+    .eui-bar-chart-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
 .eui-bar-chart-legend-right .eui-bar-chart-body > .eui-bar-chart-legend {
     order: -1;
 }

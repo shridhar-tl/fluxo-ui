@@ -81,7 +81,7 @@ export interface BarChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     series: BarChartSeries[];
     orientation?: BarChartOrientation;
     mode?: BarChartMode;
-    height?: number;
+    height?: number | 'fill';
     barSize?: number;
     maxBarSize?: number;
     minBarLength?: number;

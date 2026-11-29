@@ -3,6 +3,7 @@ import { extractTable } from '../../../pdf/html/table-extractor';
 import { stampPageNumbers } from '../../../pdf/layout/page-furniture';
 import { toBlob } from '../../../pdf/output/document-output';
 import { drawGrid } from '../../../pdf/table/draw-grid';
+import { serializeSvg } from '../../../utils/svg-serialize';
 import type { PageSetup } from '../report-definition-types';
 
 export interface PdfExportOptions {
@@ -246,26 +247,8 @@ async function imageToPng(img: HTMLImageElement, box: Box): Promise<string | nul
     }
 }
 
-const inlinedSvgProperties = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray', 'stop-color', 'stop-opacity', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline'];
-
 async function svgToPng(svg: SVGSVGElement, box: Box): Promise<string | null> {
-    const clone = svg.cloneNode(true) as SVGSVGElement;
-    const sourceNodes = [svg, ...Array.from(svg.querySelectorAll('*'))];
-    const cloneNodes = [clone, ...Array.from(clone.querySelectorAll('*'))];
-    sourceNodes.forEach((node, i) => {
-        const target = cloneNodes[i];
-        if (!(target instanceof SVGElement)) return;
-        const cs = getComputedStyle(node);
-        for (const prop of inlinedSvgProperties) {
-            const value = cs.getPropertyValue(prop);
-            if (value) target.style.setProperty(prop, value);
-        }
-        if (node === svg) target.style.setProperty('color', cs.color);
-    });
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    clone.setAttribute('width', String(box.width));
-    clone.setAttribute('height', String(box.height));
-    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+    const url = URL.createObjectURL(new Blob([serializeSvg(svg, box.width, box.height)], { type: 'image/svg+xml' }));
     try {
         const img = await loadImage(url, false);
         return img ? drawableToPng(img, box.width, box.height) : null;

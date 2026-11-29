@@ -71,6 +71,7 @@ export interface SeriesShape {
     width: number;
     opacity: number;
     areaOpacity: number;
+    areaSize: number;
     zones: ZoneShape[];
     markers: MarkerShape[];
     markerShape: LineChartMarkerShape;
@@ -268,7 +269,7 @@ const resolveDomainX = (input: LineChartLayoutInput): { fullFrom: number; fullTo
             to = b;
         }
     }
-    if (categorical) return { fullFrom, fullTo, from: from - 0.5, to: to + 0.5 };
+    if (categorical) return to > from ? { fullFrom, fullTo, from, to } : { fullFrom, fullTo, from: from - 0.5, to: to + 0.5 };
     if (to <= from) {
         const pad = xType === 'time' ? 12 * 3600 * 1000 : Math.abs(from) * 0.1 || 1;
         return { fullFrom, fullTo, from: from - pad, to: to + pad };
@@ -438,8 +439,9 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
         ? computeValueDomain(finalExtent(secondaryExtent), Math.max(2, yDomain.ticks.length - 1), input.yScale, input.includeZero, input.secondaryMin, input.secondaryMax)
         : null;
     const tickWidth = input.showYAxis ? widestTick(yDomain, input.formatTick, font) : 0;
-    const left = (input.showYAxis ? Math.min(Math.max(28, tickWidth + 12), Math.max(28, width * 0.35)) : edgePad) + yTitleSpace;
-    const lastXLabel = roughTicks.length && rotation === 0 && !input.endLabels && !secondaryDomain ? estimateTextWidth(roughTicks[roughTicks.length - 1].label, font) / 2 : 0;
+    const firstXLabel = categorical && roughTicks.length ? Math.min(labelCap, estimateTextWidth(roughTicks[0].label, font)) * (rotation === 0 ? 0.5 : rotation === 45 ? sin45 : 0) : 0;
+    const left = Math.max((input.showYAxis ? Math.min(Math.max(28, tickWidth + 12), Math.max(28, width * 0.35)) : edgePad) + yTitleSpace, Math.ceil(firstXLabel) + edgePad);
+    const lastXLabel = roughTicks.length && rotation === 0 && !input.endLabels && !secondaryDomain ? Math.min(labelCap, estimateTextWidth(roughTicks[roughTicks.length - 1].label, font)) / 2 : 0;
     const secondaryWidth = secondaryDomain ? (input.showYAxis ? Math.min(widestTick(secondaryDomain, input.formatSecondaryTick, font) + 12, width * 0.3) : edgePad) + secondaryTitleSpace : 0;
     const rightSpace = Math.max(12, lastXLabel + 4, secondaryWidth + (endWidth ? endWidth : 0), endWidth);
     const plot: PlotArea = { left, top, right: Math.max(left + 1, width - rightSpace), bottom };
@@ -503,6 +505,7 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
         const toPoint = (i: number): Point => ({ x: xToPixel(xs[i]), y: valueToPixel(s.upper[i], s.secondary) });
         let pathParts: string[];
         let areaParts: string[] = [];
+        let areaSize = 0;
         let sampled: number[][];
         if (mode === 'normal') {
             const segments = segmentsFor(values, first, last, style.connectNulls);
@@ -510,7 +513,10 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
             const baseline = valueToPixel(log ? (s.secondary && secondaryDomain ? secondaryDomain.min : yDomain.min) : input.areaBaseline, s.secondary);
             const baseClamped = Math.max(plot.top, Math.min(plot.bottom, baseline));
             pathParts = sampled.map((segment) => linePath(segment.map(toPoint), style.curve));
-            if (style.area) areaParts = sampled.map((segment) => areaPath(segment.map(toPoint), baseClamped, style.curve)).filter(Boolean);
+            if (style.area) {
+                areaParts = sampled.map((segment) => areaPath(segment.map(toPoint), baseClamped, style.curve)).filter(Boolean);
+                sampled.forEach((segment) => segment.forEach((i) => (areaSize += Math.abs(toPoint(i).y - baseClamped))));
+            }
         } else {
             const indices = sharedFor(s);
             sampled = indices.length ? [indices] : [];
@@ -635,6 +641,7 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
             width: style.lineWidth,
             opacity: style.opacity,
             areaOpacity: style.areaOpacity,
+            areaSize,
             zones,
             markers,
             markerShape: markerShape === 'none' ? 'circle' : markerShape,

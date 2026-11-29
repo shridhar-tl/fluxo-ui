@@ -18,6 +18,7 @@ import Interactive from './Interactive';
 import LabelsAndAxes from './LabelsAndAxes';
 import NegativeValues from './NegativeValues';
 import Playground from './Playground';
+import SizingAndExport from './SizingAndExport';
 import StackGroups from './StackGroups';
 import StateAndControl from './StateAndControl';
 
@@ -37,6 +38,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'formatting', title: 'Formatting', description: 'Labels and tooltips' },
     { id: 'interactive', title: 'Interactive', description: 'Click and keyboard' },
     { id: 'state-control', title: 'State & Control', description: 'Loading and legend' },
+    { id: 'sizing-export', title: 'Sizing & Export', description: 'Fill parent, PNG' },
     { id: 'edge-cases', title: 'Edge Cases', description: 'Unusual data' },
     { id: 'import', title: 'Import', description: 'Import statement' },
     { id: 'props', title: 'Props', description: 'Component API' },
@@ -56,6 +58,7 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
     { id: 'formatting', title: 'Formatting & Tooltips', content: <Formatting /> },
     { id: 'interactive', title: 'Click, Keyboard & Screen Readers', content: <Interactive /> },
     { id: 'state-control', title: 'Loading, Controlled Legend & Category Clicks', content: <StateAndControl /> },
+    { id: 'sizing-export', title: 'Fill the Parent Height & Export as Image', content: <SizingAndExport /> },
     { id: 'edge-cases', title: 'Edge Cases', content: <EdgeCases /> },
 ];
 

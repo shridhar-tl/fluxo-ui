@@ -49,7 +49,7 @@ const DonutChartSlicesBase: React.FC<DonutChartSlicesProps> = ({ rings, radii, c
                         })}
                         style={style}
                     >
-                        <path className="eui-donut-chart-slice-path" d={d} fill={gradient && ringIndex === 0 ? `url(#${defsId}-g-${index})` : undefined} />
+                        <path className="eui-donut-chart-slice-path" d={d} style={gradient && ringIndex === 0 ? { fill: `url(#${defsId}-g-${index})` } : undefined} />
                     </g>
                 );
             }),
