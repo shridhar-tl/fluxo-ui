@@ -1,6 +1,9 @@
-import cn from 'classnames';
 import React, { useMemo, useState } from 'react';
+
 import { Link, useLocation } from 'react-router-dom';
+
+import cn from 'classnames';
+
 import { BrightSunIcon, ChevronDownIcon, ChevronRightIcon, ExternalLinkIcon, NightLightIcon, SearchIcon } from '../assets/icons';
 import { ColorTheme, colorThemes, useStoryTheme } from './StoryThemeContext';
 
@@ -134,6 +137,7 @@ const navSections: NavSection[] = [
             { label: 'Knob', path: '/components/knob' },
             { label: 'Activity Gauge', path: '/components/activity-gauge' },
             { label: 'Bar Chart', path: '/components/bar-chart' },
+            { label: 'Line Chart', path: '/components/line-chart' },
             { label: 'Sparkline', path: '/components/sparkline' },
             { label: 'Treemap', path: '/components/treemap' },
             { label: 'Waffle Chart', path: '/components/waffle-chart' },

@@ -1,6 +1,9 @@
-import cn from 'classnames';
 import React, { Suspense, useMemo } from 'react';
+
 import { Link } from 'react-router-dom';
+
+import cn from 'classnames';
+
 import { Lightbox } from '../../components';
 import PageLayout from '../PageLayout';
 import type { SectionNavItem } from '../SectionNav';
@@ -180,6 +183,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/chip': () => import('./chip/BasicUsage'),
     '/components/alert': () => import('./alert/BasicUsage'),
     '/components/bar-chart': () => import('./bar-chart/BasicUsage'),
+    '/components/line-chart': () => import('./line-chart/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
     '/components/treemap': () => import('./treemap/BasicUsage'),
     '/components/waffle-chart': () => import('./waffle-chart/BasicUsage'),
@@ -499,6 +503,12 @@ const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Bar Chart',
         description: 'Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend',
         path: '/components/bar-chart',
+        badge: 'New',
+    },
+    {
+        title: 'Line Chart',
+        description: 'Line, spline, step and area charts with stacked and 100% areas, numeric, time and category axes, log scale, dual axes, threshold zones, drag-to-zoom with a range navigator, reference lines and bands, end labels and downsampling for huge datasets',
+        path: '/components/line-chart',
         badge: 'New',
     },
     {

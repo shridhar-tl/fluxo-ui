@@ -1,0 +1,510 @@
+{
+  "lineChartProps": {
+    "data": {
+      "type": "Array<{ key?: string; x: number | string | Date; label?: string; values: Record<string, number | null | undefined> }>",
+      "description": "Rows of the chart. x places the row on the x axis; values maps a series key to its value. null, undefined, NaN and Infinity are missing values and leave a gap (or are bridged with connectNulls). Rows on numeric and time axes are sorted by x automatically, and rows whose x cannot be read are skipped. label replaces the formatted x in tooltips, category ticks and the screen reader table."
+    },
+    "series": {
+      "type": "Array<LineChartSeries>",
+      "description": "Lines drawn over the rows. Each series has a key and label and can override the chart-wide styling: color, axis ('primary' | 'secondary'), stack, curve, lineWidth, lineStyle, area, areaOpacity, marker, markerSize, connectNulls, opacity, zones and valueLabels. Series without a color take the next color of the built-in palette."
+    },
+    "mode": {
+      "type": "'normal' | 'stacked' | 'percent'",
+      "default": "'normal'",
+      "description": "normal draws every series from its own values. stacked accumulates series on top of each other (positive and negative values stack separately, missing values count as 0). percent stacks each x to 100% so shares can be compared; tooltips still show the true values with their share. Series with the same stack id stack together; series on the secondary axis stack separately."
+    },
+    "height": {
+      "type": "number",
+      "default": "280",
+      "description": "Pixel height of the plot including axes. The legend and navigator are rendered outside it. Minimum 80."
+    },
+    "xAxisType": {
+      "type": "'auto' | 'category' | 'linear' | 'time'",
+      "default": "'auto'",
+      "description": "category spaces rows evenly and labels them; linear places rows by numeric x; time places rows by Date or timestamp x with calendar-aware ticks. auto picks time when every x is a Date, linear when every x is a number and category otherwise. On a time axis string x values are parsed with Date.parse."
+    },
+    "yScale": {
+      "type": "'linear' | 'log'",
+      "default": "'linear'",
+      "description": "log uses a base-10 logarithmic value axis for data that spans several orders of magnitude. Zero and negative values are treated as missing on a log axis."
+    },
+    "curve": {
+      "type": "'linear' | 'smooth' | 'step' | 'step-before' | 'step-after'",
+      "default": "'linear'",
+      "description": "Default line interpolation. smooth is a monotone spline that never overshoots the data; step changes value halfway between points, step-before at the start of the interval and step-after at its end."
+    },
+    "lineWidth": {
+      "type": "number",
+      "default": "2",
+      "description": "Default stroke width of the lines in pixels."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Default stroke style of the lines."
+    },
+    "area": {
+      "type": "boolean",
+      "default": "true in stacked and percent modes, otherwise false",
+      "description": "Fills the area under each line. In stacked modes the area fills the band between a series and the series below it."
+    },
+    "areaFill": {
+      "type": "'solid' | 'gradient'",
+      "default": "'gradient'",
+      "description": "gradient fades each area from the line color to transparent toward the bottom of the plot. Series with zones always use a solid fill so each zone keeps its own color."
+    },
+    "areaOpacity": {
+      "type": "number",
+      "default": "0.2",
+      "description": "Opacity (0 – 1) of area fills. With a gradient fill the top of the gradient uses twice this value."
+    },
+    "areaBaseline": {
+      "type": "number",
+      "default": "0",
+      "description": "Normal mode: the value areas are filled to. Use it to shade above and below a threshold."
+    },
+    "connectNulls": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws straight across missing values instead of leaving a gap. Isolated points between gaps are always shown with a marker."
+    },
+    "markers": {
+      "type": "'auto' | 'always' | 'hover' | 'never'",
+      "default": "'auto'",
+      "description": "auto shows point markers while the points are far enough apart and hides them on dense data; always shows them for every drawn point; hover only shows the highlighted point; never hides them. The hovered or focused point is always highlighted while a tooltip is shown."
+    },
+    "markerShape": {
+      "type": "'circle' | 'square' | 'diamond' | 'triangle' | 'cross' | 'none'",
+      "default": "'circle'",
+      "description": "Default marker shape. Series can override it with marker."
+    },
+    "markerSize": {
+      "type": "number",
+      "default": "6",
+      "description": "Default marker size in pixels."
+    },
+    "min": {
+      "type": "number",
+      "description": "Fixed minimum of the primary value axis. Lines beyond the range are clipped at the plot edge."
+    },
+    "max": {
+      "type": "number",
+      "description": "Fixed maximum of the primary value axis."
+    },
+    "secondaryMin": {
+      "type": "number",
+      "description": "Fixed minimum of the secondary value axis."
+    },
+    "secondaryMax": {
+      "type": "number",
+      "description": "Fixed maximum of the secondary value axis."
+    },
+    "includeZero": {
+      "type": "boolean",
+      "default": "true when any area is drawn or mode is stacked / percent, otherwise false",
+      "description": "Forces the value axis to include 0. Line charts without areas fit the axis to the data so small changes stay visible."
+    },
+    "xMin": {
+      "type": "number | string | Date",
+      "description": "Linear and time axes: fixed start of the x axis."
+    },
+    "xMax": {
+      "type": "number | string | Date",
+      "description": "Linear and time axes: fixed end of the x axis."
+    },
+    "tickCount": {
+      "type": "number",
+      "description": "Approximate number of value axis ticks. Defaults to one tick per ~44 pixels of plot height."
+    },
+    "xTickCount": {
+      "type": "number",
+      "description": "Linear and time axes: approximate number of x ticks. Defaults to as many as fit without overlapping."
+    },
+    "showGrid": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Horizontal grid lines at the value ticks."
+    },
+    "showXGrid": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Vertical grid lines at the x ticks. On time axes lines at month and year boundaries are drawn stronger."
+    },
+    "gridStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Stroke style of the grid lines."
+    },
+    "showYAxis": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the value tick labels (both axes when a secondary axis is used)."
+    },
+    "showXAxis": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the x tick labels."
+    },
+    "showAxisLine": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws the x axis line at the bottom of the plot."
+    },
+    "showZeroLine": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draws a stronger line at 0 when the value axis crosses zero."
+    },
+    "axisFontSize": {
+      "type": "number",
+      "default": "11",
+      "description": "Font size in pixels of tick labels and end labels."
+    },
+    "valueLabelFontSize": {
+      "type": "number",
+      "default": "10",
+      "description": "Font size in pixels of value labels."
+    },
+    "xLabelRotation": {
+      "type": "'auto' | 0 | 45 | 90",
+      "default": "'auto'",
+      "description": "Rotation of x tick labels. auto rotates crowded category labels to 45° or 90°. Labels that still collide are thinned out evenly; long category labels are truncated with the full text in a native tooltip."
+    },
+    "yAxisLabel": {
+      "type": "string",
+      "description": "Title of the primary value axis."
+    },
+    "xAxisLabel": {
+      "type": "string",
+      "description": "Title of the x axis. Also used as the first column header of the screen reader table."
+    },
+    "secondaryAxisLabel": {
+      "type": "string",
+      "description": "Title of the secondary value axis."
+    },
+    "valueLabels": {
+      "type": "'none' | 'all' | 'last' | 'extremes'",
+      "default": "'none'",
+      "description": "Prints values next to the points: all labels every drawn point (skipping labels that would overlap), last labels the last visible point, extremes labels the highest and lowest visible point. Series can override it."
+    },
+    "endLabels": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Writes each series name at the right end of its line, spread vertically so names never overlap. A direct-labeling alternative to the legend."
+    },
+    "showLegend": {
+      "type": "boolean",
+      "default": "true with more than one series",
+      "description": "Shows a legend of the series."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "'top'",
+      "description": "Legend placement. left and right stack the legend beside the chart on screens wider than the small breakpoint."
+    },
+    "legendToggleable": {
+      "type": "boolean",
+      "default": "true with more than one series",
+      "description": "Legend entries become toggle buttons that hide or show a series. The axes rescale to the visible series."
+    },
+    "hiddenSeries": {
+      "type": "string[]",
+      "description": "Controlled list of hidden series keys. Use with onHiddenSeriesChange."
+    },
+    "defaultHiddenSeries": {
+      "type": "string[]",
+      "default": "[]",
+      "description": "Series keys hidden on first render when hiddenSeries is not controlled."
+    },
+    "onHiddenSeriesChange": {
+      "type": "(hidden: string[]) => void",
+      "description": "Called with the new list of hidden series keys when a legend entry is toggled."
+    },
+    "highlightOnLegendHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Hovering or focusing a legend entry fades the other series."
+    },
+    "dimOnHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Nearest tooltip mode: fades the other series while a point is highlighted."
+    },
+    "referenceLines": {
+      "type": "Array<{ value: number; label?: string; color?: LineChartColor; lineStyle?: 'solid' | 'dashed' | 'dotted'; axis?: 'primary' | 'secondary' }>",
+      "description": "Horizontal lines at fixed values such as targets or limits. The value axis grows to include them. lineStyle defaults to dashed."
+    },
+    "referenceBands": {
+      "type": "Array<{ from: number; to: number; label?: string; color?: LineChartColor; axis?: 'primary' | 'secondary' }>",
+      "description": "Shaded horizontal ranges such as a normal range."
+    },
+    "xReferenceLines": {
+      "type": "Array<{ x: number | string | Date; label?: string; color?: LineChartColor; lineStyle?: 'solid' | 'dashed' | 'dotted' }>",
+      "description": "Vertical lines at x positions, for events such as releases or incidents. On a category axis x is the row index, the row x or the row label."
+    },
+    "xReferenceBands": {
+      "type": "Array<{ from: number | string | Date; to: number | string | Date; label?: string; color?: LineChartColor }>",
+      "description": "Shaded vertical ranges, for periods such as weekends or campaigns."
+    },
+    "tooltipMode": {
+      "type": "'index' | 'nearest' | 'none'",
+      "default": "'index'",
+      "description": "index shows every series at the hovered x; nearest shows only the series closest to the pointer and lets the up and down arrow keys move between series; none disables the tooltip. Hit testing uses a binary search, so it stays fast on huge data."
+    },
+    "tooltipSort": {
+      "type": "'none' | 'ascending' | 'descending'",
+      "default": "'none'",
+      "description": "Order of the rows in the default tooltip."
+    },
+    "tooltipShowTotal": {
+      "type": "boolean",
+      "default": "true in stacked and percent modes",
+      "description": "Adds a total row to the default tooltip when it lists more than one series."
+    },
+    "tooltipFollowPointer": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Moves the tooltip vertically with the mouse. The tooltip always snaps horizontally to the highlighted x."
+    },
+    "crosshair": {
+      "type": "'none' | 'x' | 'xy'",
+      "default": "'x'",
+      "description": "x draws a vertical guide line at the highlighted x; xy also draws a horizontal line through the highlighted point."
+    },
+    "zoomable": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Drag across the plot with a mouse or pen to zoom into an x range, Ctrl / ⌘ + wheel to zoom around the pointer, and + / − on the focused chart to zoom around the highlighted point. A Reset zoom button and the Escape key restore the full range. The value axis rescales to the zoomed data."
+    },
+    "xRange": {
+      "type": "{ from: number; to: number } | null",
+      "description": "Controlled visible x range. from and to are row indexes on a category axis, numbers on a linear axis and timestamps in milliseconds on a time axis. null shows everything. Use with onXRangeChange."
+    },
+    "defaultXRange": {
+      "type": "{ from: number; to: number } | null",
+      "default": "null",
+      "description": "Initial visible x range when xRange is not controlled."
+    },
+    "onXRangeChange": {
+      "type": "(range: { from: number; to: number } | null) => void",
+      "description": "Called when zooming, panning with the navigator or resetting changes the visible range. null means the full range."
+    },
+    "showNavigator": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a small overview of all data below the chart with a window for the visible range. Drag the window to pan, drag its edges to resize, drag on the overview to select a new range, or click to center the window. The window and both edges are keyboard sliders."
+    },
+    "navigatorHeight": {
+      "type": "number",
+      "default": "48",
+      "description": "Height of the navigator in pixels. Minimum 44."
+    },
+    "downsample": {
+      "type": "boolean | number",
+      "default": "true",
+      "description": "Reduces lines with more points than pixels using the Largest-Triangle-Three-Buckets algorithm, which keeps peaks and the overall shape. true keeps about two points per horizontal pixel of the visible range; a number sets the maximum points drawn per series (minimum 64); false draws every point. Tooltips, keyboard navigation and the screen reader table still use the full data."
+    },
+    "timeZone": {
+      "type": "string",
+      "default": "'UTC'",
+      "description": "IANA time zone used to place and format time axis ticks and tooltip dates, so server and client render the same text. Invalid zones use UTC."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "Locale for the default number and date formatting."
+    },
+    "getPointColor": {
+      "type": "(info: LineChartPointInfo) => LineChartColor | undefined",
+      "description": "Colors individual markers and tooltip swatches, for example red markers for values above a limit. Return undefined to keep the series color. Use series zones to color the line itself by value."
+    },
+    "formatValue": {
+      "type": "(value: number, info?: LineChartPointInfo) => string",
+      "description": "Formats values in tooltips, value labels and the screen reader table. Defaults to the locale number format with at most two decimals."
+    },
+    "formatLabel": {
+      "type": "(value: number, info?: LineChartPointInfo) => string",
+      "description": "Formats value labels only. Defaults to formatValue, or a whole percentage in percent mode."
+    },
+    "formatTick": {
+      "type": "(value: number) => string",
+      "description": "Formats primary value axis ticks. Defaults to the locale number format, compact (12K, 3.4M) from 10,000, with a % suffix in percent mode."
+    },
+    "formatSecondaryTick": {
+      "type": "(value: number) => string",
+      "description": "Formats secondary value axis ticks."
+    },
+    "formatX": {
+      "type": "(datum: LineChartDatum, index: number) => string",
+      "description": "Formats the x of a row in tooltips, category ticks, keyboard announcements and the screen reader table."
+    },
+    "formatXTick": {
+      "type": "(value: number) => string",
+      "description": "Linear and time axes: formats x tick labels. value is the number or timestamp in milliseconds. Time axes default to multi-level labels that show the larger unit at boundaries (for example the month at the first day)."
+    },
+    "renderTooltip": {
+      "type": "(info: LineChartIndexInfo) => React.ReactNode",
+      "description": "Replaces the tooltip content."
+    },
+    "onPointClick": {
+      "type": "(info: LineChartPointInfo) => void",
+      "description": "Called when a point is clicked or selected with Enter / Space. In index mode it fires when the clicked x has a single visible point and onIndexClick is not set."
+    },
+    "onIndexClick": {
+      "type": "(info: LineChartIndexInfo) => void",
+      "description": "Called with every visible point at the clicked or selected x."
+    },
+    "onHover": {
+      "type": "(info: LineChartIndexInfo | null) => void",
+      "description": "Called when the highlighted x (or point in nearest mode) changes through pointer or keyboard, and with null when it clears."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a pulsing skeleton and sets aria-busy."
+    },
+    "emptyMessage": {
+      "type": "React.ReactNode",
+      "default": "'No data to display'",
+      "description": "Shown when there are no rows, every value is missing or every series is hidden."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Reveals the lines from left to right on mount and morphs them when data changes (morphing is skipped for very large series and while zooming). Respects prefers-reduced-motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "900",
+      "description": "Reveal duration in milliseconds."
+    },
+    "initialWidth": {
+      "type": "number",
+      "description": "Width used before the container is measured. Set it to render the full chart on the server; without it the server renders a sized placeholder."
+    },
+    "accessibleTableLimit": {
+      "type": "number",
+      "default": "1000",
+      "description": "Maximum rows in the visually hidden data table for screen readers. Larger datasets list the first rows and say so; every point stays reachable with the arrow keys."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name of the chart and caption of the screen reader table. Defaults to a summary of the points and series."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional class names for the root element. Other div attributes are passed through."
+    }
+  },
+  "lineChartSeries": {
+    "key": {
+      "type": "string",
+      "description": "Key of the series in each row's values."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name shown in the legend, tooltips, end labels and the screen reader table."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Theme tone or any CSS color."
+    },
+    "axis": {
+      "type": "'primary' | 'secondary'",
+      "default": "'primary'",
+      "description": "secondary plots the series against a second value axis on the right, used when another visible series stays on the primary axis."
+    },
+    "stack": {
+      "type": "string",
+      "description": "Stacked and percent modes: series with the same stack id stack together."
+    },
+    "curve": {
+      "type": "'linear' | 'smooth' | 'step' | 'step-before' | 'step-after'",
+      "description": "Overrides the chart curve."
+    },
+    "lineWidth": {
+      "type": "number",
+      "description": "Overrides the chart line width."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "description": "Overrides the chart line style. Dashed forecasts or targets stay distinguishable without color."
+    },
+    "area": {
+      "type": "boolean",
+      "description": "Overrides the chart area setting."
+    },
+    "areaOpacity": {
+      "type": "number",
+      "description": "Overrides the chart area opacity."
+    },
+    "marker": {
+      "type": "'circle' | 'square' | 'diamond' | 'triangle' | 'cross' | 'none'",
+      "description": "Overrides the chart marker shape."
+    },
+    "markerSize": {
+      "type": "number",
+      "description": "Overrides the chart marker size."
+    },
+    "connectNulls": {
+      "type": "boolean",
+      "description": "Overrides the chart connectNulls setting."
+    },
+    "opacity": {
+      "type": "number",
+      "description": "Opacity (0.05 – 1) of the whole series."
+    },
+    "zones": {
+      "type": "Array<{ until?: number; color?: LineChartColor; lineStyle?: 'solid' | 'dashed' | 'dotted' }>",
+      "description": "Colors the line and area by value. Each zone applies up to its until value (inclusive) starting where the previous zone ended; a zone without until covers everything above. Values above the last until keep the series style."
+    },
+    "valueLabels": {
+      "type": "'none' | 'all' | 'last' | 'extremes'",
+      "description": "Overrides the chart value labels."
+    }
+  },
+  "lineChartPointInfo": {
+    "datum": {
+      "type": "LineChartDatum",
+      "description": "The row the point belongs to."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the row in data."
+    },
+    "series": {
+      "type": "LineChartSeries",
+      "description": "The series of the point."
+    },
+    "value": {
+      "type": "number",
+      "description": "The true value, even in stacked and percent modes or when it is outside min / max."
+    },
+    "share": {
+      "type": "number | null",
+      "description": "Stacked and percent modes: the value as a fraction of the absolute total of its stack. null in normal mode."
+    }
+  },
+  "lineChartIndexInfo": {
+    "datum": {
+      "type": "LineChartDatum",
+      "description": "The highlighted row."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the row in data."
+    },
+    "points": {
+      "type": "LineChartPointInfo[]",
+      "description": "Every visible point of the row (only the nearest one in nearest mode), in series order."
+    },
+    "point": {
+      "type": "LineChartPointInfo | null",
+      "description": "Nearest mode: the highlighted point; otherwise null."
+    },
+    "total": {
+      "type": "number",
+      "description": "Sum of the values in points."
+    }
+  }
+}

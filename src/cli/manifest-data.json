@@ -2136,6 +2136,61 @@
       }
     },
     {
+      "id": "line-chart",
+      "name": "LineChart",
+      "kind": "directory",
+      "sourcePath": "components/line-chart",
+      "entryFile": "components/line-chart/index.ts",
+      "files": [
+        "LineChart.tsx",
+        "LineChartActive.tsx",
+        "LineChartAxis.tsx",
+        "LineChartDataTable.tsx",
+        "LineChartDefs.tsx",
+        "LineChartLabels.tsx",
+        "LineChartLegend.tsx",
+        "LineChartMarkers.tsx",
+        "LineChartNavigator.tsx",
+        "LineChartReferences.tsx",
+        "LineChartSeriesLayer.tsx",
+        "LineChartSkeleton.tsx",
+        "LineChartTooltip.tsx",
+        "LineChartTooltipContent.tsx",
+        "index.ts",
+        "line-chart-colors.ts",
+        "line-chart-data.ts",
+        "line-chart-layout.ts",
+        "line-chart-paths.ts",
+        "line-chart-sampling.ts",
+        "line-chart-scale.ts",
+        "line-chart-time.ts",
+        "line-chart-types.ts",
+        "line-chart.scss",
+        "use-line-chart-width.ts"
+      ],
+      "category": "Charts & Gauges",
+      "label": "Line Chart",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect",
+          "useStableId"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "link",
       "name": "Link",
       "kind": "flat",
