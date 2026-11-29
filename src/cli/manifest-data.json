@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-29T07:36:53.114Z",
+  "generatedAt": "2026-11-29T08:01:00.021Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -140,7 +140,7 @@
         "AnimateOnView.tsx",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Interaction",
       "label": "Animate On View",
       "description": "",
       "private": false,
@@ -394,7 +394,7 @@
         "Button.scss",
         "Button.tsx"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Button",
       "description": "",
       "private": false,
@@ -883,7 +883,7 @@
         "CommandPalette.tsx",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Command Palette",
       "description": "",
       "private": false,
@@ -1162,7 +1162,7 @@
         "DeferredView.scss",
         "DeferredView.tsx"
       ],
-      "category": "Actions & Interaction",
+      "category": "Interaction",
       "label": "Deferred View",
       "description": "",
       "private": false,
@@ -1221,7 +1221,7 @@
         "Dock.tsx",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Dock",
       "description": "",
       "private": false,
@@ -1300,7 +1300,7 @@
         "hooks/useSyncExternal.ts",
         "index.tsx"
       ],
-      "category": "Actions & Interaction",
+      "category": "Interaction",
       "label": "Drag & Drop",
       "description": "",
       "private": false,
@@ -1463,7 +1463,7 @@
         "Fab.scss",
         "Fab.tsx"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Fab & Speed Dial",
       "description": "",
       "private": false,
@@ -1523,7 +1523,7 @@
         "file-browser-utils.ts",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Interaction",
       "label": "File Browser",
       "description": "",
       "private": false,
@@ -1813,7 +1813,7 @@
         "InfiniteScroll.scss",
         "InfiniteScroll.tsx"
       ],
-      "category": "Actions & Interaction",
+      "category": "Interaction",
       "label": "Infinite Scroll",
       "description": "",
       "private": false,
@@ -3208,7 +3208,7 @@
         "ScrollToTop.tsx",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Scroll To Top",
       "description": "",
       "private": false,
@@ -3434,7 +3434,7 @@
         "SpeedDial.scss",
         "SpeedDial.tsx"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Fab & Speed Dial",
       "description": "",
       "private": false,
@@ -3463,7 +3463,7 @@
         "SplitButton.tsx",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Actions",
       "label": "Split Button",
       "description": "",
       "private": false,
@@ -3583,7 +3583,7 @@
         "StickyScroll.tsx",
         "index.ts"
       ],
-      "category": "Actions & Interaction",
+      "category": "Interaction",
       "label": "Sticky Scroll",
       "description": "",
       "private": false,
@@ -3890,6 +3890,50 @@
         "external": [
           "classnames",
           "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "kind": "directory",
+      "sourcePath": "components/toolbar",
+      "entryFile": "components/toolbar/index.ts",
+      "files": [
+        "Toolbar.tsx",
+        "ToolbarButton.tsx",
+        "ToolbarEntry.tsx",
+        "ToolbarMenuButton.tsx",
+        "ToolbarMenuPanel.tsx",
+        "ToolbarParts.tsx",
+        "ToolbarToggleGroup.tsx",
+        "index.ts",
+        "toolbar-context.ts",
+        "toolbar-types.ts",
+        "toolbar-utils.ts",
+        "toolbar.scss",
+        "use-toolbar-overflow.ts",
+        "use-toolbar-roving.ts"
+      ],
+      "category": "Actions",
+      "label": "Toolbar",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [
+          "icon",
+          "tooltip"
+        ],
+        "hooks": [],
+        "utils": [],
+        "shared": [
+          "styles"
+        ],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
         ],
         "optionalPeers": []
       }

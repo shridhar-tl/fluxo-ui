@@ -213,15 +213,22 @@ const navSections: NavSection[] = [
         ],
     },
     {
-        title: 'Actions & Interaction',
-        key: 'interactive',
+        title: 'Actions',
+        key: 'actions',
         items: [
             { label: 'Button', path: '/components/button' },
             { label: 'Split Button', path: '/components/split-button' },
+            { label: 'Toolbar', path: '/components/toolbar' },
             { label: 'Fab & Speed Dial', path: '/components/fab-speed-dial' },
             { label: 'Dock', path: '/components/dock' },
             { label: 'Command Palette', path: '/components/command-palette' },
             { label: 'Scroll To Top', path: '/components/scroll-to-top' },
+        ],
+    },
+    {
+        title: 'Interaction',
+        key: 'interactive',
+        items: [
             { label: 'Sticky Scroll', path: '/components/sticky-scroll' },
             { label: 'Drag & Drop', path: '/components/drag-drop' },
             { label: 'Sortable', path: '/components/sortable' },

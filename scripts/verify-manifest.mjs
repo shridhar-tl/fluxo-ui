@@ -132,7 +132,7 @@ async function main() {
   if (button) {
     check('Button name is "Button"', button.name === 'Button');
     check('Button kind is "flat"', button.kind === 'flat');
-    check('Button category is "Actions & Interaction"', button.category === 'Actions & Interaction');
+    check('Button category is "Actions"', button.category === 'Actions');
     check('Button is not private', button.private === false);
     check(
       'Button declares confirm-popover dependency',

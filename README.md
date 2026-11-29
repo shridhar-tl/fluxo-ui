@@ -1,13 +1,13 @@
 # Fluxo UI
 
-A comprehensive, accessible React component library built with TypeScript. Includes **100+ production-ready UI components**, a custom state management solution, a dependency injection container, 12 color themes, dark mode, and full keyboard navigation.
+A comprehensive, accessible React component library built with TypeScript. Includes **120+ production-ready UI components**, a custom state management solution, a dependency injection container, 12 color themes, dark mode, and full keyboard navigation.
 
 - **Website & Live Demos:** [fluxo-ui.utilsware.com](https://fluxo-ui.utilsware.com/)
 - **Repository:** [github.com/shridhar-tl/fluxo-ui](https://github.com/shridhar-tl/fluxo-ui)
 
 ## Highlights
 
-- 100+ accessible, production-ready components
+- 120+ accessible, production-ready components
 - Full TypeScript support with first-class types
 - 12 built-in color themes + dark mode out of the box
 - Custom state management (batched updates, computed properties, middleware)
@@ -308,23 +308,29 @@ function Counter() {
 | Resizable         | Generic resize wrapper — 8 handles, axis lock, aspect ratio, grid snap, keyboard               |
 | Moveable          | Drag wrapper for any element — bounds, axis lock, drag handle, grid snap, keyboard             |
 
-### Actions & Interaction
+### Actions
 
-| Component        | Description                                                  |
-| ---------------- | ------------------------------------------------------------ |
-| Button           | Primary action element with variants                         |
-| Split Button     | Primary action paired with a related-actions menu            |
-| Fab & Speed Dial | Floating action buttons                                      |
-| Dock             | Floating bar of icons with magnification and auto-hide       |
-| Command Palette  | Modal launcher with fuzzy search, recents, and global hotkey |
-| Scroll To Top    | Floating FAB that returns the user to the top of the page    |
-| Sticky Scroll    | Auto-follows new content but holds when you scroll up        |
-| Drag & Drop      | Draggable and droppable containers                           |
-| Sortable         | Drag-to-reorder lists and grids                              |
-| Deferred View    | Lazy-render with visibility detection                        |
-| Infinite Scroll  | Load-more on scroll with indicators                          |
-| File Browser     | Thumbnail / list / details file & folder browser with upload |
-| Animate On View  | Scroll-triggered CSS animations                              |
+| Component        | Description                                                                      |
+| ---------------- | -------------------------------------------------------------------------------- |
+| Button           | Primary action element with variants                                             |
+| Split Button     | Primary action paired with a related-actions menu                                |
+| Toolbar          | Grouped actions, toggles and menus with keyboard navigation and an overflow menu |
+| Fab & Speed Dial | Floating action buttons                                                          |
+| Dock             | Floating bar of icons with magnification and auto-hide                           |
+| Command Palette  | Modal launcher with fuzzy search, recents, and global hotkey                     |
+| Scroll To Top    | Floating FAB that returns the user to the top of the page                        |
+
+### Interaction
+
+| Component       | Description                                                  |
+| --------------- | ------------------------------------------------------------ |
+| Sticky Scroll   | Auto-follows new content but holds when you scroll up        |
+| Drag & Drop     | Draggable and droppable containers                           |
+| Sortable        | Drag-to-reorder lists and grids                              |
+| Deferred View   | Lazy-render with visibility detection                        |
+| Infinite Scroll | Load-more on scroll with indicators                          |
+| File Browser    | Thumbnail / list / details file & folder browser with upload |
+| Animate On View | Scroll-triggered CSS animations                              |
 
 ### Chat
 

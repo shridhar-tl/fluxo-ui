@@ -132,6 +132,7 @@ const CountdownTimerPage = React.lazy(() => import('./story/pages/countdown-time
 const KnobPage = React.lazy(() => import('./story/pages/knob/KnobPage'));
 const ActivityGaugePage = React.lazy(() => import('./story/pages/activity-gauge/ActivityGaugePage'));
 const SplitButtonPage = React.lazy(() => import('./story/pages/split-button/SplitButtonPage'));
+const ToolbarPage = React.lazy(() => import('./story/pages/toolbar/ToolbarPage'));
 const DockPage = React.lazy(() => import('./story/pages/dock/DockPage'));
 const QRCodePage = React.lazy(() => import('./story/pages/qr-code/QRCodePage'));
 const QrScannerPage = React.lazy(() => import('./story/pages/qr-scanner/QrScannerPage'));
@@ -709,6 +710,7 @@ const App: React.FC = () => {
                     <Route path="/components/knob" element={<LayoutWrapper><KnobPage /></LayoutWrapper>} />
                     <Route path="/components/activity-gauge" element={<LayoutWrapper><ActivityGaugePage /></LayoutWrapper>} />
                     <Route path="/components/split-button" element={<LayoutWrapper><SplitButtonPage /></LayoutWrapper>} />
+                    <Route path="/components/toolbar" element={<LayoutWrapper><ToolbarPage /></LayoutWrapper>} />
                     <Route path="/components/dock" element={<LayoutWrapper><DockPage /></LayoutWrapper>} />
                     <Route path="/components/qr-code" element={<LayoutWrapper><QRCodePage /></LayoutWrapper>} />
                     <Route path="/components/qr-scanner" element={<LayoutWrapper><QrScannerPage /></LayoutWrapper>} />

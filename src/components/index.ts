@@ -141,6 +141,7 @@ export * from './docked-layout';
 export * from './knob';
 export * from './activity-gauge';
 export * from './split-button';
+export * from './toolbar';
 export * from './dock';
 export * from './qr-code';
 export * from './qr-scanner';

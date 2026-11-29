@@ -154,6 +154,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/knob': () => import('./knob/BasicUsage'),
     '/components/activity-gauge': () => import('./activity-gauge/BasicUsage'),
     '/components/split-button': () => import('./split-button/BasicUsage'),
+    '/components/toolbar': () => import('./toolbar/BasicUsage'),
     '/components/dock': () => import('./dock/BasicUsage'),
     '/components/qr-code': () => import('./qr-code/BasicUsage'),
     '/components/barcode': () => import('./barcode/BasicUsage'),
@@ -722,12 +723,18 @@ const mobileComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     },
 ];
 
-const interactiveComponents: Omit<ComponentCardProps, 'isDark'>[] = [
+const actionComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     { title: 'Button', description: 'Primary action element with variants', path: '/components/button' },
     {
         title: 'Split Button',
         description: 'Primary action paired with a related-actions menu',
         path: '/components/split-button',
+        badge: 'New',
+    },
+    {
+        title: 'Toolbar',
+        description: 'Grouped actions, toggles and menus with keyboard navigation and an overflow menu',
+        path: '/components/toolbar',
         badge: 'New',
     },
     { title: 'Fab & Speed Dial', description: 'Floating action buttons', path: '/components/fab-speed-dial' },
@@ -744,6 +751,9 @@ const interactiveComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         path: '/components/scroll-to-top',
         badge: 'New',
     },
+];
+
+const interactiveComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     {
         title: 'Sticky Scroll',
         description: 'Auto-follows new content but holds when you scroll up',
@@ -780,7 +790,7 @@ const HomePage: React.FC = () => {
                         </div>
                     </div>
                     <p className={cn('text-base md:text-lg leading-relaxed mb-8', { 'text-gray-400': isDark, 'text-gray-600': !isDark })}>
-                        A comprehensive, accessible React component library built with TypeScript. Includes 100+ components, a custom state
+                        A comprehensive, accessible React component library built with TypeScript. Includes 120+ components, a custom state
                         management solution, 12 color themes, dark mode support, and full keyboard navigation. Hover over any component card
                         below for a quick interactive preview.
                     </p>
@@ -807,7 +817,7 @@ const HomePage: React.FC = () => {
             <section className="scroll-mt-8" id="highlights">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 py-8">
                     {[
-                        { icon: '100+', label: 'Components', desc: 'Production-ready UI components' },
+                        { icon: '120+', label: 'Components', desc: 'Production-ready UI components' },
                         { icon: 'TS', label: 'TypeScript', desc: 'Full type safety and IntelliSense' },
                         { icon: 'A11Y', label: 'Accessible', desc: 'WAI-ARIA compliant components' },
                         { icon: '12', label: 'Themes', desc: 'Color themes with dark mode' },
@@ -900,8 +910,14 @@ const HomePage: React.FC = () => {
                         isDark={isDark}
                     />
                     <CategorySection
-                        title="Actions & Interaction"
+                        title="Actions"
                         icon="&#9757;"
+                        items={actionComponents.map((i) => ({ ...i, isDark }))}
+                        isDark={isDark}
+                    />
+                    <CategorySection
+                        title="Interaction"
+                        icon="&#8644;"
                         items={interactiveComponents.map((i) => ({ ...i, isDark }))}
                         isDark={isDark}
                     />

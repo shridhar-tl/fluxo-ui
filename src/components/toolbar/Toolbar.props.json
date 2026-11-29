@@ -1,0 +1,417 @@
+{
+  "toolbarProps": {
+    "items": {
+      "type": "ToolbarItem[]",
+      "description": "Items to render: buttons, toggles, toggle groups, menus, separators, spacers, text and custom controls. Required for overflow=\"menu\". Leave it out and pass children to compose the toolbar yourself."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Toolbar content built from ToolbarButton, ToolbarToggleGroup, ToolbarMenuButton, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, ToolbarText and ToolbarControl. Used when items is not set."
+    },
+    "orientation": {
+      "type": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "description": "Layout direction. Also sets which arrow keys move focus: Left/Right for horizontal, Up/Down for vertical."
+    },
+    "size": {
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "'md'",
+      "description": "Size of the buttons and spacing. Buttons grow to 44×44px on touch screens."
+    },
+    "appearance": {
+      "type": "'plain' | 'outlined' | 'filled' | 'elevated' | 'floating'",
+      "default": "'outlined'",
+      "description": "Look of the toolbar surface. 'floating' gives a rounded pill with a shadow."
+    },
+    "overflow": {
+      "type": "'wrap' | 'scroll' | 'menu'",
+      "default": "'wrap'",
+      "description": "What happens when items do not fit. 'wrap' moves them to a new line, 'scroll' makes the toolbar scroll, 'menu' moves them into a 'More actions' menu (requires items; with children the toolbar scrolls)."
+    },
+    "labelPlacement": {
+      "type": "'end' | 'bottom'",
+      "default": "'end'",
+      "description": "Where visible button labels sit relative to their icon."
+    },
+    "showTooltips": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a tooltip with the label and shortcut on icon-only buttons. Mount <TooltipManager /> once at your app root."
+    },
+    "loop": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Arrow keys wrap from the last control back to the first."
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Stretch the toolbar to the width of its container. Set false to size it to its content."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable every button in the toolbar."
+    },
+    "start": {
+      "type": "ReactNode",
+      "description": "Content pinned to the start of the toolbar, such as a title. It never wraps or overflows."
+    },
+    "end": {
+      "type": "ReactNode",
+      "description": "Content pinned to the end of the toolbar, such as a primary action. It never wraps or overflows."
+    },
+    "overflowLabel": {
+      "type": "string",
+      "default": "'More actions'",
+      "description": "Accessible name and tooltip of the overflow menu button."
+    },
+    "overflowIcon": {
+      "type": "ComponentType<SVGProps<SVGSVGElement>> | ReactElement",
+      "description": "Icon for the overflow menu button. A horizontal ellipsis is used when not set."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name of the toolbar. Set this or ariaLabelledBy."
+    },
+    "ariaLabelledBy": {
+      "type": "string",
+      "description": "Id of the element that names the toolbar."
+    },
+    "id": {
+      "type": "string",
+      "description": "HTML id for the toolbar element."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class for the toolbar element."
+    }
+  },
+  "toolbarItemProps": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique key of the item."
+    },
+    "type": {
+      "type": "'button' | 'toggle' | 'toggle-group' | 'menu' | 'separator' | 'spacer' | 'text' | 'custom'",
+      "default": "'button'",
+      "description": "Kind of item. Each type takes the fields of the matching component below."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text and accessible name for button, toggle, toggle-group and menu items."
+    },
+    "icon": {
+      "type": "ComponentType<SVGProps<SVGSVGElement>> | ReactElement",
+      "description": "Icon for button, toggle and menu items."
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": "true without an icon, false with an icon",
+      "description": "Button, toggle and menu items: show the label next to the icon."
+    },
+    "shortcut": {
+      "type": "string",
+      "description": "Button and toggle items: keyboard shortcut shown in the tooltip and overflow menu."
+    },
+    "tooltip": {
+      "type": "ReactNode | false",
+      "description": "Button, toggle and menu items: tooltip content. Pass false to turn the tooltip off."
+    },
+    "onClick": {
+      "type": "() => void",
+      "description": "Button item: called when the button is pressed or picked from the overflow menu."
+    },
+    "variant": {
+      "type": "'default' | 'primary' | 'danger'",
+      "default": "'default'",
+      "description": "Button item: color of the button."
+    },
+    "badge": {
+      "type": "ReactNode",
+      "description": "Button item: small count or dot shown on the button's corner."
+    },
+    "pressed": {
+      "type": "boolean",
+      "description": "Toggle item: whether the toggle is on. Update it from onPressedChange."
+    },
+    "onPressedChange": {
+      "type": "(pressed: boolean) => void",
+      "description": "Toggle item: called with the new pressed state."
+    },
+    "selection": {
+      "type": "'single' | 'multiple'",
+      "default": "'single'",
+      "description": "Toggle-group item: whether one or several options can be on."
+    },
+    "options": {
+      "type": "ToolbarToggleOption[]",
+      "description": "Toggle-group item: the options ({ value, label, icon?, shortcut?, disabled? })."
+    },
+    "value": {
+      "type": "string | null | string[]",
+      "description": "Toggle-group item: the selected value (single) or values (multiple)."
+    },
+    "onValueChange": {
+      "type": "(value: string | null) => void | (value: string[]) => void",
+      "description": "Toggle-group item: called with the new selection."
+    },
+    "allowEmpty": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Single toggle-group item: pressing the selected option again clears the selection."
+    },
+    "showLabels": {
+      "type": "boolean",
+      "description": "Toggle-group item: show option labels next to their icons."
+    },
+    "entries": {
+      "type": "ToolbarMenuEntry[]",
+      "description": "Menu item: the entries of its dropdown menu."
+    },
+    "text": {
+      "type": "ReactNode",
+      "description": "Text item: content such as a status or count."
+    },
+    "render": {
+      "type": "() => ReactNode",
+      "description": "Custom item: renders any control, such as a search input or a dropdown. Arrow keys move focus into it."
+    },
+    "overflowEntries": {
+      "type": "ToolbarMenuEntry[]",
+      "description": "Custom item: menu entries shown in its place when it moves into the overflow menu. Without them the custom item always stays visible."
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the item visible when overflow=\"menu\"; other items move into the menu first."
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Leave the item out of the toolbar."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable the item."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class for the item."
+    }
+  },
+  "toolbarButtonProps": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Button text. When the label is hidden it becomes the accessible name and the tooltip."
+    },
+    "icon": {
+      "type": "ComponentType<SVGProps<SVGSVGElement>> | ReactElement",
+      "description": "Icon shown before or above the label."
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": "true without an icon, false with an icon",
+      "description": "Show the label next to the icon."
+    },
+    "shortcut": {
+      "type": "string",
+      "description": "Keyboard shortcut shown in the tooltip and overflow menu, for example 'Ctrl+B'."
+    },
+    "tooltip": {
+      "type": "ReactNode | false",
+      "description": "Tooltip content. Icon-only buttons show their label by default; pass false to turn the tooltip off."
+    },
+    "variant": {
+      "type": "'default' | 'primary' | 'danger'",
+      "default": "'default'",
+      "description": "Color of the button."
+    },
+    "pressed": {
+      "type": "boolean",
+      "description": "Makes the button a toggle and sets aria-pressed."
+    },
+    "badge": {
+      "type": "ReactNode",
+      "description": "Small count or dot shown on the button's corner."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable the button."
+    },
+    "onClick": {
+      "type": "(event: MouseEvent<HTMLButtonElement>) => void",
+      "description": "Click handler."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class."
+    },
+    "id": {
+      "type": "string",
+      "description": "HTML id."
+    }
+  },
+  "toolbarToggleGroupProps": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the group."
+    },
+    "options": {
+      "type": "ToolbarToggleOption[]",
+      "required": true,
+      "description": "Options: { value, label, icon?, shortcut?, disabled? }."
+    },
+    "selection": {
+      "type": "'single' | 'multiple'",
+      "default": "'single'",
+      "description": "Whether one or several options can be on."
+    },
+    "value": {
+      "type": "string | null | string[]",
+      "required": true,
+      "description": "Selected value for 'single', selected values for 'multiple'."
+    },
+    "onValueChange": {
+      "type": "(value: string | null) => void | (value: string[]) => void",
+      "required": true,
+      "description": "Called with the new selection."
+    },
+    "allowEmpty": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Single selection only: pressing the selected option again clears the selection."
+    },
+    "showLabels": {
+      "type": "boolean",
+      "description": "Show option labels next to their icons."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable every option."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class."
+    }
+  },
+  "toolbarMenuButtonProps": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Button text and accessible name of the menu."
+    },
+    "entries": {
+      "type": "ToolbarMenuEntry[]",
+      "required": true,
+      "description": "Menu entries."
+    },
+    "icon": {
+      "type": "ComponentType<SVGProps<SVGSVGElement>> | ReactElement",
+      "description": "Icon shown on the button."
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": "true without an icon, false with an icon",
+      "description": "Show the label next to the icon."
+    },
+    "showCaret": {
+      "type": "boolean",
+      "default": "same as showLabel",
+      "description": "Show a chevron that points to the menu."
+    },
+    "tooltip": {
+      "type": "ReactNode | false",
+      "description": "Tooltip content. Icon-only buttons show their label by default."
+    },
+    "placement": {
+      "type": "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
+      "default": "'bottom-start'",
+      "description": "Where the menu opens. It flips when there is not enough room."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable the button."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class."
+    },
+    "id": {
+      "type": "string",
+      "description": "HTML id of the button."
+    }
+  },
+  "toolbarMenuEntryProps": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique key of the entry."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Entry text."
+    },
+    "type": {
+      "type": "'item' | 'checkbox' | 'radio' | 'separator' | 'heading'",
+      "default": "'item'",
+      "description": "Kind of entry. 'checkbox' and 'radio' show a check mark when checked."
+    },
+    "icon": {
+      "type": "ComponentType<SVGProps<SVGSVGElement>> | ReactElement",
+      "description": "Icon shown before the label."
+    },
+    "shortcut": {
+      "type": "string",
+      "description": "Keyboard shortcut shown at the end of the entry."
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "Checked state for 'checkbox' and 'radio' entries."
+    },
+    "danger": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show the entry in the danger color."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable the entry."
+    },
+    "onSelect": {
+      "type": "() => void",
+      "description": "Called when the entry is picked. The menu then closes."
+    }
+  },
+  "toolbarPartsProps": {
+    "ToolbarGroup": {
+      "type": "{ label?: string; attached?: boolean; children: ReactNode; className?: string }",
+      "description": "Groups related controls. attached joins them into one segmented block."
+    },
+    "ToolbarSeparator": {
+      "type": "{ className?: string }",
+      "description": "Divider line between groups."
+    },
+    "ToolbarSpacer": {
+      "type": "{ className?: string }",
+      "description": "Flexible space that pushes the following controls to the end."
+    },
+    "ToolbarText": {
+      "type": "{ children: ReactNode; className?: string }",
+      "description": "Muted text such as a status or selection count."
+    },
+    "ToolbarControl": {
+      "type": "{ children: ReactNode; grow?: boolean; className?: string }",
+      "description": "Wraps any control (search input, dropdown, split button) so arrow keys move focus into it. grow lets it take the remaining space."
+    }
+  }
+}
