@@ -137,7 +137,7 @@
         "build-cli": "node scripts/generate-manifest.mjs && vite build --config vite.cli.config.ts",
         "build-all": "npm run build-lib && npm run build-cli",
         "generate-manifest": "node scripts/generate-manifest.mjs",
-        "test": "node scripts/verify-cli.mjs && node scripts/css-wiring/verify-css-wiring.mjs && node scripts/exports-runtime/verify-exports-runtime.mjs --no-build && node scripts/tree-shaking/verify-tree-shaking.mjs --no-build && node scripts/exports/verify-exports.mjs --no-build",
+        "test": "node scripts/verify-cli.mjs && node scripts/css-wiring/verify-css-wiring.mjs && node scripts/exports-runtime/verify-exports-runtime.mjs --no-build && node scripts/tree-shaking/verify-tree-shaking.mjs --no-build && node scripts/exports/verify-exports.mjs --no-build && node scripts/ssr/verify-ssr.mjs",
         "test:css": "node scripts/css-wiring/verify-css-wiring.mjs",
         "test:css:fast": "node scripts/css-wiring/verify-css-wiring.mjs --no-build",
         "test:runtime": "node scripts/exports-runtime/verify-exports-runtime.mjs",
@@ -146,6 +146,7 @@
         "test:tree:fast": "node scripts/tree-shaking/verify-tree-shaking.mjs --no-build",
         "test:exports": "node scripts/exports/verify-exports.mjs",
         "test:exports:fast": "node scripts/exports/verify-exports.mjs --no-build",
+        "test:ssr": "node scripts/ssr/verify-ssr.mjs",
         "prepublishOnly": "npm run build-all",
         "lint": "eslint ."
     },
