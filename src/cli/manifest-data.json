@@ -1717,6 +1717,47 @@
       }
     },
     {
+      "id": "heatmap",
+      "name": "Heatmap",
+      "kind": "directory",
+      "sourcePath": "components/heatmap",
+      "entryFile": "components/heatmap/index.ts",
+      "files": [
+        "CalendarHeatmap.scss",
+        "CalendarHeatmap.tsx",
+        "Heatmap.scss",
+        "Heatmap.tsx",
+        "HeatmapCellView.tsx",
+        "HeatmapGrid.tsx",
+        "HeatmapLegend.tsx",
+        "HeatmapTooltip.tsx",
+        "heatmap-model.ts",
+        "heatmap-scale.ts",
+        "heatmap-types.ts",
+        "index.ts"
+      ],
+      "category": "Charts & Boards",
+      "label": "Heatmap",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "html-editor",
       "name": "HtmlEditor",
       "kind": "directory",
@@ -4259,6 +4300,24 @@
         "utils": [
           "layer-stack"
         ],
+        "shared": [],
+        "external": [
+          "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "useIsomorphicLayoutEffect",
+      "name": "useIsomorphicLayoutEffect",
+      "sourcePath": "hooks/useIsomorphicLayoutEffect.ts",
+      "files": [
+        "useIsomorphicLayoutEffect.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "hooks": [],
+        "utils": [],
         "shared": [],
         "external": [
           "react"

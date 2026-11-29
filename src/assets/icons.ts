@@ -96,6 +96,7 @@ export { default as TrashIcon } from './icons/trash.svg?react';
 export { default as UploadIcon } from './icons/upload.svg?react';
 export { default as UserGroupIcon } from './icons/user-group.svg?react';
 export { default as UserIcon } from './icons/user.svg?react';
+export { default as UserFilledIcon } from './icons/user-filled.svg?react';
 export { default as WarningIcon } from './icons/warning.svg?react';
 export { default as WebsiteIcon } from './icons/web.svg?react';
 export { default as BoldIcon } from './icons/bold.svg?react';

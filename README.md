@@ -232,6 +232,7 @@ function Counter() {
 | Knob              | Circular value indicator with optional drag editing                                             |
 | Activity Gauge    | Concentric multi-series ring chart                                                              |
 | Sparkline         | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
+| Heatmap           | Matrix and calendar heatmaps with color scales, legends, summaries and selection                |
 
 ### Codes
 

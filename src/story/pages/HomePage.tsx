@@ -179,6 +179,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/chip': () => import('./chip/BasicUsage'),
     '/components/alert': () => import('./alert/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
+    '/components/heatmap': () => import('./heatmap/BasicUsage'),
     '/components/date-picker': () => import('./date-picker/BasicUsage'),
     '/components/app-shell': () => import('./app-shell/BasicUsage'),
 };
@@ -491,6 +492,12 @@ const chartBoardComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Sparkline',
         description: 'Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie',
         path: '/components/sparkline',
+        badge: 'New',
+    },
+    {
+        title: 'Heatmap',
+        description: 'Matrix and calendar heatmaps with color scales, legends, summaries and selection',
+        path: '/components/heatmap',
         badge: 'New',
     },
 ];

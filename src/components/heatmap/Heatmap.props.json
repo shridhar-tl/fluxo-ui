@@ -1,0 +1,539 @@
+{
+  "heatmapProps": {
+    "data": {
+      "type": "(number | null)[][] | { x: string | number; y: string | number; value: number | null; label?: string; color?: string; meta?: unknown }[]",
+      "description": "Rows of values, or a list of cells keyed by x and y. null, NaN and missing values render as empty cells. Cell keys are 'row:column' for rows of values and 'y::x' for cell lists."
+    },
+    "xLabels": {
+      "type": "(string | number)[]",
+      "description": "Column labels. With a cell list they also set the column order and drop unknown columns."
+    },
+    "yLabels": {
+      "type": "(string | number)[]",
+      "description": "Row labels. With a cell list they also set the row order and drop unknown rows."
+    },
+    "aggregate": {
+      "type": "'sum' | 'avg' | 'min' | 'max' | 'count' | 'last'",
+      "default": "'sum'",
+      "description": "How duplicate x/y entries in a cell list are combined."
+    },
+    "cellSize": {
+      "type": "number | 'auto'",
+      "default": "'auto'",
+      "description": "Cell width in pixels, or 'auto' to fill the container width."
+    },
+    "cellHeight": {
+      "type": "number",
+      "description": "Cell height in pixels. Cells are square when omitted."
+    },
+    "minCellSize": {
+      "type": "number",
+      "default": "14",
+      "description": "Minimum cell width when cellSize is 'auto'. The grid scrolls horizontally below it."
+    },
+    "xAxisPosition": {
+      "type": "'top' | 'bottom' | 'none'",
+      "default": "'top'",
+      "description": "Column label placement."
+    },
+    "yAxisPosition": {
+      "type": "'left' | 'right' | 'none'",
+      "default": "'left'",
+      "description": "Row label placement."
+    },
+    "xLabelOrientation": {
+      "type": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "description": "Column label direction. Use vertical for long labels."
+    },
+    "xLabelInterval": {
+      "type": "number",
+      "default": "1",
+      "description": "Show every nth column label. Hidden labels stay available to screen readers."
+    },
+    "formatXLabel": {
+      "type": "(label: string, index: number) => string",
+      "description": "Formats column labels."
+    },
+    "formatYLabel": {
+      "type": "(label: string, index: number) => string",
+      "description": "Formats row labels."
+    },
+    "xAxisTitle": {
+      "type": "string",
+      "description": "Title along the column axis."
+    },
+    "yAxisTitle": {
+      "type": "string",
+      "description": "Title along the row axis."
+    },
+    "rowSummary": {
+      "type": "'sum' | 'avg' | 'min' | 'max' | 'count' | ((values: number[]) => number)",
+      "description": "Adds a summary column for each row."
+    },
+    "columnSummary": {
+      "type": "'sum' | 'avg' | 'min' | 'max' | 'count' | ((values: number[]) => number)",
+      "description": "Adds a summary row for each column."
+    },
+    "summaryLabel": {
+      "type": "string",
+      "default": "'Total'",
+      "description": "Header for the summary row and column."
+    },
+    "formatSummary": {
+      "type": "(value: number) => string",
+      "description": "Formats summary values."
+    },
+    "scheme": {
+      "type": "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'github' | 'heat' | 'ocean' | 'viridis' | 'magma' | 'diverging' | 'spectral'",
+      "default": "'primary'",
+      "description": "Built-in color scheme. Tone schemes, github and diverging adapt to light and dark mode."
+    },
+    "colors": {
+      "type": "string[]",
+      "description": "Custom color stops from low to high. Any CSS color, including var(--eui-*) values. Overrides scheme."
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Reverse the color stops."
+    },
+    "scaleType": {
+      "type": "'linear' | 'sqrt' | 'log' | 'quantile'",
+      "default": "'linear'",
+      "description": "How values map to colors. sqrt and log spread skewed data; quantile spreads values by rank."
+    },
+    "steps": {
+      "type": "number",
+      "description": "Split the scale into this many discrete color levels (1–20)."
+    },
+    "thresholds": {
+      "type": "number[]",
+      "description": "Explicit level breakpoints. Creates thresholds.length + 1 levels and overrides steps."
+    },
+    "min": {
+      "type": "number",
+      "description": "Fixed lower bound of the color domain. Lower values are clamped."
+    },
+    "max": {
+      "type": "number",
+      "description": "Fixed upper bound of the color domain. Higher values are clamped."
+    },
+    "center": {
+      "type": "number",
+      "description": "Midpoint for diverging data. Values below and above it map to opposite ends of the scheme."
+    },
+    "emptyColor": {
+      "type": "string",
+      "default": "'color-mix(in srgb, var(--eui-text-muted) 16%, transparent)'",
+      "description": "Background for cells without data."
+    },
+    "zeroIsEmpty": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Render zero values with the empty color and leave them out of the color domain."
+    },
+    "cellGap": {
+      "type": "number",
+      "default": "2",
+      "description": "Gap between cells in pixels."
+    },
+    "cellShape": {
+      "type": "'square' | 'rounded' | 'circle'",
+      "default": "'rounded'",
+      "description": "Cell shape."
+    },
+    "cellRadius": {
+      "type": "number",
+      "description": "Corner radius in pixels. Overrides the radius of the shape."
+    },
+    "cellStyle": {
+      "type": "'fill' | 'bubble'",
+      "default": "'fill'",
+      "description": "fill colors the whole cell; bubble draws a shape sized by value."
+    },
+    "showValues": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Print each value inside its cell with auto-contrast text."
+    },
+    "valueTextColor": {
+      "type": "string",
+      "description": "Fixed color for in-cell values."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "Formats values in cells, tooltips, the legend and screen reader text."
+    },
+    "valueLabel": {
+      "type": "string",
+      "description": "Unit appended to values, e.g. 'commits'."
+    },
+    "legend": {
+      "type": "'gradient' | 'steps' | 'none'",
+      "default": "'gradient'",
+      "description": "Legend style."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'right'",
+      "default": "'bottom'",
+      "description": "Legend placement."
+    },
+    "legendLabels": {
+      "type": "[string, string]",
+      "description": "Labels for the low and high ends of the legend."
+    },
+    "legendTitle": {
+      "type": "string",
+      "description": "Legend heading."
+    },
+    "interactiveLegend": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Hover or click step swatches to highlight the matching cells."
+    },
+    "highlight": {
+      "type": "'none' | 'cell' | 'crosshair'",
+      "default": "'cell'",
+      "description": "Hover emphasis. crosshair also marks the active row and column."
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a tooltip for the hovered or focused cell."
+    },
+    "renderTooltip": {
+      "type": "(cell: HeatmapCellInfo ({ key, row, column, x, y, value, level, label?, date?, meta? })) => ReactNode",
+      "description": "Custom tooltip content."
+    },
+    "renderCell": {
+      "type": "(cell: HeatmapCellInfo) => ReactNode",
+      "description": "Custom content inside each cell."
+    },
+    "cellClassName": {
+      "type": "(cell: HeatmapCellInfo) => string | undefined",
+      "description": "Extra class name per cell."
+    },
+    "onCellClick": {
+      "type": "(cell: HeatmapCellInfo, event) => void",
+      "description": "Called when a cell is clicked or activated with Enter or Space."
+    },
+    "onCellHover": {
+      "type": "(cell: HeatmapCellInfo | null) => void",
+      "description": "Called when the hovered or focused cell changes."
+    },
+    "selectionMode": {
+      "type": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "description": "Cell selection behavior."
+    },
+    "selectedKeys": {
+      "type": "string[]",
+      "description": "Controlled selected cell keys."
+    },
+    "defaultSelectedKeys": {
+      "type": "string[]",
+      "description": "Initially selected cell keys (uncontrolled)."
+    },
+    "onSelectionChange": {
+      "type": "(keys: string[], cells: HeatmapCellInfo[]) => void",
+      "description": "Called when the selection changes."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Staggered entrance animation. Turned off automatically for reduced motion."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a pulsing placeholder grid."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Message shown when there are no values."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name for the grid. A summary is generated when omitted."
+    },
+    "locale": {
+      "type": "string",
+      "description": "Locale for number formatting. Set it when server rendering so server and browser output match."
+    },
+    "className": {
+      "type": "string",
+      "description": "Root class name."
+    },
+    "style": {
+      "type": "CSSProperties",
+      "description": "Root inline style."
+    },
+    "id": {
+      "type": "string",
+      "description": "Root element id."
+    }
+  },
+  "calendarHeatmapProps": {
+    "data": {
+      "type": "{ date: string | Date; value: number | null; label?: string; color?: string; meta?: unknown }[] | Record<string, number | null>",
+      "description": "Values by day. Dates are 'YYYY-MM-DD' strings or Date objects, read in local time. Cell keys are 'YYYY-MM-DD'."
+    },
+    "startDate": {
+      "type": "string | Date",
+      "default": "364 days before endDate",
+      "description": "First day shown."
+    },
+    "endDate": {
+      "type": "string | Date",
+      "default": "today",
+      "description": "Last day shown. Ranges are limited to 3700 days. Set it when server rendering so server and browser show the same days."
+    },
+    "weekStart": {
+      "type": "0 | 1 | 6",
+      "default": "0",
+      "description": "First day of the week: 0 Sunday, 1 Monday, 6 Saturday."
+    },
+    "orientation": {
+      "type": "'horizontal' | 'vertical'",
+      "default": "'horizontal'",
+      "description": "horizontal puts weeks in columns; vertical puts weeks in rows."
+    },
+    "cellSize": {
+      "type": "number",
+      "default": "12",
+      "description": "Cell size in pixels."
+    },
+    "aggregate": {
+      "type": "'sum' | 'avg' | 'min' | 'max' | 'count' | 'last'",
+      "default": "'sum'",
+      "description": "How entries on the same day are combined."
+    },
+    "showMonthLabels": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show month labels."
+    },
+    "showWeekdayLabels": {
+      "type": "boolean | 'alternate'",
+      "default": "'alternate'",
+      "description": "Show weekday labels. alternate shows every other day."
+    },
+    "formatMonthLabel": {
+      "type": "(date: Date) => string",
+      "description": "Formats month labels."
+    },
+    "formatWeekdayLabel": {
+      "type": "(weekday: number) => string",
+      "description": "Formats weekday labels (0 is Sunday)."
+    },
+    "formatDate": {
+      "type": "(date: Date) => string",
+      "description": "Formats dates in tooltips and screen reader text."
+    },
+    "highlightToday": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Outline the cell for the current day."
+    },
+    "scrollToEnd": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Scroll to the most recent week when the calendar overflows."
+    },
+    "scheme": {
+      "type": "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'github' | 'heat' | 'ocean' | 'viridis' | 'magma' | 'diverging' | 'spectral'",
+      "default": "'github'",
+      "description": "Built-in color scheme. Tone schemes, github and diverging adapt to light and dark mode."
+    },
+    "colors": {
+      "type": "string[]",
+      "description": "Custom color stops from low to high. Any CSS color, including var(--eui-*) values. Overrides scheme."
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Reverse the color stops."
+    },
+    "scaleType": {
+      "type": "'linear' | 'sqrt' | 'log' | 'quantile'",
+      "default": "'linear'",
+      "description": "How values map to colors. sqrt and log spread skewed data; quantile spreads values by rank."
+    },
+    "steps": {
+      "type": "number",
+      "default": "4",
+      "description": "Split the scale into this many discrete color levels (1–20)."
+    },
+    "thresholds": {
+      "type": "number[]",
+      "description": "Explicit level breakpoints. Creates thresholds.length + 1 levels and overrides steps."
+    },
+    "min": {
+      "type": "number",
+      "description": "Fixed lower bound of the color domain. Lower values are clamped."
+    },
+    "max": {
+      "type": "number",
+      "description": "Fixed upper bound of the color domain. Higher values are clamped."
+    },
+    "center": {
+      "type": "number",
+      "description": "Midpoint for diverging data. Values below and above it map to opposite ends of the scheme."
+    },
+    "emptyColor": {
+      "type": "string",
+      "default": "'color-mix(in srgb, var(--eui-text-muted) 16%, transparent)'",
+      "description": "Background for cells without data."
+    },
+    "zeroIsEmpty": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Render zero values with the empty color and leave them out of the color domain."
+    },
+    "cellGap": {
+      "type": "number",
+      "default": "3",
+      "description": "Gap between cells in pixels."
+    },
+    "cellShape": {
+      "type": "'square' | 'rounded' | 'circle'",
+      "default": "'rounded'",
+      "description": "Cell shape."
+    },
+    "cellRadius": {
+      "type": "number",
+      "default": "2",
+      "description": "Corner radius in pixels. Overrides the radius of the shape."
+    },
+    "cellStyle": {
+      "type": "'fill' | 'bubble'",
+      "default": "'fill'",
+      "description": "fill colors the whole cell; bubble draws a shape sized by value."
+    },
+    "showValues": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Print each value inside its cell with auto-contrast text."
+    },
+    "valueTextColor": {
+      "type": "string",
+      "description": "Fixed color for in-cell values."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "Formats values in cells, tooltips, the legend and screen reader text."
+    },
+    "valueLabel": {
+      "type": "string",
+      "description": "Unit appended to values, e.g. 'commits'."
+    },
+    "legend": {
+      "type": "'gradient' | 'steps' | 'none'",
+      "default": "'steps'",
+      "description": "Legend style."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'right'",
+      "default": "'bottom'",
+      "description": "Legend placement."
+    },
+    "legendLabels": {
+      "type": "[string, string]",
+      "default": "['Less', 'More']",
+      "description": "Labels for the low and high ends of the legend."
+    },
+    "legendTitle": {
+      "type": "string",
+      "description": "Legend heading."
+    },
+    "interactiveLegend": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Hover or click step swatches to highlight the matching cells."
+    },
+    "highlight": {
+      "type": "'none' | 'cell' | 'crosshair'",
+      "default": "'cell'",
+      "description": "Hover emphasis. crosshair also marks the active row and column."
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a tooltip for the hovered or focused cell."
+    },
+    "renderTooltip": {
+      "type": "(cell: HeatmapCellInfo ({ key, row, column, x, y, value, level, label?, date?, meta? })) => ReactNode",
+      "description": "Custom tooltip content."
+    },
+    "renderCell": {
+      "type": "(cell: HeatmapCellInfo) => ReactNode",
+      "description": "Custom content inside each cell."
+    },
+    "cellClassName": {
+      "type": "(cell: HeatmapCellInfo) => string | undefined",
+      "description": "Extra class name per cell."
+    },
+    "onCellClick": {
+      "type": "(cell: HeatmapCellInfo, event) => void",
+      "description": "Called when a cell is clicked or activated with Enter or Space."
+    },
+    "onCellHover": {
+      "type": "(cell: HeatmapCellInfo | null) => void",
+      "description": "Called when the hovered or focused cell changes."
+    },
+    "selectionMode": {
+      "type": "'none' | 'single' | 'multiple'",
+      "default": "'none'",
+      "description": "Cell selection behavior."
+    },
+    "selectedKeys": {
+      "type": "string[]",
+      "description": "Controlled selected cell keys."
+    },
+    "defaultSelectedKeys": {
+      "type": "string[]",
+      "description": "Initially selected cell keys (uncontrolled)."
+    },
+    "onSelectionChange": {
+      "type": "(keys: string[], cells: HeatmapCellInfo[]) => void",
+      "description": "Called when the selection changes."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Staggered entrance animation. Turned off automatically for reduced motion."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a pulsing placeholder grid."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Message shown when there are no values."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name for the grid. A summary is generated when omitted."
+    },
+    "locale": {
+      "type": "string",
+      "description": "Locale for numbers and for month, weekday and date names. Set it when server rendering so server and browser output match."
+    },
+    "className": {
+      "type": "string",
+      "description": "Root class name."
+    },
+    "style": {
+      "type": "CSSProperties",
+      "description": "Root inline style."
+    },
+    "id": {
+      "type": "string",
+      "description": "Root element id."
+    }
+  }
+}

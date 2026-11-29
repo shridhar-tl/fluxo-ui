@@ -111,6 +111,7 @@ const BadgePage = React.lazy(() => import('./story/pages/badge/BadgePage'));
 const ChipPage = React.lazy(() => import('./story/pages/chip/ChipPage'));
 const AlertPage = React.lazy(() => import('./story/pages/alert/AlertPage'));
 const SparklinePage = React.lazy(() => import('./story/pages/sparkline/SparklinePage'));
+const HeatmapPage = React.lazy(() => import('./story/pages/heatmap/HeatmapPage'));
 const DatePickerPage = React.lazy(() => import('./story/pages/date-picker/DatePickerPage'));
 const AppShellPage = React.lazy(() => import('./story/pages/app-shell/AppShellPage'));
 const DiffViewerPage = React.lazy(() => import('./story/pages/diff-viewer/DiffViewerPage'));
@@ -689,6 +690,7 @@ const App: React.FC = () => {
                     <Route path="/components/chip" element={<LayoutWrapper><ChipPage /></LayoutWrapper>} />
                     <Route path="/components/alert" element={<LayoutWrapper><AlertPage /></LayoutWrapper>} />
                     <Route path="/components/sparkline" element={<LayoutWrapper><SparklinePage /></LayoutWrapper>} />
+                    <Route path="/components/heatmap" element={<LayoutWrapper><HeatmapPage /></LayoutWrapper>} />
                     <Route path="/components/date-picker" element={<LayoutWrapper><DatePickerPage /></LayoutWrapper>} />
                     <Route path="/components/app-shell" element={<LayoutWrapper><AppShellPage /></LayoutWrapper>} />
                     <Route path="/components/diff-viewer" element={<LayoutWrapper><DiffViewerPage /></LayoutWrapper>} />
