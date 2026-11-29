@@ -49,6 +49,7 @@ const SplitterPage = React.lazy(() => import('./story/pages/splitter/SplitterPag
 const TablePage = React.lazy(() => import('./story/pages/table/TablePage'));
 const GanttChartPage = React.lazy(() => import('./story/pages/gantt-chart/GanttChartPage'));
 const KanbanBoardPage = React.lazy(() => import('./story/pages/kanban-board/KanbanBoardPage'));
+const FlowDesignerPage = React.lazy(() => import('./story/pages/flow-designer/FlowDesignerPage'));
 const ResourceTimelinePage = React.lazy(() => import('./story/pages/resource-timeline/ResourceTimelinePage'));
 const PdfToolkitPage = React.lazy(() => import('./story/pages/pdf-toolkit/PdfToolkitPage'));
 const CanvasDrawPage = React.lazy(() => import('./story/pages/canvas-draw/CanvasDrawPage'));
@@ -456,6 +457,14 @@ const App: React.FC = () => {
                         element={
                             <LayoutWrapper>
                                 <KanbanBoardPage />
+                            </LayoutWrapper>
+                        }
+                    />
+                    <Route
+                        path="/components/flow-designer"
+                        element={
+                            <LayoutWrapper>
+                                <FlowDesignerPage />
                             </LayoutWrapper>
                         }
                     />

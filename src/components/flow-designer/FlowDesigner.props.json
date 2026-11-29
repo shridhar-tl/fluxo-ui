@@ -1,0 +1,633 @@
+{
+  "designerProps": {
+    "nodeTypes": {
+      "type": "FlowNodeTypeDefinition[]",
+      "required": true,
+      "description": "Step types users can add. Each type defines its label, icon, colour, ports, inspector fields, limits and validation."
+    },
+    "value": {
+      "type": "FlowValue",
+      "description": "Controlled flow value with nodes and edges. Pair it with onChange."
+    },
+    "defaultValue": {
+      "type": "FlowValue",
+      "description": "Initial flow value when the designer manages its own state."
+    },
+    "onChange": {
+      "type": "(value: FlowValue, change: FlowChange) => void",
+      "description": "Called after every change with the new value and a description of what changed."
+    },
+    "layout": {
+      "type": "\"free\" | \"pipeline\"",
+      "default": "free",
+      "description": "free lets people place steps anywhere on the canvas. pipeline arranges steps automatically as a connected path with + buttons between and after steps."
+    },
+    "direction": {
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "vertical",
+      "description": "Direction the flow runs in. Controls port placement and pipeline layout."
+    },
+    "edgeType": {
+      "type": "\"bezier\" | \"smoothstep\" | \"step\" | \"straight\"",
+      "default": "smoothstep in pipeline layout, bezier in free layout",
+      "description": "Default line style for connections. Individual edges can override it."
+    },
+    "background": {
+      "type": "\"dots\" | \"lines\" | \"cross\" | \"none\"",
+      "default": "dots",
+      "description": "Canvas background pattern."
+    },
+    "gridSize": {
+      "type": "number",
+      "default": 20,
+      "description": "Spacing of the background pattern and the snapping grid, in pixels."
+    },
+    "snapToGrid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Snap moved steps to the grid in free layout."
+    },
+    "height": {
+      "type": "number | string",
+      "default": 600,
+      "description": "Height of the designer."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class for the root element."
+    },
+    "style": {
+      "type": "CSSProperties",
+      "description": "Inline styles for the root element."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": "Flow designer",
+      "description": "Accessible name of the canvas."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show the flow without allowing edits. The palette is hidden, while selection, panning, zooming and the settings panel in view mode still work."
+    },
+    "connectable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow drawing connections by dragging from a port in free layout."
+    },
+    "allowSelfLoops": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow a step to connect to itself."
+    },
+    "allowCycles": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow connections that loop back to an earlier step."
+    },
+    "showPalette": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the step palette on the left. It is always hidden when readOnly is set."
+    },
+    "showInspector": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the settings panel for the selected step or connection."
+    },
+    "showToolbar": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the zoom, history and view toolbar."
+    },
+    "showMinimap": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the overview map. It can also be toggled from the toolbar."
+    },
+    "showEdgeAddButtons": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show + buttons on connections so people can insert a step in between."
+    },
+    "paletteTitle": {
+      "type": "string",
+      "default": "Steps",
+      "description": "Heading of the step palette."
+    },
+    "paletteWidth": {
+      "type": "number",
+      "default": 252,
+      "description": "Width of the palette in pixels."
+    },
+    "inspectorWidth": {
+      "type": "number",
+      "default": 320,
+      "description": "Width of the settings panel in pixels."
+    },
+    "minZoom": {
+      "type": "number",
+      "default": 0.2,
+      "description": "Smallest zoom level."
+    },
+    "maxZoom": {
+      "type": "number",
+      "default": 2,
+      "description": "Largest zoom level."
+    },
+    "defaultViewport": {
+      "type": "FlowViewport",
+      "description": "Initial pan offset and zoom. When set, it is used instead of fitting the flow on first render."
+    },
+    "fitViewOnInit": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fit the whole flow into view on first render. Has no effect when defaultViewport is set."
+    },
+    "zoomOnScroll": {
+      "type": "boolean",
+      "default": false,
+      "description": "Zoom with the mouse wheel instead of panning. Ctrl or Cmd + wheel always zooms."
+    },
+    "nodeWidth": {
+      "type": "number",
+      "default": 248,
+      "description": "Default step width in pixels. A step type can set its own width."
+    },
+    "nodeSpacing": {
+      "type": "number",
+      "default": 48,
+      "description": "Gap between sibling steps in pipeline layout."
+    },
+    "rankSpacing": {
+      "type": "number",
+      "default": 72,
+      "description": "Gap between consecutive steps in pipeline layout and tidy up."
+    },
+    "validation": {
+      "type": "\"live\" | \"manual\" | \"off\"",
+      "default": "manual",
+      "description": "live checks the flow after every change, manual checks when people choose Check flow or you call validate()."
+    },
+    "highlightPath": {
+      "type": "FlowId[]",
+      "description": "Step ids to highlight, for example the path a conversation took. Other steps are muted."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "description": "Message shown on an empty canvas."
+    },
+    "isValidConnection": {
+      "type": "(connection: FlowConnection, value: FlowValue) => boolean",
+      "description": "Extra rule for allowing a connection. Return false to reject it."
+    },
+    "validate": {
+      "type": "(value: FlowValue) => FlowIssue[]",
+      "description": "Extra flow-wide checks that run with the built-in ones."
+    },
+    "createId": {
+      "type": "(kind: 'node' | 'edge') => string",
+      "description": "Generate ids for new steps and connections."
+    },
+    "renderNodeContent": {
+      "type": "(context: FlowNodeRenderContext) => ReactNode",
+      "description": "Custom body for every step. A step type render function takes priority."
+    },
+    "renderInspector": {
+      "type": "(context: FlowInspectorContext) => ReactNode",
+      "description": "Replace the generated settings form for the selected step."
+    },
+    "renderEdgeLabel": {
+      "type": "(edge: FlowEdge) => ReactNode",
+      "description": "Custom content for connection labels."
+    },
+    "toolbarStart": {
+      "type": "ReactNode | ((context: FlowToolbarContext) => ReactNode)",
+      "description": "Content added at the start of the toolbar."
+    },
+    "toolbarEnd": {
+      "type": "ReactNode | ((context: FlowToolbarContext) => ReactNode)",
+      "description": "Content added at the end of the toolbar."
+    },
+    "onNodeAdd": {
+      "type": "(node: FlowNode) => void",
+      "description": "Called when a step is added."
+    },
+    "onNodesDelete": {
+      "type": "(nodes: FlowNode[]) => void",
+      "description": "Called when steps are deleted."
+    },
+    "onConnect": {
+      "type": "(edge: FlowEdge) => void",
+      "description": "Called when a connection is created."
+    },
+    "onEdgesDelete": {
+      "type": "(edges: FlowEdge[]) => void",
+      "description": "Called when connections are removed, including connections removed because their step or port no longer exists."
+    },
+    "onNodeClick": {
+      "type": "(node: FlowNode, event: React.MouseEvent) => void",
+      "description": "Called when a step is clicked."
+    },
+    "onNodeDoubleClick": {
+      "type": "(node: FlowNode, event: React.MouseEvent) => void",
+      "description": "Called when a step is double-clicked. The settings panel also opens."
+    },
+    "onEdgeClick": {
+      "type": "(edge: FlowEdge, event: React.MouseEvent) => void",
+      "description": "Called when a connection is clicked."
+    },
+    "onSelectionChange": {
+      "type": "(selection: FlowSelection) => void",
+      "description": "Called when the selected steps or connections change."
+    },
+    "onViewportChange": {
+      "type": "(viewport: FlowViewport) => void",
+      "description": "Called when the canvas is panned or zoomed."
+    },
+    "onValidate": {
+      "type": "(issues: FlowIssue[]) => void",
+      "description": "Called with the result of every check."
+    }
+  },
+  "nodeTypeProps": {
+    "type": {
+      "type": "string",
+      "required": true,
+      "description": "Unique key stored on each node."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Name shown in the palette, picker and step header."
+    },
+    "description": {
+      "type": "string",
+      "description": "Short explanation shown in the palette and picker."
+    },
+    "category": {
+      "type": "string",
+      "default": "Steps",
+      "description": "Palette group."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "description": "Icon shown in the palette and step header. The first letter of the label is used when omitted."
+    },
+    "color": {
+      "type": "string",
+      "description": "Accent colour of the step."
+    },
+    "keywords": {
+      "type": "string[]",
+      "description": "Extra search terms for the palette and picker."
+    },
+    "inputs": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the step accepts incoming connections. Set false for start steps."
+    },
+    "outputs": {
+      "type": "FlowPort[] | ((node: FlowNode) => FlowPort[])",
+      "default": "[{ id: 'out' }]",
+      "description": "Outgoing ports. Use a function to derive ports from node data, for example one port per option. Pass [] for end steps."
+    },
+    "maxInstances": {
+      "type": "number",
+      "description": "Maximum number of steps of this type in a flow."
+    },
+    "minInstances": {
+      "type": "number",
+      "description": "Minimum number of steps of this type required by validation."
+    },
+    "deletable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether steps of this type can be deleted."
+    },
+    "duplicable": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether steps of this type can be duplicated or copied."
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide the type from the palette and picker while still rendering existing steps."
+    },
+    "width": {
+      "type": "number",
+      "description": "Step width for this type."
+    },
+    "defaultLabel": {
+      "type": "string",
+      "description": "Name given to new steps. The type label is used when omitted."
+    },
+    "defaultData": {
+      "type": "FlowNodeDataRecord | (() => FlowNodeDataRecord)",
+      "description": "Initial data for new steps."
+    },
+    "fields": {
+      "type": "FlowFieldDefinition[]",
+      "description": "Settings shown in the inspector. Supports text, textarea, number, select, multiselect, chips, switch, list and custom fields."
+    },
+    "summary": {
+      "type": "(node: FlowNode) => ReactNode",
+      "description": "Short body text shown inside the step."
+    },
+    "render": {
+      "type": "(context: FlowNodeRenderContext) => ReactNode",
+      "description": "Fully custom step body."
+    },
+    "validate": {
+      "type": "(node: FlowNode, value: FlowValue) => string[]",
+      "description": "Return messages for problems with a step."
+    },
+    "className": {
+      "type": "string",
+      "description": "CSS class added to steps of this type."
+    }
+  },
+  "fieldProps": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Key in node.data."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Field label."
+    },
+    "type": {
+      "type": "\"text\" | \"textarea\" | \"number\" | \"select\" | \"multiselect\" | \"chips\" | \"switch\" | \"list\" | \"custom\"",
+      "required": true,
+      "description": "Control to render. custom uses the render function."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Placeholder text."
+    },
+    "helperText": {
+      "type": "string",
+      "description": "Help text shown under the control."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Report an issue when the value is empty."
+    },
+    "options": {
+      "type": "FlowFieldOption[]",
+      "description": "Choices for select and multiselect fields."
+    },
+    "min": {
+      "type": "number",
+      "description": "Minimum for number fields."
+    },
+    "max": {
+      "type": "number",
+      "description": "Maximum for number fields."
+    },
+    "maxLength": {
+      "type": "number",
+      "description": "Maximum length for text fields."
+    },
+    "rows": {
+      "type": "number",
+      "description": "Rows for textarea fields."
+    },
+    "defaultValue": {
+      "type": "unknown",
+      "description": "Value used when the data has none."
+    },
+    "itemFields": {
+      "type": "FlowFieldDefinition[]",
+      "description": "Fields of each item in a list field."
+    },
+    "itemLabel": {
+      "type": "string",
+      "description": "Name of a single list item, for example Option."
+    },
+    "addLabel": {
+      "type": "string",
+      "description": "Label of the add button in a list field."
+    },
+    "minItems": {
+      "type": "number",
+      "description": "Minimum number of list items."
+    },
+    "maxItems": {
+      "type": "number",
+      "description": "Maximum number of list items, chips or selected options."
+    },
+    "visible": {
+      "type": "(data: FlowNodeDataRecord) => boolean",
+      "description": "Show the field only when this returns true."
+    },
+    "validate": {
+      "type": "(value: unknown, data: FlowNodeDataRecord) => string | undefined",
+      "description": "Return a message when the value is not valid. It is reported as an issue on the step."
+    },
+    "render": {
+      "type": "(context: FlowFieldRenderContext) => ReactNode",
+      "description": "Control for custom fields. The context has field, value, data, id, readOnly and onChange."
+    }
+  },
+  "nodeProps": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique step id."
+    },
+    "type": {
+      "type": "string",
+      "required": true,
+      "description": "Key of the step type."
+    },
+    "label": {
+      "type": "string",
+      "description": "Step name."
+    },
+    "description": {
+      "type": "string",
+      "description": "Notes shown in the step body when there is no summary."
+    },
+    "position": {
+      "type": "FlowPoint",
+      "description": "Canvas position in free layout. Pipeline layout calculates positions itself."
+    },
+    "data": {
+      "type": "Record<string, unknown>",
+      "description": "Values edited by the step type fields."
+    },
+    "color": {
+      "type": "string",
+      "description": "Accent colour that overrides the type colour."
+    },
+    "locked": {
+      "type": "boolean",
+      "description": "Prevent moving, editing, deleting and relocating the step."
+    },
+    "deletable": {
+      "type": "boolean",
+      "description": "Override whether the step can be deleted."
+    },
+    "collapsed": {
+      "type": "boolean",
+      "description": "Hide the step body and ports list."
+    },
+    "className": {
+      "type": "string",
+      "description": "CSS class added to this step."
+    }
+  },
+  "edgeProps": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique connection id."
+    },
+    "source": {
+      "type": "string",
+      "required": true,
+      "description": "Id of the step the connection starts from."
+    },
+    "sourcePort": {
+      "type": "string",
+      "default": "out",
+      "description": "Output port id on the source step."
+    },
+    "target": {
+      "type": "string",
+      "required": true,
+      "description": "Id of the step the connection goes to."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text shown on the connection."
+    },
+    "type": {
+      "type": "\"bezier\" | \"smoothstep\" | \"step\" | \"straight\"",
+      "description": "Line style for this connection."
+    },
+    "animated": {
+      "type": "boolean",
+      "description": "Animate the line to show direction."
+    },
+    "dashed": {
+      "type": "boolean",
+      "description": "Draw a dashed line."
+    },
+    "color": {
+      "type": "string",
+      "description": "Line colour."
+    }
+  },
+  "portProps": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Port id stored as edge.sourcePort."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text shown next to the port."
+    },
+    "color": {
+      "type": "string",
+      "description": "Port colour."
+    },
+    "maxConnections": {
+      "type": "number",
+      "default": 1,
+      "description": "How many connections can leave this port. Connecting more replaces the oldest."
+    }
+  },
+  "handleMethods": {
+    "getValue": {
+      "type": "() => FlowValue",
+      "description": "Current flow value."
+    },
+    "setValue": {
+      "type": "(value: FlowValue) => void",
+      "description": "Replace the flow."
+    },
+    "addNode": {
+      "type": "(type: string, options?: { position?: FlowPoint; data?: FlowNodeDataRecord; label?: string; connectFrom?: { nodeId: FlowId; port?: string } }) => FlowNode | null",
+      "description": "Add a step. In pipeline layout without a position or connectFrom it is connected after the single selected step, or else at the end of the flow."
+    },
+    "updateNode": {
+      "type": "(id: FlowId, patch: Partial<FlowNode>) => void",
+      "description": "Update a step."
+    },
+    "removeNodes": {
+      "type": "(ids: FlowId[]) => void",
+      "description": "Delete steps."
+    },
+    "connect": {
+      "type": "(connection: FlowConnection) => FlowEdge | null",
+      "description": "Create a connection when it is allowed."
+    },
+    "removeEdges": {
+      "type": "(ids: FlowId[]) => void",
+      "description": "Remove connections."
+    },
+    "select": {
+      "type": "(selection: Partial<FlowSelection>) => void",
+      "description": "Select steps and connections."
+    },
+    "getSelection": {
+      "type": "() => FlowSelection",
+      "description": "Current selection."
+    },
+    "clearSelection": {
+      "type": "() => void",
+      "description": "Clear the selection."
+    },
+    "fitView": {
+      "type": "() => void",
+      "description": "Fit the flow into view."
+    },
+    "zoomIn": {
+      "type": "() => void",
+      "description": "Zoom in."
+    },
+    "zoomOut": {
+      "type": "() => void",
+      "description": "Zoom out."
+    },
+    "setViewport": {
+      "type": "(viewport: FlowViewport) => void",
+      "description": "Set pan offset and zoom."
+    },
+    "getViewport": {
+      "type": "() => FlowViewport",
+      "description": "Current pan offset and zoom."
+    },
+    "focusNode": {
+      "type": "(id: FlowId) => void",
+      "description": "Centre, select and focus a step."
+    },
+    "tidyUp": {
+      "type": "() => void",
+      "description": "Arrange steps automatically in free layout."
+    },
+    "undo": {
+      "type": "() => void",
+      "description": "Undo the last change."
+    },
+    "redo": {
+      "type": "() => void",
+      "description": "Redo the last undone change."
+    },
+    "validate": {
+      "type": "() => FlowIssue[]",
+      "description": "Check the flow and show issues."
+    },
+    "toJSON": {
+      "type": "() => string",
+      "description": "Flow value as formatted JSON."
+    }
+  }
+}

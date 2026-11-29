@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-29T05:28:54.479Z",
+  "generatedAt": "2026-11-29T06:59:59.210Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -1593,6 +1593,77 @@
         "utils": [],
         "shared": [
           "styles"
+        ],
+        "external": [
+          "classnames",
+          "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "flow-designer",
+      "name": "FlowDesigner",
+      "kind": "directory",
+      "sourcePath": "components/flow-designer",
+      "entryFile": "components/flow-designer/index.ts",
+      "files": [
+        "FlowAddButton.tsx",
+        "FlowCanvas.tsx",
+        "FlowDesigner.scss",
+        "FlowDesigner.tsx",
+        "FlowDesignerContext.ts",
+        "FlowDragAwareness.tsx",
+        "FlowEdgeInspector.tsx",
+        "FlowEdgesLayer.tsx",
+        "FlowFieldEditor.tsx",
+        "FlowInspector.tsx",
+        "FlowListField.tsx",
+        "FlowMenu.tsx",
+        "FlowMinimap.tsx",
+        "FlowNodeHeader.tsx",
+        "FlowNodeInspector.tsx",
+        "FlowNodePicker.tsx",
+        "FlowNodePorts.tsx",
+        "FlowNodeView.tsx",
+        "FlowOverviewPanel.tsx",
+        "FlowPalette.tsx",
+        "FlowPaletteItem.tsx",
+        "FlowPortHandle.tsx",
+        "FlowToolbar.tsx",
+        "flow-geometry.ts",
+        "flow-layout.ts",
+        "flow-types.ts",
+        "flow-utils.ts",
+        "index.ts",
+        "useFlowGestures.ts",
+        "useFlowHistory.ts",
+        "useFlowKeyboard.ts",
+        "useFlowMenuItems.ts"
+      ],
+      "category": "Charts & Boards",
+      "label": "Flow Designer",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [
+          "button",
+          "chips",
+          "drag-drop",
+          "dropdown",
+          "empty-state",
+          "field-label",
+          "input-switch",
+          "multiselect",
+          "numeric-input",
+          "popover",
+          "text-area",
+          "text-input"
+        ],
+        "hooks": [],
+        "utils": [],
+        "shared": [
+          "types"
         ],
         "external": [
           "classnames",

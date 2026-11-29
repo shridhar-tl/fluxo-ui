@@ -224,6 +224,7 @@ function Counter() {
 | --------------- | ------------------------------------------------------------------------------- |
 | Gantt Chart     | Project timeline and task visualization                                         |
 | Kanban Board    | Drag-and-drop task board with columns                                           |
+| Flow Designer   | Visual builder for workflows and chatbot flows with free canvas and pipeline layouts |
 | Resource Timeline | Day-based scheduler with rows per resource, drag to reschedule and reassign   |
 | Timeline        | Vertical/horizontal event sequence                                              |
 | Progress Bar    | Determinate and indeterminate progress                                          |

@@ -120,6 +120,7 @@ const navSections: NavSection[] = [
         items: [
             { label: 'Gantt Chart', path: '/components/gantt-chart' },
             { label: 'Kanban Board', path: '/components/kanban-board' },
+            { label: 'Flow Designer', path: '/components/flow-designer' },
             { label: 'Resource Timeline', path: '/components/resource-timeline' },
             { label: 'Timeline', path: '/components/timeline' },
             { label: 'Progress Bar', path: '/components/progress-bar' },

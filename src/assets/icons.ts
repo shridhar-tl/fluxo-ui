@@ -161,6 +161,10 @@ export { default as ColumnsLayoutIcon } from './icons/columns-layout.svg?react';
 export { default as TabViewIcon } from './icons/tab-view.svg?react';
 export { default as CanvasLayoutIcon } from './icons/canvas-layout.svg?react';
 export { default as RepeaterIcon } from './icons/repeater.svg?react';
+export { default as FitViewIcon } from './icons/fit-view.svg?react';
+export { default as MoreHorizontalIcon } from './icons/more-horizontal.svg?react';
+export { default as MinimapIcon } from './icons/minimap.svg?react';
+export { default as TidyLayoutIcon } from './icons/tidy-layout.svg?react';
 
 export type SVGIcon = React.FunctionComponent<
     React.ComponentProps<'svg'> & { title?: string; titleId?: string; desc?: string; descId?: string }

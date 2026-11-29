@@ -10,18 +10,31 @@ export interface DragLayerState {
     path: 'html5' | 'pointer' | null;
 }
 
-export function useDragLayer(): DragLayerState {
-    return useGlobalDndStore(() => {
-        const active = getActiveDrag();
-        if (!active) {
-            return { isDragging: false, item: null, point: null, offset: null, path: null };
-        }
-        return {
+const idleState: DragLayerState = { isDragging: false, item: null, point: null, offset: null, path: null };
+
+let cachedSource: ActiveDrag | null = null;
+let cachedState: DragLayerState = idleState;
+
+function getDragLayerSnapshot(): DragLayerState {
+    const active = getActiveDrag();
+    if (!active) {
+        cachedSource = null;
+        cachedState = idleState;
+        return idleState;
+    }
+    if (active !== cachedSource) {
+        cachedSource = active;
+        cachedState = {
             isDragging: true,
             item: active.item,
             point: active.currentPoint,
             offset: active.offsetWithinSource,
             path: active.path,
         };
-    });
+    }
+    return cachedState;
+}
+
+export function useDragLayer(): DragLayerState {
+    return useGlobalDndStore(getDragLayerSnapshot);
 }

@@ -60,6 +60,7 @@ export type {
     DragLayerState,
 } from './drag-drop';
 export * from './kanban-board';
+export * from './flow-designer';
 export { Dropdown } from './Dropdown';
 export { Fab } from './Fab';
 export type { FabPosition, FabProps, FabSize, FabVariant } from './Fab';
