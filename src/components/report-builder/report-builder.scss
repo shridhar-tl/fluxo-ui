@@ -1947,3 +1947,204 @@ select.eui-rb-prop-input {
         min-height: 0;
     }
 }
+
+.eui-rb-chart-switch {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    &-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 28px;
+    }
+
+    &-label {
+        font-size: 12px;
+        color: var(--eui-text);
+        cursor: pointer;
+    }
+}
+
+.eui-rb-chart-slider-value {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--eui-text);
+}
+
+.eui-rb-chart-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.eui-rb-chart-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--eui-text);
+}
+
+.eui-rb-chart-series {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.eui-rb-chart-series-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.eui-rb-chart-swatch {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-text) 15%, transparent);
+}
+
+.eui-rb-chart-palettes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 6px;
+}
+
+.eui-rb-chart-palette {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 1px solid var(--eui-border-subtle);
+    border-radius: 6px;
+    background: var(--eui-bg-subtle);
+    color: var(--eui-text);
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+        border-color: var(--eui-border);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--eui-primary);
+        outline-offset: 2px;
+    }
+
+    &.active {
+        border-color: var(--eui-primary);
+        background: var(--eui-primary-subtle);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.eui-rb-chart-palette-swatches {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    border-radius: 3px;
+    overflow: hidden;
+
+    > span {
+        flex: 1;
+    }
+}
+
+.eui-rb-chart-palette-theme {
+    background: linear-gradient(90deg, var(--eui-primary) 0 20%, #0d9488 20% 40%, #d97706 40% 60%, #7c3aed 60% 80%, #0284c7 80% 100%);
+}
+
+.eui-rb-chart-color-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.eui-rb-chart-color-item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.eui-rb-chart-ref-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--eui-border-subtle);
+    border-radius: 6px;
+    background: var(--eui-bg-subtle);
+}
+
+.eui-rb-chart-design {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--eui-border-subtle);
+    border-radius: 6px;
+    background: var(--eui-bg);
+    color: var(--eui-text);
+    min-width: 0;
+}
+
+.eui-rb-chart-design-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--eui-text-muted);
+}
+
+.eui-rb-chart-design-type {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.eui-rb-chart-design-source {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.eui-rb-chart-design-preview {
+    min-width: 0;
+    pointer-events: none;
+}
+
+.eui-rb-color-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+
+    > .eui-color-picker {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .eui-color-picker-editable {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+.eui-rb-chart-slider {
+    padding: 10px 10px 4px;
+}

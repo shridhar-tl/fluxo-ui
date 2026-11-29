@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { Card, LineChart } from '../../../components';
-import type { LineChartDatum, LineChartSeries } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartDatum, LineChartSeries } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { captionStyle, cardGridStyle } from './line-chart-story-data';

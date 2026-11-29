@@ -113,6 +113,9 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             showAxisLine = true,
             axisFontSize = defaultAxisFontSize,
             valueLabelFontSize = defaultValueFontSize,
+            gridColor,
+            axisColor,
+            valueLabelColor,
             showBaseline = true,
             showValues = false,
             valueLabelPosition = 'outside',
@@ -460,8 +463,15 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         const rootStyle =
             animationDuration !== undefined ? ({ ...style, '--eui-bar-chart-duration': `${Math.max(0, animationDuration)}ms` } as React.CSSProperties) : style;
         const fontStyle = useMemo(
-            () => ({ '--eui-bar-chart-axis-font': `${axisFontSize}px`, '--eui-bar-chart-value-font': `${valueLabelFontSize}px` }) as React.CSSProperties,
-            [axisFontSize, valueLabelFontSize],
+            () =>
+                ({
+                    '--eui-bar-chart-axis-font': `${axisFontSize}px`,
+                    '--eui-bar-chart-value-font': `${valueLabelFontSize}px`,
+                    ...(gridColor ? { '--eui-bar-chart-grid-color': cssColor(gridColor) } : {}),
+                    ...(axisColor ? { '--eui-bar-chart-axis-color': cssColor(axisColor) } : {}),
+                    ...(valueLabelColor ? { '--eui-bar-chart-value-color': cssColor(valueLabelColor) } : {}),
+                }) as React.CSSProperties,
+            [axisFontSize, valueLabelFontSize, gridColor, axisColor, valueLabelColor],
         );
         const hasPatterns = layout ? layout.bars.some((bar) => bar.pattern !== 'none') : false;
 

@@ -2,7 +2,7 @@ import type React from 'react';
 
 
 import { HeartFilledIcon, StarFilledIcon, UserFilledIcon } from '../../../assets/icons';
-import type { WaffleAnimation, WaffleFillDirection, WaffleLegendPosition, WafflePattern, WaffleSegment, WaffleShape, WaffleStartCorner, WaffleVariant } from '../../../components';
+import type { WaffleAnimation, WaffleFillDirection, WaffleLegendPosition, WafflePattern, WaffleSegment, WaffleShape, WaffleStartCorner, WaffleVariant } from '../../../charts';
 import { formatDecimal } from '../../story-format';
 
 export const trafficSources: WaffleSegment[] = [

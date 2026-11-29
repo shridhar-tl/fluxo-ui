@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Sparkline } from '../../../components';
+import { Sparkline } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

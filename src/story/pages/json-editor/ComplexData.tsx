@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { JsonEditor } from '../../../components';
-import type { JsonValue } from '../../../components';
+
+import { JsonEditor } from '../../../editors';
+import type { JsonValue } from '../../../editors';
 import { ComponentDemo } from '../../ComponentDemo';
 import { complexData } from './json-editor-story-data';
 

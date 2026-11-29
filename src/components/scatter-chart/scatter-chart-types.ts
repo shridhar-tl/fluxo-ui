@@ -131,6 +131,9 @@ export interface ScatterChartProps extends Omit<React.HTMLAttributes<HTMLDivElem
     viewport?: ScatterChartViewport | null;
     defaultViewport?: ScatterChartViewport | null;
     onViewportChange?: (viewport: ScatterChartViewport | null) => void;
+    gridColor?: ScatterChartColor;
+    axisColor?: ScatterChartColor;
+    valueLabelColor?: ScatterChartColor;
     locale?: string;
     formatX?: (value: number, info?: ScatterChartPointInfo) => string;
     formatY?: (value: number, info?: ScatterChartPointInfo) => string;

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { PolarAreaChart } from '../../../components';
+import { PolarAreaChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { cardGridStyle, cardStyle, cardTitleStyle, channelData, skillData } from './polar-area-chart-story-data';

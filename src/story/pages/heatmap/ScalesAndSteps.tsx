@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { Card, Heatmap } from '../../../components';
-import type { HeatmapScaleType } from '../../../components';
+import { Heatmap } from '../../../charts';
+import type { HeatmapScaleType } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { latency, latencyHours, services } from './heatmap-story-data';

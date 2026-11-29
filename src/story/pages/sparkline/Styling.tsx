@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Card, Sparkline } from '../../../components';
+import { Sparkline } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { churnSeries, flatSeries, gapSeries, profitSeries, revenueSeries, signupSeries } from './sparkline-story-data';

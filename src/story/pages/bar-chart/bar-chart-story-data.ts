@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import type { BarChartBarInfo, BarChartColor, BarChartDatum, BarChartSeries } from '../../../components';
+import type { BarChartBarInfo, BarChartColor, BarChartDatum, BarChartSeries } from '../../../charts';
 
 export const captionStyle: React.CSSProperties = { color: 'var(--eui-text-muted)', fontSize: '0.75rem', marginTop: '0.5rem', lineHeight: 1.4 };
 

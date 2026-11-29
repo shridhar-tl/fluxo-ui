@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { DonutChart, SelectButton, Slider } from '../../../components';
-import type { DonutChartSort } from '../../../components';
+import { DonutChart } from '../../../charts';
+import type { DonutChartSort } from '../../../charts';
+import { SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

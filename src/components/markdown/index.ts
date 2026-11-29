@@ -9,5 +9,12 @@ export type {
     MarkdownToolbarActionMeta,
 } from './markdownToolbarConfig';
 export { DEFAULT_MARKDOWN_TOOLBAR, MINIMAL_MARKDOWN_TOOLBAR, MARKDOWN_ACTION_META } from './markdownToolbarConfig';
-export type { BlockNode, InlineNode, ParsedMarkdown, ListItem, TableAlign, TableCell } from './parser';
+export type {
+    BlockNode,
+    InlineNode,
+    ParsedMarkdown,
+    ListItem as MarkdownListItem,
+    TableAlign as MarkdownTableAlign,
+    TableCell as MarkdownTableCell,
+} from './parser';
 export { parseMarkdown } from './parser';

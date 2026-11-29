@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-import { CalendarHeatmap, Card, InputSwitch, SelectButton } from '../../../components';
+import { CalendarHeatmap } from '../../../charts';
+import { Card, InputSwitch, SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

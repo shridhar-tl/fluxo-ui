@@ -76,7 +76,7 @@
 }
 
 .eui-line-chart-grid {
-    stroke: var(--eui-border-subtle);
+    stroke: var(--eui-line-chart-grid-color, var(--eui-border-subtle));
     stroke-width: 1;
     shape-rendering: crispEdges;
     pointer-events: none;
@@ -110,7 +110,7 @@
 
 .eui-line-chart-tick,
 .eui-line-chart-x-tick {
-    fill: var(--eui-text-muted);
+    fill: var(--eui-line-chart-axis-color, var(--eui-text-muted));
     font-size: var(--eui-line-chart-axis-font, 11px);
     font-variant-numeric: tabular-nums;
 }
@@ -121,7 +121,7 @@
 }
 
 .eui-line-chart-axis-title {
-    fill: var(--eui-text-muted);
+    fill: var(--eui-line-chart-axis-color, var(--eui-text-muted));
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -240,7 +240,7 @@
 }
 
 .eui-line-chart-value {
-    fill: var(--eui-text);
+    fill: var(--eui-line-chart-value-color, var(--eui-text));
     font-size: var(--eui-line-chart-value-font, 10px);
     font-weight: 600;
     font-variant-numeric: tabular-nums;

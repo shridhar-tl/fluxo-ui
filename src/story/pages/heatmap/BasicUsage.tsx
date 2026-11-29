@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Heatmap } from '../../../components';
+import { Heatmap } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { hours, weekdays, weeklyActivity } from './heatmap-story-data';

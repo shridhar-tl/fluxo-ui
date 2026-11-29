@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { DonutChart } from '../../../components';
-import type { DonutChartDatum } from '../../../components';
+import { DonutChart } from '../../../charts';
+import type { DonutChartDatum } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { cardGridStyle, cardStyle, cardTitleStyle } from './donut-chart-story-data';

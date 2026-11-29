@@ -1,15 +1,16 @@
 import React from 'react';
+
 import { CodeBlock } from '../../CodeBlock';
 import PageLayout from '../../PageLayout';
 import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
+import _DiffViewer_props_json from './../../../components/diff-viewer/DiffViewer.props.json';
 import BasicUsage from './BasicUsage';
-import InteractiveViewer from './InteractiveViewer';
 import IgnoreOptions from './IgnoreOptions';
+import InteractiveViewer from './InteractiveViewer';
 import LargeFile from './LargeFile';
 import Variants from './Variants';
 
-import _DiffViewer_props_json from './../../../components/diff-viewer/DiffViewer.props.json';
 const { diffProps } = _DiffViewer_props_json;
 const sectionNavItems: SectionNavItem[] = [
     { id: 'basic-usage', title: 'Basic Usage', description: 'Unified diff' },
@@ -63,7 +64,7 @@ const DiffViewerPage: React.FC = () => (
 
         <section id="import" className="scroll-mt-8">
             <h2 className="text-2xl font-semibold mb-4" style={headingStyle}>Import</h2>
-            <CodeBlock code={`import { DiffViewer } from 'fluxo-ui';\nimport type { DiffViewerProps, DiffVariant } from 'fluxo-ui';`} />
+            <CodeBlock code={'import { DiffViewer } from \'fluxo-ui/editors\';\nimport type { DiffViewerProps, DiffVariant } from \'fluxo-ui/editors\';'} />
         </section>
 
         <section id="props" className="scroll-mt-8">

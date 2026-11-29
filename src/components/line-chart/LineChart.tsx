@@ -5,7 +5,7 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './line-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
-import { paletteColor } from './line-chart-colors';
+import { cssColor, paletteColor } from './line-chart-colors';
 import { plotSeries, prepareData, resolveXAxisType, resolveXValue, type PlottedSeries, type PreparedData } from './line-chart-data';
 import { buildLineChartLayout, defaultAxisFontSize, defaultValueFontSize, type LineChartLayout, type ResolvedSeriesStyle } from './line-chart-layout';
 import { nearestIndex } from './line-chart-sampling';
@@ -121,6 +121,9 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             showZeroLine = true,
             axisFontSize = defaultAxisFontSize,
             valueLabelFontSize = defaultValueFontSize,
+            gridColor,
+            axisColor,
+            valueLabelColor,
             xLabelRotation = 'auto',
             yAxisLabel,
             xAxisLabel,
@@ -774,8 +777,15 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
         const rootStyle =
             animationDuration !== undefined ? ({ ...style, '--eui-line-chart-duration': `${Math.max(0, animationDuration)}ms` } as React.CSSProperties) : style;
         const fontStyle = useMemo(
-            () => ({ '--eui-line-chart-axis-font': `${axisFontSize}px`, '--eui-line-chart-value-font': `${valueLabelFontSize}px` }) as React.CSSProperties,
-            [axisFontSize, valueLabelFontSize],
+            () =>
+                ({
+                    '--eui-line-chart-axis-font': `${axisFontSize}px`,
+                    '--eui-line-chart-value-font': `${valueLabelFontSize}px`,
+                    ...(gridColor ? { '--eui-line-chart-grid-color': cssColor(gridColor) } : {}),
+                    ...(axisColor ? { '--eui-line-chart-axis-color': cssColor(axisColor) } : {}),
+                    ...(valueLabelColor ? { '--eui-line-chart-value-color': cssColor(valueLabelColor) } : {}),
+                }) as React.CSSProperties,
+            [axisFontSize, valueLabelFontSize, gridColor, axisColor, valueLabelColor],
         );
         const morph = layout && !zoomable && !showNavigator ? layout.series.every((s) => s.pointCount <= morphLimit) : false;
         const clickable = Boolean(onPointClick || onIndexClick);

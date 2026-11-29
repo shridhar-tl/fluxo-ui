@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { LineChart, SelectButton } from '../../../components';
-import type { LineChartReferenceBand, LineChartReferenceLine, LineChartValueLabels } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartReferenceBand, LineChartReferenceLine, LineChartValueLabels } from '../../../charts';
+import { SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

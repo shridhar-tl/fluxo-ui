@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { BarChart, SelectButton } from '../../../components';
-import type { BarChartLabelRotation, BarChartTooltipMode } from '../../../components';
+import { BarChart } from '../../../charts';
+import type { BarChartLabelRotation, BarChartTooltipMode } from '../../../charts';
+import { SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

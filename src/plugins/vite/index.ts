@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+
 import { loadEnv, type Plugin } from 'vite';
 
 interface FluxoUiSourcePluginOptions {
@@ -35,8 +36,8 @@ function fluxoUiSource(options: FluxoUiSourcePluginOptions = {}): Plugin {
             const projectRoot = process.cwd();
             const fileEnv = loadEnv(env.mode, projectRoot, ['EUI_']);
 
-            const envUseSourcePath = fileEnv['EUI_USE_SOURCE'] ?? process.env['EUI_USE_SOURCE'];
-            const useSource = (envUseSourcePath && envUseSourcePath !== 'false') || options.useSource !== false;
+            const envUseSource = fileEnv['EUI_USE_SOURCE'] ?? process.env['EUI_USE_SOURCE'];
+            const useSource = envUseSource !== undefined && envUseSource !== '' ? envUseSource !== 'false' : options.useSource !== false;
             if (!useSource) return;
 
             const rawSourcePath =
@@ -47,7 +48,7 @@ function fluxoUiSource(options: FluxoUiSourcePluginOptions = {}): Plugin {
             if (!resolvedSourcePath) {
                 console.warn(
                     `[fluxo-ui-source] Could not locate fluxo-ui source at "${path.resolve(rawSourcePath)}". ` +
-                        `Provide a folder containing components/index.ts (or a project root containing src/).`,
+                        'Provide a folder containing components/index.ts (or a project root containing src/).',
                 );
                 return;
             }
@@ -65,6 +66,7 @@ function fluxoUiSource(options: FluxoUiSourcePluginOptions = {}): Plugin {
             aliases['fluxo-ui/report-viewer'] = path.resolve(resolvedSourcePath, 'components/report-builder/report-viewer-index.ts');
             aliases['fluxo-ui/chat'] = path.resolve(resolvedSourcePath, 'components/chat/index.ts');
             aliases['fluxo-ui/charts'] = path.resolve(resolvedSourcePath, 'charts/index.ts');
+            aliases['fluxo-ui/editors'] = path.resolve(resolvedSourcePath, 'editors/index.ts');
             aliases['fluxo-ui/pdf/html'] = path.resolve(resolvedSourcePath, 'pdf/html/index.ts');
             aliases['fluxo-ui/pdf'] = path.resolve(resolvedSourcePath, 'pdf/index.ts');
             aliases['fluxo-ui/styles'] = path.resolve(resolvedSourcePath, '../dist/styles/components.css');

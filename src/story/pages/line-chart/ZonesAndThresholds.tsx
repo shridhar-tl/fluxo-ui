@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { LineChart } from '../../../components';
-import type { LineChartReferenceBand, LineChartReferenceLine } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartReferenceBand, LineChartReferenceLine } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';

@@ -1,16 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { DonutChart, InputSwitch, SelectButton, Slider } from '../../../components';
-import type {
-    DonutChartCenterContent,
-    DonutChartFill,
-    DonutChartLabelContent,
-    DonutChartLabelPosition,
-    DonutChartLegendPosition,
-    DonutChartLegendValue,
-    DonutChartSelectionMode,
-    DonutChartSort,
-} from '../../../components';
+import { DonutChart } from '../../../charts';
+import type { DonutChartCenterContent, DonutChartFill, DonutChartLabelContent, DonutChartLabelPosition, DonutChartLegendPosition, DonutChartLegendValue, DonutChartSelectionMode, DonutChartSort } from '../../../charts';
+import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

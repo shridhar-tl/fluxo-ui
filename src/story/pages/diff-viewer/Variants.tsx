@@ -1,5 +1,6 @@
 import React from 'react';
-import { DiffViewer } from '../../../components';
+
+import { DiffViewer } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { sampleNew, sampleOld } from './diff-sample';

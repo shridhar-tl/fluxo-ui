@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { BarChart } from '../../../components';
-import type { BarChartCategoryInfo } from '../../../components';
+import { BarChart } from '../../../charts';
+import type { BarChartCategoryInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { chartFrameStyle, formatCompactCurrency, formatCurrency, salesData, salesSeries } from './bar-chart-story-data';

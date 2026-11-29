@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DonutChart } from '../../../components';
+import { DonutChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { browserData, cardGridStyle, cardStyle, cardTitleStyle, formatCurrency, budgetData, trafficData } from './donut-chart-story-data';

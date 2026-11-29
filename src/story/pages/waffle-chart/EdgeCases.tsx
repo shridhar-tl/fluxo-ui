@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-import { Card, InputSwitch, WaffleChart } from '../../../components';
+import { WaffleChart } from '../../../charts';
+import { Card, InputSwitch } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

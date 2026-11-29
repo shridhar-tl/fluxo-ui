@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { Button, LineChart } from '../../../components';
-import type { LineChartXRange } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartXRange } from '../../../charts';
+import { Button } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowStyle, stackStyle } from '../../demo-styles';

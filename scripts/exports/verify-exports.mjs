@@ -26,6 +26,16 @@ import { fileURLToPath } from 'node:url';
  *            (so EUI_USE_SOURCE consumers can resolve it). Non-code targets
  *            (.css/.json) and ./vite-plugin (the bootstrap plugin itself) are
  *            exempt.
+ *   CHECK 4  no phantom runtime dependency.
+ *   CHECK 5  subpath-owned components stay off the root entry — a component
+ *            family that has its own subpath (charts, editors, chat, draw,
+ *            report-builder/viewer) is exported ONLY from that subpath: the
+ *            root barrel source must not re-export its folders, and the built
+ *            root entry must share no runtime export with it.
+ *   CHECK 6  MCP index import paths — every component the shipped MCP index
+ *            lists is really exported by the entry in its `importFrom`, and
+ *            every local module the MCP server imports ships next to it, and
+ *            the index lists the theme tokens and breakpoints.
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -39,6 +49,22 @@ const NO_BUILD = args.has('--no-build') || process.env.EXPORTS_TEST_NO_BUILD ===
 //  - ./vite-plugin is the plugin a consumer adds to TURN ON source mode; it must
 //    load from the installed package, so aliasing it to source is circular.
 const ALIAS_EXEMPT_SUBPATHS = new Set(['./vite-plugin']);
+
+const ROOT_BARREL = path.join(REPO, 'src', 'components', 'index.ts');
+const COMPONENTS_DIR = path.join(REPO, 'src', 'components');
+
+// Component families published under their own subpath, with the source barrel
+// that defines each family.
+const SUBPATH_FAMILIES = {
+    './charts': 'src/charts/index.ts',
+    './editors': 'src/editors/index.ts',
+    './chat': 'src/components/chat/index.ts',
+    './draw': 'src/components/canvas-draw/index.ts',
+    './report-builder': 'src/components/report-builder/index.ts',
+    './report-viewer': 'src/components/report-builder/report-viewer-index.ts',
+};
+
+const reExportRe = /export\s[^;]*?from\s*['"](\.[^'"]+)['"]/g;
 
 const c = {
     green: (s) => `\x1b[32m${s}\x1b[0m`,
@@ -109,6 +135,66 @@ function checkAliasSync() {
     return { missingAliases, aliasCount: aliasKeys.size };
 }
 
+function componentFolderOf(file) {
+    const rel = path.relative(COMPONENTS_DIR, file);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+    return rel.split(path.sep)[0].replace(/\.(tsx?|jsx?)$/, '');
+}
+
+// The src/components folders a family owns: its own folder when the barrel
+// lives inside one, otherwise every folder the barrel re-exports.
+function familyFolders(barrelFile) {
+    const own = componentFolderOf(barrelFile);
+    if (own) return new Set([own]);
+    const src = fs.readFileSync(barrelFile, 'utf-8');
+    const folders = new Set();
+    for (const m of src.matchAll(reExportRe)) {
+        const folder = componentFolderOf(path.resolve(path.dirname(barrelFile), m[1]));
+        if (folder) folders.add(folder);
+    }
+    return folders;
+}
+
+function runtimeExports(jsFile) {
+    if (!fs.existsSync(jsFile)) return new Set();
+    const src = fs.readFileSync(jsFile, 'utf-8');
+    const names = new Set();
+    for (const m of src.matchAll(/export\s*\{([^}]*)\}/g)) {
+        for (const part of m[1].split(',')) {
+            const name = part.trim().split(/\s+as\s+/).pop();
+            if (name && name !== 'default') names.add(name);
+        }
+    }
+    return names;
+}
+
+function checkFamiliesOffRoot() {
+    const distPkg = JSON.parse(fs.readFileSync(path.join(DIST, 'package.json'), 'utf-8'));
+    const rootFolders = new Map();
+    for (const m of fs.readFileSync(ROOT_BARREL, 'utf-8').matchAll(reExportRe)) {
+        const folder = componentFolderOf(path.resolve(path.dirname(ROOT_BARREL), m[1]));
+        if (folder) rootFolders.set(folder, m[1]);
+    }
+    const rootRuntime = runtimeExports(path.join(DIST, distPkg.exports['.'].import));
+
+    const sourceLeaks = [];
+    const runtimeLeaks = [];
+    const missing = [];
+    for (const [subpath, barrel] of Object.entries(SUBPATH_FAMILIES)) {
+        const entry = distPkg.exports[subpath];
+        if (!entry || !fs.existsSync(path.join(REPO, barrel))) {
+            missing.push(subpath);
+            continue;
+        }
+        for (const folder of familyFolders(path.join(REPO, barrel))) {
+            if (rootFolders.has(folder)) sourceLeaks.push({ subpath, folder, spec: rootFolders.get(folder) });
+        }
+        const shared = [...runtimeExports(path.join(DIST, entry.import))].filter((n) => rootRuntime.has(n));
+        if (shared.length) runtimeLeaks.push({ subpath, shared });
+    }
+    return { sourceLeaks, runtimeLeaks, missing, familyCount: Object.keys(SUBPATH_FAMILIES).length };
+}
+
 function collectBareImports(dir) {
     const bare = new Set();
     const bareImportRe = /(?:from\s*|import\s*|require\(\s*)['"]([^'".][^'"]*)['"]/g;
@@ -142,6 +228,32 @@ function checkBundledNotDeclared() {
     return { phantom, declaredCount: declared.length };
 }
 
+function checkMcpImportPaths() {
+    const distPkg = JSON.parse(fs.readFileSync(path.join(DIST, 'package.json'), 'utf-8'));
+    const mcpDir = path.join(DIST, 'mcp');
+    const index = JSON.parse(fs.readFileSync(path.join(mcpDir, 'mcp-index.json'), 'utf-8'));
+    const owners = new Map();
+    for (const subpath of ['.', ...Object.keys(SUBPATH_FAMILIES)]) {
+        const spec = subpath === '.' ? distPkg.name : `${distPkg.name}/${subpath.slice(2)}`;
+        for (const name of runtimeExports(path.join(DIST, distPkg.exports[subpath].import))) {
+            if (!/^[A-Z]/.test(name)) continue;
+            if (!owners.has(name)) owners.set(name, new Set());
+            owners.get(name).add(spec);
+        }
+    }
+    const wrong = [];
+    for (const [name, specs] of owners) {
+        const component = index.components[name];
+        if (component && !specs.has(component.importFrom)) wrong.push({ name, importFrom: component.importFrom, expected: [...specs] });
+    }
+    const serverSrc = fs.readFileSync(path.join(mcpDir, 'server.mjs'), 'utf-8');
+    const missingModules = [...serverSrc.matchAll(/from\s*['"](\.[^'"]+)['"]/g)]
+        .map((m) => m[1])
+        .filter((spec) => !fs.existsSync(path.resolve(mcpDir, spec)));
+    const emptyTheme = ['tokens', 'breakpoints'].filter((key) => !index.themes?.[key]?.length);
+    return { wrong, missingModules, emptyTheme, checked: [...owners.keys()].filter((n) => index.components[n]).length };
+}
+
 function main() {
     if (!NO_BUILD) runBuildLib();
     else console.log(c.yellow('› --no-build: testing the existing dist/ as-is.'));
@@ -155,6 +267,10 @@ function main() {
     const rootCheck = checkManifestTargets(path.join(REPO, 'package.json'), REPO, 'package.json (root)');
     const alias = checkAliasSync();
     const bundledDeps = checkBundledNotDeclared();
+    const families = checkFamiliesOffRoot();
+    const familiesOk = families.sourceLeaks.length === 0 && families.runtimeLeaks.length === 0 && families.missing.length === 0;
+    const mcp = checkMcpImportPaths();
+    const mcpOk = mcp.wrong.length === 0 && mcp.missingModules.length === 0 && mcp.emptyTheme.length === 0;
 
     console.log('\n' + c.bold('═'.repeat(78)));
     console.log(c.bold('  PACKAGE EXPORTS INTEGRITY REPORT'));
@@ -216,6 +332,41 @@ function main() {
         console.log(c.gray('    Fix: remove it from the dist package.json dependencies (it is shipped inside the bundle already).'));
     }
 
+    console.log(
+        '\n' +
+            c.bold('CHECK 5 — subpath-owned components stay off the root entry: ') +
+            c.gray('a component family with its own subpath is exported only from that subpath.')
+    );
+    if (familiesOk) {
+        console.log(c.green(`  ✓ PASS — ${families.familyCount} subpath families, none re-exported from the root entry.`));
+    } else {
+        failed = true;
+        console.log(c.red('  ✗ FAIL — the root entry exposes components owned by a dedicated subpath:'));
+        for (const subpath of families.missing)
+            console.log(c.red(`    • ${subpath}`) + c.gray('  is listed in SUBPATH_FAMILIES but has no dist export or source barrel'));
+        for (const l of families.sourceLeaks)
+            console.log(c.red(`    • src/components/index.ts re-exports '${l.spec}'`) + c.gray(`  (folder "${l.folder}" belongs to fluxo-ui/${l.subpath.slice(2)})`));
+        for (const l of families.runtimeLeaks)
+            console.log(c.red(`    • the root entry and fluxo-ui/${l.subpath.slice(2)} both export: ${l.shared.join(', ')}`));
+        console.log(c.gray('    Fix: remove the re-export from src/components/index.ts; consumers import the family from its subpath.'));
+    }
+
+    console.log(
+        '\n' +
+            c.bold('CHECK 6 — MCP index import paths: ') +
+            c.gray('the MCP index tells assistants the entry that really exports each component, and lists the theme tokens.')
+    );
+    if (mcpOk) {
+        console.log(c.green(`  ✓ PASS — ${mcp.checked} component import path(s) match the entry that exports them.`));
+    } else {
+        failed = true;
+        for (const w of mcp.wrong)
+            console.log(c.red(`    • ${w.name}: importFrom ${JSON.stringify(w.importFrom)}`) + c.gray(`  (exported by ${w.expected.join(', ')})`));
+        for (const spec of mcp.missingModules) console.log(c.red(`    • dist/mcp/server.mjs imports '${spec}', which is not shipped`));
+        for (const key of mcp.emptyTheme) console.log(c.red(`    • the MCP index has no theme ${key}`) + c.gray('  (the builder reads a file that no longer defines them)'));
+        console.log(c.gray('    Fix: resolve import paths in scripts/mcp-index-builder.mjs and copy every server module in scripts/build-mcp-index.mjs.'));
+    }
+
     console.log('\n' + c.bold('─'.repeat(78)));
     console.log(c.bold('  SUMMARY'));
     const line = (label, ok, extra) =>
@@ -224,6 +375,8 @@ function main() {
     line('CHECK 2 root exports resolve', rootCheck.missing.length === 0, `${rootCheck.total} targets`);
     line('CHECK 3 exports ↔ alias sync', alias.missingAliases.length === 0, `${alias.aliasCount} aliases`);
     line('CHECK 4 no phantom runtime dep', bundledDeps.phantom.length === 0, `${bundledDeps.declaredCount} declared`);
+    line('CHECK 5 families off root', familiesOk, `${families.familyCount} families`);
+    line('CHECK 6 MCP import paths', mcpOk, `${mcp.checked} components`);
     console.log(c.bold('─'.repeat(78)) + '\n');
 
     process.exit(failed ? 1 : 0);

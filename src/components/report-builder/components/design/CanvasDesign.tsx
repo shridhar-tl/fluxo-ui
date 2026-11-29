@@ -1,23 +1,25 @@
-import classNames from 'classnames';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
+
+import classNames from 'classnames';
+
 import { CopyIcon, TrashIcon } from '../../../../assets/icons';
+import { useReportBuilderContext } from '../../report-builder-context';
+import type { ReportBuilderState } from '../../report-builder-types';
 import {
     createCanvasChild,
     isDragAllowedInContainer,
     isTypeAllowedInContainer,
 } from '../../report-component-helpers';
-import { useReportBuilderContext } from '../../report-builder-context';
-import type { ReportBuilderState } from '../../report-builder-types';
-import type { ReportComponent, CanvasComponentProps, CanvasItemLayout } from '../../report-definition-types';
 import { updateComponentInTree, insertIntoContainer } from '../../report-component-helpers';
-import { HeaderDesign } from './HeaderDesign';
-import { TextDesign } from './TextDesign';
-import { ImageDesign } from './ImageDesign';
-import { HorizontalLineDesign } from './HorizontalLineDesign';
+import type { ReportComponent, CanvasComponentProps, CanvasItemLayout } from '../../report-definition-types';
 import { ChartDesign } from './ChartDesign';
-import { TableDesign } from './TableDesign';
-import { SubReportDesign } from './SubReportDesign';
 import { getComponentTypeLabel } from './component-type-labels';
+import { HeaderDesign } from './HeaderDesign';
+import { HorizontalLineDesign } from './HorizontalLineDesign';
+import { ImageDesign } from './ImageDesign';
+import { SubReportDesign } from './SubReportDesign';
+import { TableDesign } from './TableDesign';
+import { TextDesign } from './TextDesign';
 
 interface CanvasDesignProps {
     component: ReportComponent;
@@ -97,9 +99,16 @@ function renderChild(comp: ReportComponent): React.ReactNode {
         case 'table': return <TableDesign component={comp} />;
         case 'sub-report': return <SubReportDesign component={comp} />;
         case 'chart-bar':
+        case 'chart-horizontal-bar':
+        case 'chart-stacked-bar':
+        case 'chart-line':
+        case 'chart-area':
         case 'chart-pie':
         case 'chart-donut':
-        case 'chart-line':
+        case 'chart-polar-area':
+        case 'chart-radar':
+        case 'chart-scatter':
+        case 'chart-bubble':
             return <ChartDesign component={comp} />;
         default:
             return <div style={{ padding: 8, color: 'var(--eui-text-muted)', fontSize: 11 }}>{comp.type}</div>;
@@ -117,7 +126,7 @@ export const CanvasDesign: React.FC<CanvasDesignProps> = ({
 }) => {
     const { store, componentPlugins } = useReportBuilderContext();
     const p = component.props as unknown as CanvasComponentProps;
-    const children = component.children ?? [];
+    const children = useMemo(() => component.children ?? [], [component.children]);
     const canvasRef = useRef<HTMLDivElement>(null);
     const [dragOver, setDragOver] = useState(false);
     const [guides, setGuides] = useState<AlignmentGuide[]>([]);

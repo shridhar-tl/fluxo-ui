@@ -136,6 +136,18 @@
       "default": "11",
       "description": "Pixel font size of the value labels."
     },
+    "gridColor": {
+      "type": "string",
+      "description": "Color of the grid lines, as a CSS color or a tone name. Leave unset to follow the active theme."
+    },
+    "axisColor": {
+      "type": "string",
+      "description": "Color of the axis labels and ring tick labels, as a CSS color or a tone name. Leave unset to follow the active theme."
+    },
+    "valueLabelColor": {
+      "type": "string",
+      "description": "Color of the value labels drawn next to the data, as a CSS color or a tone name. Leave unset to follow the active theme."
+    },
     "referenceRings": {
       "type": "Array<RadarChartReferenceRing>",
       "default": "[]",

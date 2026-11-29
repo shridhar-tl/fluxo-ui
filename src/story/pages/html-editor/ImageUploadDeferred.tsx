@@ -1,5 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
-import { Button, HtmlEditor, type HtmlEditorHandle } from '../../../components';
+
+import { Button } from '../../../components';
+import { HtmlEditor, type HtmlEditorHandle } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 

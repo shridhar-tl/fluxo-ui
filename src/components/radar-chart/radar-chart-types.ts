@@ -99,6 +99,9 @@ export interface RadarChartProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     dimOnHover?: boolean;
     tooltipMode?: RadarChartTooltipMode;
     tooltipFollowPointer?: boolean;
+    gridColor?: RadarChartColor;
+    axisColor?: RadarChartColor;
+    valueLabelColor?: RadarChartColor;
     locale?: string;
     formatValue?: (value: number, info?: RadarChartPointInfo) => string;
     formatLabel?: (value: number, info: RadarChartPointInfo) => string;

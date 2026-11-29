@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { Button, RadarChart } from '../../../components';
-import type { RadarChartDatum } from '../../../components';
+import { RadarChart } from '../../../charts';
+import type { RadarChartDatum } from '../../../charts';
+import { Button } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowStyle, stackStyle } from '../../demo-styles';

@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { TimesIcon } from '../../../../assets/icons';
 import { Button } from '../../../Button';
 import { ColorPicker } from '../../../color-picker';
@@ -12,13 +13,13 @@ interface ColorInputProps {
 }
 
 export const ColorInput: React.FC<ColorInputProps> = ({ value, onChange, 'aria-label': ariaLabel, placeholder = 'inherit' }) => (
-    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+    <div className="eui-rb-color-input">
         <ColorPicker
             variant="input"
             editable
             size="sm"
             showAlpha={false}
-            value={isHexColor(value) ? value : '#000000'}
+            value={isHexColor(value) ? value : ''}
             onChange={(color) => onChange(color)}
             placeholder={placeholder}
             ariaLabel={ariaLabel ?? 'Color'}

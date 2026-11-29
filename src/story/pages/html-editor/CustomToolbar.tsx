@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { HtmlEditor, MINIMAL_HTML_TOOLBAR, type HtmlToolbarItem } from '../../../components';
+
+import { HtmlEditor, MINIMAL_HTML_TOOLBAR, type HtmlToolbarItem } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -26,7 +27,7 @@ const initial = `<h1>Custom Toolbars</h1>
 </ul>
 <blockquote><p>Quotes still work even when the toolbar is hidden — all keyboard shortcuts are always available.</p></blockquote>`;
 
-const code = `import { HtmlEditor, MINIMAL_HTML_TOOLBAR } from 'fluxo-ui';
+const code = `import { HtmlEditor, MINIMAL_HTML_TOOLBAR } from 'fluxo-ui/editors';
 
 <HtmlEditor toolbar={MINIMAL_HTML_TOOLBAR} />
 

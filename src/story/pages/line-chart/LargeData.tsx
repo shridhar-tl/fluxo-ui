@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { InputSwitch, LineChart, SelectButton } from '../../../components';
-import type { LineChartXRange } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartXRange } from '../../../charts';
+import { InputSwitch, SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

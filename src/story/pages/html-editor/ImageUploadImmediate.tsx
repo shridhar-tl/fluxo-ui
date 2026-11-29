@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { HtmlEditor } from '../../../components';
+
+import { HtmlEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 

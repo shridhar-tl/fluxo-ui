@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { BarChart } from '../../../components';
+import { BarChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { budgetData, budgetSeries, chartFrameStyle } from './bar-chart-story-data';

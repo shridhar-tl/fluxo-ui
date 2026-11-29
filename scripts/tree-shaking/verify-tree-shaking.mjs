@@ -35,8 +35,8 @@ import {
  *            appearing means an unrelated component got bundled in.
  *   CHECK 2  No barrel import — no per-component chunk may statically import the
  *            top-level index barrel (doing so re-bundles the ENTIRE library).
- *   CHECK 3  Optional peer-dep confinement — chart.js / react-chartjs-2 /
- *            html2canvas may only appear in the chunks that genuinely use them.
+ *   CHECK 3  Optional peer-dep confinement — html2canvas may only appear in
+ *            the chunks that genuinely use it.
  *   CHECK 4  No big CSS duplication — a component-owned class may be a full rule
  *            block in only one CSS file (scoped single-prop overrides allowed).
  *   CHECK 5  Pure-logic export isolation — a directly-exported context / enum /
@@ -53,13 +53,12 @@ const COMPONENT_BARRELS = {
     'fluxo-ui/report-viewer': path.join(SRC, 'components/report-builder/report-viewer-index.ts'),
     'fluxo-ui/chat': path.join(SRC, 'components/chat/index.ts'),
     'fluxo-ui/charts': path.join(SRC, 'charts/index.ts'),
+    'fluxo-ui/editors': path.join(SRC, 'editors/index.ts'),
     'fluxo-ui/draw': path.join(SRC, 'components/canvas-draw/index.ts'),
 };
 
-const OPTIONAL_PEER_DEPS = ['chart.js', 'react-chartjs-2', 'html2canvas'];
+const OPTIONAL_PEER_DEPS = ['html2canvas'];
 const OPTIONAL_DEP_MARKERS = {
-    'chart.js': /PolarAreaController|RadialLinearScale|getDatasetMeta|_metasets|Chart\.register/,
-    'react-chartjs-2': /react-chartjs-2|reactChartjs2|ChartComponent/,
     html2canvas: /html2canvas|__html2canvas|cloneWindow|documentClone/,
 };
 
@@ -612,7 +611,7 @@ function report({ isoResults, logicResults, barrelOffenders, cssDups, baseLayer 
     console.log(
         '\n' +
             c.bold('CHECK 3 — Optional peer-dep confinement: ') +
-            c.gray('chart.js / react-chartjs-2 / html2canvas must stay inside components that use them.')
+            c.gray('html2canvas must stay inside components that use it.')
     );
     if (depFail.length === 0) {
         console.log(c.green('  ✓ PASS — no component bundles an optional peer dep it does not use.'));

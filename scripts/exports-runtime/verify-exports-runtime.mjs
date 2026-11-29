@@ -43,7 +43,7 @@ const args = new Set(process.argv.slice(2));
 const NO_BUILD = args.has('--no-build') || process.env.EXPORTS_RUNTIME_NO_BUILD === '1';
 const POOL = Number(process.env.EXPORTS_RUNTIME_POOL || 8);
 
-const BARRELS = ['fluxo-ui', 'fluxo-ui/chat', 'fluxo-ui/charts', 'fluxo-ui/report-builder', 'fluxo-ui/report-viewer', 'fluxo-ui/draw'];
+const BARRELS = ['fluxo-ui', 'fluxo-ui/chat', 'fluxo-ui/charts', 'fluxo-ui/editors', 'fluxo-ui/report-builder', 'fluxo-ui/report-viewer', 'fluxo-ui/draw'];
 const SECONDARY = ['fluxo-ui/hooks', 'fluxo-ui/store', 'fluxo-ui/store/middlewares', 'fluxo-ui/utils', 'fluxo-ui/services', 'fluxo-ui/icons'];
 
 const c = {

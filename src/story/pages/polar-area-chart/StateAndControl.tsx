@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { Button, PolarAreaChart } from '../../../components';
-import type { PolarAreaChartDatum } from '../../../components';
+import { PolarAreaChart } from '../../../charts';
+import type { PolarAreaChartDatum } from '../../../charts';
+import { Button } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowStyle, stackStyle } from '../../demo-styles';

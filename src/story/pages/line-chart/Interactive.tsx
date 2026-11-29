@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 
-import { LineChart } from '../../../components';
-import type { LineChartIndexInfo, LineChartPointInfo } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartIndexInfo, LineChartPointInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, stackStyle } from '../../demo-styles';

@@ -1,16 +1,18 @@
-import classNames from 'classnames';
 import React, { useState } from 'react';
+
+import classNames from 'classnames';
+
 import { CopyIcon, TrashIcon } from '../../../../assets/icons';
 import type { ReportComponent } from '../../report-definition-types';
 import { ChartDesign } from './ChartDesign';
-import { HeaderDesign } from './HeaderDesign';
-import { TextDesign } from './TextDesign';
-import { ImageDesign } from './ImageDesign';
-import { HorizontalLineDesign } from './HorizontalLineDesign';
-import { TableDesign } from './TableDesign';
-import { SubReportDesign } from './SubReportDesign';
-import { PluginDesign } from './PluginDesign';
 import { getComponentTypeLabel } from './component-type-labels';
+import { HeaderDesign } from './HeaderDesign';
+import { HorizontalLineDesign } from './HorizontalLineDesign';
+import { ImageDesign } from './ImageDesign';
+import { PluginDesign } from './PluginDesign';
+import { SubReportDesign } from './SubReportDesign';
+import { TableDesign } from './TableDesign';
+import { TextDesign } from './TextDesign';
 
 interface NestedDesignComponentProps {
     component: ReportComponent;
@@ -31,9 +33,16 @@ function renderNestedContent(comp: ReportComponent): React.ReactNode {
         case 'table': return <TableDesign component={comp} />;
         case 'sub-report': return <SubReportDesign component={comp} />;
         case 'chart-bar':
+        case 'chart-horizontal-bar':
+        case 'chart-stacked-bar':
+        case 'chart-line':
+        case 'chart-area':
         case 'chart-pie':
         case 'chart-donut':
-        case 'chart-line':
+        case 'chart-polar-area':
+        case 'chart-radar':
+        case 'chart-scatter':
+        case 'chart-bubble':
             return <ChartDesign component={comp} />;
         default:
             return getComponentTypeLabel(comp.type) ? (

@@ -1,4 +1,4 @@
-import type { JsonValue } from '../../../components';
+import type { JsonValue } from '../../../editors';
 
 const basicObject: JsonValue = {
     name: 'John Doe',

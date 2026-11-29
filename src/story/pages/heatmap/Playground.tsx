@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { Dropdown, Heatmap, InputSwitch, SelectButton, Slider } from '../../../components';
-import type { HeatmapCellShape, HeatmapCellStyle, HeatmapHighlight, HeatmapLegendMode, HeatmapLegendPosition, HeatmapScheme } from '../../../components';
+import { Heatmap } from '../../../charts';
+import type { HeatmapCellShape, HeatmapCellStyle, HeatmapHighlight, HeatmapLegendMode, HeatmapLegendPosition, HeatmapScheme } from '../../../charts';
+import { Dropdown, InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

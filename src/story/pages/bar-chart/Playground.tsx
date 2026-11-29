@@ -1,18 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { BarChart, InputSwitch, SelectButton, Slider } from '../../../components';
-import type {
-    BarChartBarFill,
-    BarChartGridStyle,
-    BarChartLegendPosition,
-    BarChartMode,
-    BarChartOrientation,
-    BarChartSeries,
-    BarChartStackLabels,
-    BarChartTooltipMode,
-    BarChartTooltipSort,
-    BarChartValueLabelPosition,
-} from '../../../components';
+import { BarChart } from '../../../charts';
+import type { BarChartBarFill, BarChartGridStyle, BarChartLegendPosition, BarChartMode, BarChartOrientation, BarChartSeries, BarChartStackLabels, BarChartTooltipMode, BarChartTooltipSort, BarChartValueLabelPosition } from '../../../charts';
+import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

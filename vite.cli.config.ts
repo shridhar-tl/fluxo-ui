@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
+
 import { defineConfig, type Plugin } from 'vite';
 
 const CLI_PACKAGE_NAME = 'fluxo-cli';
@@ -10,7 +11,7 @@ const writeCliPackageJson = (): Plugin => ({
     name: 'write-cli-package-json',
     apply: 'build',
     closeBundle() {
-        const rootPkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8'));
+        const rootPkg = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf-8'));
         const rootDeps = (rootPkg.dependencies ?? {}) as Record<string, string>;
         const deps: Record<string, string> = {};
         for (const dep of CLI_RUNTIME_DEPS) {
@@ -41,14 +42,14 @@ const writeCliPackageJson = (): Plugin => ({
         };
 
         writeFileSync(
-            resolve(__dirname, 'cli/package.json'),
+            resolve(import.meta.dirname, 'cli/package.json'),
             JSON.stringify(cliPkg, null, 2) + '\n',
             'utf-8',
         );
 
-        const manifestSource = resolve(__dirname, 'src', 'cli', 'manifest-data.json');
+        const manifestSource = resolve(import.meta.dirname, 'src', 'cli', 'manifest-data.json');
         if (existsSync(manifestSource)) {
-            copyFileSync(manifestSource, resolve(__dirname, 'cli', 'manifest-data.json'));
+            copyFileSync(manifestSource, resolve(import.meta.dirname, 'cli', 'manifest-data.json'));
         }
 
         const filesToCopy: Array<{ src: string; dest: string }> = [
@@ -56,9 +57,9 @@ const writeCliPackageJson = (): Plugin => ({
             { src: 'LICENSE', dest: 'LICENSE' },
         ];
         for (const { src, dest } of filesToCopy) {
-            const fromPath = resolve(__dirname, src);
+            const fromPath = resolve(import.meta.dirname, src);
             if (existsSync(fromPath)) {
-                copyFileSync(fromPath, resolve(__dirname, 'cli', dest));
+                copyFileSync(fromPath, resolve(import.meta.dirname, 'cli', dest));
             }
         }
     },
@@ -71,8 +72,8 @@ export default defineConfig({
         emptyOutDir: true,
         lib: {
             entry: {
-                entry: resolve(__dirname, 'src/cli/entry.ts'),
-                internals: resolve(__dirname, 'src/cli/internals.ts'),
+                entry: resolve(import.meta.dirname, 'src/cli/entry.ts'),
+                internals: resolve(import.meta.dirname, 'src/cli/internals.ts'),
             },
             formats: ['es'],
             fileName: (_format, entryName) => `${entryName}.js`,

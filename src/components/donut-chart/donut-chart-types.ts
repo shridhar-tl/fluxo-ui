@@ -73,6 +73,7 @@ export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElemen
     explodeOffset?: number;
     showTooltip?: boolean;
     tooltipFollowPointer?: boolean;
+    labelColor?: DonutChartColor;
     locale?: string;
     formatValue?: (value: number, info?: DonutChartSliceInfo) => string;
     formatPercent?: (share: number, info?: DonutChartSliceInfo) => string;

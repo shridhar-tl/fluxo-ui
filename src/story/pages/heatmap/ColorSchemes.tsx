@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Card, Heatmap } from '../../../components';
+import { Heatmap } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { galleryRows, schemeGallery } from './heatmap-story-data';

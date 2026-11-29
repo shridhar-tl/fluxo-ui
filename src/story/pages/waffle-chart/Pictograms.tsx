@@ -1,7 +1,8 @@
 import React from 'react';
 
 import { HeartFilledIcon } from '../../../assets/icons';
-import { Card, WaffleChart } from '../../../components';
+import { WaffleChart } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';

@@ -6,10 +6,10 @@ import {
     createHttpDatasourcePlugin,
     createStaticDatasourcePlugin,
 } from '../../../components/report-builder';
-import { staticJsonPlugin } from './plugins/static-json-plugin';
+import { csvPlugin } from './plugins/csv-plugin';
 import { httpPlugin } from './plugins/http-plugin';
 import { jiraPlugin } from './plugins/jira-plugin';
-import { csvPlugin } from './plugins/csv-plugin';
+import { staticJsonPlugin } from './plugins/static-json-plugin';
 
 export const salesData = [
     { region: 'North', product: 'Widget A', revenue: 12500, units: 150, quarter: 'Q1' },
@@ -129,7 +129,7 @@ export const sampleReportDefinition: ReportDefinition = {
                                 title: 'Revenue by Region',
                                 xAxisField: 'region',
                                 yAxisField: 'totalRevenue',
-                                barColor: '#4f87f7',
+                                color: '#4f87f7',
                                 showLegend: false,
                             },
                             styles: {},
@@ -150,9 +150,9 @@ export const sampleReportDefinition: ReportDefinition = {
                                 title: 'Quarterly Trend',
                                 xAxisField: 'quarter',
                                 yAxisField: 'revenue',
-                                lineColor: '#48c774',
-                                lineTension: 0.3,
-                                showPoints: true,
+                                color: '#48c774',
+                                curve: 'smooth',
+                                markers: 'always',
                                 areaFill: true,
                                 showLegend: false,
                             },

@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { Card, WaffleChart } from '../../../components';
-import type { WaffleCellRenderProps } from '../../../components';
+import { WaffleChart } from '../../../charts';
+import type { WaffleCellRenderProps } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { captionStyle, deviceShare, seatSales, trafficSources } from './waffle-story-data';

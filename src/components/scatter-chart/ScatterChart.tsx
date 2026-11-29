@@ -5,7 +5,7 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './scatter-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
-import { paletteColor } from './scatter-chart-colors';
+import { cssColor, paletteColor } from './scatter-chart-colors';
 import { createSizeScale, prepareSeries, type PreparedPoint } from './scatter-chart-data';
 import { buildScatterChartLayout, defaultAxisFontSize, defaultValueFontSize, type PointShape, type ScatterChartLayout } from './scatter-chart-layout';
 import { createNumberFormatter, createTickFormatter, isFiniteNumber } from './scatter-chart-scale';
@@ -126,6 +126,9 @@ const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
             showAxisLine = true,
             showZeroLines = true,
             axisFontSize = defaultAxisFontSize,
+            gridColor,
+            axisColor,
+            valueLabelColor,
             xAxisLabel,
             yAxisLabel,
             marker = 'circle',
@@ -668,8 +671,15 @@ const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
         const rootStyle =
             animationDuration !== undefined ? ({ ...style, '--eui-scatter-chart-duration': `${Math.max(0, animationDuration)}ms` } as React.CSSProperties) : style;
         const fontStyle = useMemo(
-            () => ({ '--eui-scatter-chart-axis-font': `${axisFontSize}px`, '--eui-scatter-chart-value-font': `${valueLabelFontSize}px` }) as React.CSSProperties,
-            [axisFontSize, valueLabelFontSize],
+            () =>
+                ({
+                    '--eui-scatter-chart-axis-font': `${axisFontSize}px`,
+                    '--eui-scatter-chart-value-font': `${valueLabelFontSize}px`,
+                    ...(gridColor ? { '--eui-scatter-chart-grid-color': cssColor(gridColor) } : {}),
+                    ...(axisColor ? { '--eui-scatter-chart-axis-color': cssColor(axisColor) } : {}),
+                    ...(valueLabelColor ? { '--eui-scatter-chart-value-color': cssColor(valueLabelColor) } : {}),
+                }) as React.CSSProperties,
+            [axisFontSize, valueLabelFontSize, gridColor, axisColor, valueLabelColor],
         );
         const morph = pointCount <= morphLimit && !selection;
         const clickable = Boolean(onPointClick);

@@ -285,6 +285,21 @@ const trendShape = (
     return { path: polylinePath(points), label };
 };
 
+const separateTrendLabels = (labels: Array<{ x: number; y: number; text: string }>, font: number, top: number, bottom: number) => {
+    const step = font + 3;
+    const boxes = labels.map((label) => ({ label, x0: label.x - estimateTextWidth(label.text, font), x1: label.x }));
+    boxes.sort((a, b) => a.label.y - b.label.y);
+    const placed: typeof boxes = [];
+    boxes.forEach((box) => {
+        placed.forEach((other) => {
+            if (box.x0 < other.x1 && other.x0 < box.x1 && box.label.y - other.label.y < step) box.label.y = other.label.y + step;
+        });
+        placed.push(box);
+    });
+    const overflow = placed.reduce((acc, box) => Math.max(acc, box.label.y - bottom), 0);
+    if (overflow > 0) placed.forEach((box) => (box.label.y = Math.max(top, box.label.y - overflow)));
+};
+
 export const buildScatterChartLayout = (input: ScatterChartLayoutInput): ScatterChartLayout => {
     const { prepared, sizeScale, width, height } = input;
     const font = input.axisFontSize;
@@ -395,6 +410,13 @@ export const buildScatterChartLayout = (input: ScatterChartLayoutInput): Scatter
             trend: trendShape(s, xDomain, xToPixel, yToPixel, plot, yDomain.log, valueFont, input.formatTrend),
         };
     });
+
+    separateTrendLabels(
+        series.flatMap((shape) => (shape.trend?.label ? [shape.trend.label] : [])),
+        valueFont,
+        plot.top + valueFont,
+        plot.bottom - 4,
+    );
 
     series.forEach((shape, position) => {
         const s = prepared[position];

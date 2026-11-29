@@ -368,7 +368,7 @@ export interface ManifestDependencies {
   shared: string[];
   /** External npm packages imported by source files */
   external: string[];
-  /** Subset of `external` that are optional peer dependencies (e.g. chart.js) */
+  /** Subset of `external` that are optional peer dependencies (e.g. html2canvas) */
   optionalPeers: string[];
 }
 

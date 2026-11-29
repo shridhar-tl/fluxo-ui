@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { Button, ScatterChart } from '../../../components';
-import type { ScatterChartViewport } from '../../../components';
+import { ScatterChart } from '../../../charts';
+import type { ScatterChartViewport } from '../../../charts';
+import { Button } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowStyle, stackStyle } from '../../demo-styles';

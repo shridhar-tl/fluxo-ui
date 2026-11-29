@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import type { DonutChartDatum } from '../../../components';
+import type { DonutChartDatum } from '../../../charts';
 
 export const chartFrameStyle: React.CSSProperties = { width: '100%', maxWidth: 640 };
 export const wideFrameStyle: React.CSSProperties = { width: '100%', maxWidth: 860 };

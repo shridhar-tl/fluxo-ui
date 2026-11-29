@@ -6,6 +6,7 @@ import { detectProject, formatDetectionWarnings } from './project-detection.js';
 import {
   readConfig,
   detectAllComponentDrift,
+  detectComponentDrift,
   listInstalledComponents,
   summarizeDriftReport,
   resolveComponentDir,
@@ -450,7 +451,6 @@ async function componentHasDrift(
   config: FluxoConfig,
   componentId: string
 ): Promise<boolean> {
-  const { detectComponentDrift } = await import('./config.js');
   const report = await detectComponentDrift(projectRoot, config, componentId);
   return report.isModified;
 }

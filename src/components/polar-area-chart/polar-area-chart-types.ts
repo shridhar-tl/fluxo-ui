@@ -81,6 +81,9 @@ export interface PolarAreaChartProps extends Omit<React.HTMLAttributes<HTMLDivEl
     dimOnHover?: boolean;
     showTooltip?: boolean;
     tooltipFollowPointer?: boolean;
+    gridColor?: PolarAreaChartColor;
+    axisColor?: PolarAreaChartColor;
+    valueLabelColor?: PolarAreaChartColor;
     locale?: string;
     formatValue?: (value: number, info?: PolarAreaChartWedgeInfo) => string;
     formatPercent?: (share: number, info?: PolarAreaChartWedgeInfo) => string;

@@ -187,7 +187,7 @@ async function main() {
   const analysis = await cli.analyzeExternalDependencies({
     projectRoot: sandbox,
     required: ['classnames', 'react', 'react-dom', 'date-fns', 'somemissinglib'],
-    optionalPeers: ['html2canvas', 'chart.js'],
+    optionalPeers: ['html2canvas'],
   });
   check('analysis records package.json path', analysis.packageJsonPath !== null);
   check('analysis declared has classnames', analysis.declared.has('classnames'));

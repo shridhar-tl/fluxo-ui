@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import type { ScatterChartPoint, ScatterChartSeries } from '../../../components';
+import type { ScatterChartPoint, ScatterChartSeries } from '../../../charts';
 
 export const chartFrameStyle: React.CSSProperties = { width: '100%', maxWidth: 720 };
 export const cardGridStyle: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem', width: '100%' };

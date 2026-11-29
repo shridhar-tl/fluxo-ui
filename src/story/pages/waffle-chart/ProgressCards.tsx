@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Card, WaffleChart } from '../../../components';
+import { WaffleChart } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { groupStyle, progressCards } from './waffle-story-data';

@@ -1,7 +1,8 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
+
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import dts from 'vite-plugin-dts';
 import { libInjectCss } from 'vite-plugin-lib-inject-css';
@@ -15,21 +16,22 @@ const stripDistPrefix = (value: string): string => {
 const nonComponentSegments = new Set(['index']);
 
 const libEntries: Record<string, string> = {
-    index: resolve(__dirname, 'src/components/index.ts'),
-    'report-builder': resolve(__dirname, 'src/components/report-builder/index.ts'),
-    'report-viewer': resolve(__dirname, 'src/components/report-builder/report-viewer-index.ts'),
-    chat: resolve(__dirname, 'src/components/chat/index.ts'),
-    charts: resolve(__dirname, 'src/charts/index.ts'),
-    pdf: resolve(__dirname, 'src/pdf/index.ts'),
-    'pdf-html': resolve(__dirname, 'src/pdf/html/index.ts'),
-    draw: resolve(__dirname, 'src/components/canvas-draw/index.ts'),
-    utils: resolve(__dirname, 'src/utils/lib.ts'),
-    hooks: resolve(__dirname, 'src/hooks/index.ts'),
-    icons: resolve(__dirname, 'src/assets/icons.ts'),
-    store: resolve(__dirname, 'src/store/index.ts'),
-    'store-middlewares': resolve(__dirname, 'src/store/middlewares/index.ts'),
-    services: resolve(__dirname, 'src/services/index.ts'),
-    'vite-plugin': resolve(__dirname, 'src/plugins/vite/index.ts'),
+    index: resolve(import.meta.dirname, 'src/components/index.ts'),
+    'report-builder': resolve(import.meta.dirname, 'src/components/report-builder/index.ts'),
+    'report-viewer': resolve(import.meta.dirname, 'src/components/report-builder/report-viewer-index.ts'),
+    chat: resolve(import.meta.dirname, 'src/components/chat/index.ts'),
+    charts: resolve(import.meta.dirname, 'src/charts/index.ts'),
+    editors: resolve(import.meta.dirname, 'src/editors/index.ts'),
+    pdf: resolve(import.meta.dirname, 'src/pdf/index.ts'),
+    'pdf-html': resolve(import.meta.dirname, 'src/pdf/html/index.ts'),
+    draw: resolve(import.meta.dirname, 'src/components/canvas-draw/index.ts'),
+    utils: resolve(import.meta.dirname, 'src/utils/lib.ts'),
+    hooks: resolve(import.meta.dirname, 'src/hooks/index.ts'),
+    icons: resolve(import.meta.dirname, 'src/assets/icons.ts'),
+    store: resolve(import.meta.dirname, 'src/store/index.ts'),
+    'store-middlewares': resolve(import.meta.dirname, 'src/store/middlewares/index.ts'),
+    services: resolve(import.meta.dirname, 'src/services/index.ts'),
+    'vite-plugin': resolve(import.meta.dirname, 'src/plugins/vite/index.ts'),
 };
 
 const entryFeatureDirs = new Set(
@@ -128,12 +130,12 @@ const perVendorChunkName = (id: string): string | null => {
 };
 
 const componentChunkGroups = [
-    { name: perIconChunkName, priority: 40 },
-    { name: perPdfModuleName, priority: 38 },
-    { name: pureLogicFeatureLeafName, priority: 35 },
-    { name: perComponentChunkName, priority: 30 },
-    { name: perVendorChunkName, priority: 25 },
-    { name: perSharedModuleName, priority: 20 },
+    { name: perIconChunkName, debugName: 'icons', priority: 40 },
+    { name: perPdfModuleName, debugName: 'pdf-modules', priority: 38 },
+    { name: pureLogicFeatureLeafName, debugName: 'logic-features', priority: 35 },
+    { name: perComponentChunkName, debugName: 'components', priority: 30 },
+    { name: perVendorChunkName, debugName: 'vendors', priority: 25 },
+    { name: perSharedModuleName, debugName: 'shared-modules', priority: 20 },
 ];
 
 const rewriteExports = (exportsObj: Record<string, unknown>): Record<string, unknown> => {
@@ -158,7 +160,7 @@ const writeDistPackageJson = (): Plugin => ({
     name: 'write-dist-package-json',
     apply: 'build',
     closeBundle() {
-        const rootPkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8'));
+        const rootPkg = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf-8'));
         const keepKeys = [
             'name',
             'version',
@@ -192,18 +194,18 @@ const writeDistPackageJson = (): Plugin => ({
             }
             distPkg.bin = binOut;
         }
-        writeFileSync(resolve(__dirname, 'dist/package.json'), JSON.stringify(distPkg, null, 2) + '\n', 'utf-8');
+        writeFileSync(resolve(import.meta.dirname, 'dist/package.json'), JSON.stringify(distPkg, null, 2) + '\n', 'utf-8');
 
         const filesToCopy = ['README.md', 'LICENSE'];
         for (const file of filesToCopy) {
-            const src = resolve(__dirname, file);
+            const src = resolve(import.meta.dirname, file);
             if (existsSync(src)) {
-                copyFileSync(src, resolve(__dirname, 'dist', file));
+                copyFileSync(src, resolve(import.meta.dirname, 'dist', file));
             }
         }
 
-        const stylesSrcDir = resolve(__dirname, 'src/styles');
-        const stylesDistDir = resolve(__dirname, 'dist/styles');
+        const stylesSrcDir = resolve(import.meta.dirname, 'src/styles');
+        const stylesDistDir = resolve(import.meta.dirname, 'dist/styles');
         mkdirSync(stylesDistDir, { recursive: true });
         const themeFiles = readdirSync(stylesSrcDir).filter(
             (file) => file === 'base-theme.css' || /^theme-[a-z]+\.css$/.test(file)
@@ -228,15 +230,13 @@ export default defineConfig({
             },
         },
         rollupOptions: {
+            checks: { bundlerTimings: false },
             preserveEntrySignatures: 'allow-extension',
             external: [
                 'react',
                 'react-dom',
                 'react/jsx-runtime',
                 'html2canvas',
-                'chart.js',
-                'chart.js/auto',
-                'react-chartjs-2',
                 // The following externals are required as vite plugin is exported
                 'vite',
                 'fs',
@@ -249,9 +249,6 @@ export default defineConfig({
                     'react-dom': 'ReactDOM',
                     'react/jsx-runtime': 'jsxRuntime',
                     html2canvas: 'html2canvas',
-                    'chart.js': 'ChartJS',
-                    'chart.js/auto': 'ChartJSAuto',
-                    'react-chartjs-2': 'reactChartjs2',
                 },
                 assetFileNames: (assetInfo) => {
                     if (assetInfo.name && assetInfo.name.endsWith('.css')) {

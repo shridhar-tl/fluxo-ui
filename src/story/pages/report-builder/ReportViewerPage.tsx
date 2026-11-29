@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
+
 import { ReportViewer } from '../../../components/report-builder/report-viewer-index';
-import PageLayout from '../../PageLayout';
-import type { SectionNavItem } from '../../SectionNav';
-import { PropsTable } from '../../PropsTable';
+import _ReportBuilder_props_json from '../../../components/report-builder/ReportBuilder.props.json';
+import { CodeBlock } from '../../CodeBlock';
 import { FeatureGrid } from '../../FeatureCard';
 import type { FeatureItem } from '../../FeatureCard';
-import { CodeBlock } from '../../CodeBlock';
+import PageLayout from '../../PageLayout';
+import { PropsTable } from '../../PropsTable';
+import type { SectionNavItem } from '../../SectionNav';
 import { salesData, sampleReportDefinition, sampleDatasourcePlugins } from './report-builder-story-data';
 
 const sectionNavItems: SectionNavItem[] = [
@@ -22,8 +24,8 @@ const features: FeatureItem[] = [
     { title: 'Expression Evaluation', description: 'Evaluates dynamic expressions in text, visibility, formatting, and conditional styles at render time.' },
     { title: 'Parameter Panel', description: 'Docked or popover parameter panel lets end-users filter and configure reports interactively.' },
     { title: 'Table Features', description: 'Sorting, grouping (multi-level), pivot mode, frozen columns, column resizing, reorder, conditional formatting, inline editing.' },
-    { title: 'Chart Rendering', description: 'Bar (stacked), Line (tension, area fill), Pie, and Donut charts via Chart.js with responsive layout.' },
-    { title: 'PDF Export & Print', description: 'Export to PDF via html2canvas or print with dedicated print stylesheet and proper page breaks.' },
+    { title: 'Chart Rendering', description: 'Eleven FluxoUI chart types, from stacked bars and dual-axis combos to donuts, radars and bubbles, with responsive sizing.' },
+    { title: 'PDF Export & Print', description: 'Export to PDF with the built-in PDF toolkit, or print with a dedicated print stylesheet and proper page breaks.' },
     { title: 'Drill-through', description: 'Click table rows or chart elements to filter other components by updating parameter values.' },
     { title: 'Virtual Scrolling', description: 'Automatic virtual scrolling for tables with 100+ rows. Only visible rows render.' },
     { title: 'Sub-reports', description: 'Recursive rendering of nested sub-reports with their own datasources and parameter mappings.' },
@@ -32,7 +34,6 @@ const features: FeatureItem[] = [
     { title: 'Canvas Layout', description: 'Absolute-positioned free-form canvas with component rendering.' },
 ];
 
-import _ReportBuilder_props_json from '../../../components/report-builder/ReportBuilder.props.json';
 const { viewerProps } = _ReportBuilder_props_json;
 
 const importCode = `// Report Viewer component and types — styles apply automatically on import

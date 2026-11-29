@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import type { LineChartColor, LineChartDatum, LineChartPointInfo, LineChartSeries } from '../../../components';
+import type { LineChartColor, LineChartDatum, LineChartPointInfo, LineChartSeries } from '../../../charts';
 
 export const captionStyle: React.CSSProperties = { color: 'var(--eui-text-muted)', fontSize: '0.75rem', marginTop: '0.5rem', lineHeight: 1.4 };
 export const chartFrameStyle: React.CSSProperties = { width: '100%', maxWidth: 760 };

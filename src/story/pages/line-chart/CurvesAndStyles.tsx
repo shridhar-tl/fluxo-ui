@@ -1,7 +1,8 @@
 import React from 'react';
 
-import { Card, LineChart } from '../../../components';
-import type { LineChartCurve, LineChartMarkerShape } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartCurve, LineChartMarkerShape } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';

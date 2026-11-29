@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { LineChart } from '../../../components';
-import type { LineChartDatum, LineChartIndexInfo } from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartDatum, LineChartIndexInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';

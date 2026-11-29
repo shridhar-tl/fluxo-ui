@@ -5,7 +5,7 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './polar-area-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
-import { paletteColor } from './polar-area-chart-colors';
+import { cssColor, paletteColor } from './polar-area-chart-colors';
 import { buildModel, buildNodes, prepareCategories, scaleRatio, type WedgeNode } from './polar-area-chart-data';
 import { createNumberFormatter, createPercentFormatter, createTickFormatter, radialDomain } from './polar-area-chart-format';
 import { polar, toRadians } from './polar-area-chart-geometry';
@@ -29,6 +29,7 @@ const stackHint = ' Use the up and down arrow keys to move between series in the
 const clickHint = ' Press Enter to select.';
 const defaultDuration = 700;
 const hitSlack = 6;
+const sidePlotRatio = 1.6;
 
 const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
 
@@ -58,6 +59,9 @@ const PolarAreaChart = forwardRef<HTMLDivElement, PolarAreaChartProps>(
             showSpokes = false,
             showTickLabels = true,
             tickFontSize = 10,
+            gridColor,
+            axisColor,
+            valueLabelColor,
             showCategoryLabels = false,
             categoryLabelFontSize = 11,
             categoryLabelMaxWidth = 110,
@@ -420,10 +424,14 @@ const PolarAreaChart = forwardRef<HTMLDivElement, PolarAreaChartProps>(
         const rootStyle = {
             ...style,
             '--eui-polar-area-chart-duration': `${duration}ms`,
+            '--eui-polar-area-chart-side-plot-max': `${Math.round(chartHeight * sidePlotRatio)}px`,
             '--eui-polar-area-chart-fill-opacity': clamp(fillOpacity, 0, 1),
             '--eui-polar-area-chart-category-font': `${categoryLabelFontSize}px`,
             '--eui-polar-area-chart-tick-font': `${tickFontSize}px`,
             '--eui-polar-area-chart-value-font': `${valueLabelFontSize}px`,
+            ...(gridColor ? { '--eui-polar-area-chart-grid-color': cssColor(gridColor) } : {}),
+            ...(axisColor ? { '--eui-polar-area-chart-axis-color': cssColor(axisColor) } : {}),
+            ...(valueLabelColor ? { '--eui-polar-area-chart-value-color': cssColor(valueLabelColor) } : {}),
         } as React.CSSProperties;
 
         const plot = (

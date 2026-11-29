@@ -1,5 +1,7 @@
-import cn from 'classnames';
 import React from 'react';
+
+import cn from 'classnames';
+
 import { CodeBlock } from '../../CodeBlock';
 import type { FeatureItem } from '../../FeatureCard';
 import { FeatureGrid } from '../../FeatureCard';
@@ -7,10 +9,10 @@ import PageLayout from '../../PageLayout';
 import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
 import { useStoryTheme } from '../../StoryThemeContext';
+import _props_json from './../../../components/chat/window/ChatWindow.props.json';
 import BasicChatDemo from './BasicChatDemo';
 import FeaturesDemo from './FeaturesDemo';
 import ThemeSwitchDemo from './ThemeSwitchDemo';
-import _props_json from './../../../components/chat/window/ChatWindow.props.json';
 
 const { chatWindowProps } = _props_json;
 
@@ -118,7 +120,7 @@ const ChatWindowPage: React.FC = () => {
             <section className="scroll-mt-8" id="import">
                 <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>Import</h2>
                 <CodeBlock
-                    code={`import { ChatWindow } from 'fluxo-ui';
+                    code={`import { ChatWindow } from 'fluxo-ui/chat';
 
 import type {
   ChatWindowProps,
@@ -127,7 +129,7 @@ import type {
   ChatTheme,
   ChatColorMode,
   ChatSendPayload,
-} from 'fluxo-ui';`}
+} from 'fluxo-ui/chat';`}
                 />
             </section>
 

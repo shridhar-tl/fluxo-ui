@@ -1,12 +1,13 @@
 import React from 'react';
+
 import { ChatWindow } from '../../../components/chat';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
-import EmbeddedChatFrame from './EmbeddedChatFrame';
 import { initialMessages } from './chat-story-data';
+import EmbeddedChatFrame from './EmbeddedChatFrame';
 import { useBotSimulator } from './useBotSimulator';
 
-const code = `import { ChatWindow } from 'fluxo-ui';
+const code = `import { ChatWindow } from 'fluxo-ui/chat';
 import { useState } from 'react';
 
 function MyChat() {

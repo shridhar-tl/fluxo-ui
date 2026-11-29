@@ -1,10 +1,12 @@
 import React from 'react';
+
 import { CodeBlock } from '../../CodeBlock';
 import type { FeatureItem } from '../../FeatureCard';
 import { FeatureGrid } from '../../FeatureCard';
 import PageLayout from '../../PageLayout';
 import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
+import _Markdown_props_json from './../../../components/markdown/Markdown.props.json';
 import BasicUsage from './BasicUsage';
 import CustomToolbar from './CustomToolbar';
 import ImageUploadDeferred from './ImageUploadDeferred';
@@ -13,7 +15,6 @@ import PreviewOnly from './PreviewOnly';
 import ReadOnly from './ReadOnly';
 import ViewModes from './ViewModes';
 
-import _Markdown_props_json from './../../../components/markdown/Markdown.props.json';
 const { editorProps, previewProps } = _Markdown_props_json;
 const sectionNavItems: SectionNavItem[] = [
     { id: 'basic', title: 'Basic Usage', description: 'Editor with split preview' },
@@ -118,8 +119,8 @@ const MarkdownPage: React.FC = () => {
             <section id="import" className="scroll-mt-8">
                 <h2 className="text-2xl font-semibold mb-4" style={headingStyle}>Import</h2>
                 <CodeBlock
-                    code={`import { MarkdownEditor, MarkdownPreview } from 'fluxo-ui';
-import type { MarkdownEditorProps, MarkdownEditorHandle, MarkdownPreviewProps } from 'fluxo-ui';`}
+                    code={`import { MarkdownEditor, MarkdownPreview } from 'fluxo-ui/editors';
+import type { MarkdownEditorProps, MarkdownEditorHandle, MarkdownPreviewProps } from 'fluxo-ui/editors';`}
                 />
             </section>
 

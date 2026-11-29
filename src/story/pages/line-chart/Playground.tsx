@@ -1,19 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { InputSwitch, LineChart, SelectButton, Slider } from '../../../components';
-import type {
-    LineChartAreaFill,
-    LineChartCrosshair,
-    LineChartCurve,
-    LineChartGridStyle,
-    LineChartLegendPosition,
-    LineChartLineStyle,
-    LineChartMarkerShape,
-    LineChartMarkerVisibility,
-    LineChartMode,
-    LineChartTooltipMode,
-    LineChartValueLabels,
-} from '../../../components';
+import { LineChart } from '../../../charts';
+import type { LineChartAreaFill, LineChartCrosshair, LineChartCurve, LineChartGridStyle, LineChartLegendPosition, LineChartLineStyle, LineChartMarkerShape, LineChartMarkerVisibility, LineChartMode, LineChartTooltipMode, LineChartValueLabels } from '../../../charts';
+import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

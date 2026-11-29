@@ -42,7 +42,7 @@ interface Placement {
 
 const pxToPt = 72 / 96;
 const mmToPt = 72 / 25.4;
-const excludedSelector = '.eui-rv-table-toolbar, .eui-rv-toolbar, .eui-rv-loading-bar, .eui-rv-ds-errors, .eui-rb-viewer-shimmer, .eui-rv-export-exclude, button, input, select, textarea';
+const excludedSelector = '.eui-rv-table-toolbar, .eui-rv-toolbar, .eui-rv-loading-bar, .eui-rv-ds-errors, .eui-rb-viewer-shimmer, .eui-rv-export-exclude, .eui-visually-hidden, button, input, select, textarea';
 const blockDisplays = new Set(['block', 'flex', 'grid', 'table', 'list-item', 'flow-root', 'table-row-group', 'table-row', 'table-cell']);
 const minGraphicSize = 24;
 const imageTimeoutMs = 8000;

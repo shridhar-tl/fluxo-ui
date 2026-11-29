@@ -1,10 +1,11 @@
 import React from 'react';
+
 import { CodeBlock } from '../../CodeBlock';
 import PageLayout from '../../PageLayout';
 import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
-import ConversationsDemo from './ConversationsDemo';
 import _props_json from './../../../components/chat/conversations/ChatConversations.props.json';
+import ConversationsDemo from './ConversationsDemo';
 
 const { chatConversationsProps } = _props_json;
 
@@ -15,9 +16,9 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'props', title: 'Props', description: 'ChatConversations API reference' },
 ];
 
-const importCode = `import { ChatConversations, ChatWindow } from 'fluxo-ui';
+const importCode = `import { ChatConversations, ChatWindow } from 'fluxo-ui/chat';
 
-import type { ChatConversationItem, ChatConversationsProps } from 'fluxo-ui';`;
+import type { ChatConversationItem, ChatConversationsProps } from 'fluxo-ui/chat';`;
 
 const ChatConversationsPage: React.FC = () => {
     return (

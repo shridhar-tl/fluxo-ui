@@ -37,6 +37,7 @@ const COMPONENT_BARRELS = {
     'fluxo-ui/report-viewer': path.join(SRC, 'components/report-builder/report-viewer-index.ts'),
     'fluxo-ui/chat': path.join(SRC, 'components/chat/index.ts'),
     'fluxo-ui/charts': path.join(SRC, 'charts/index.ts'),
+    'fluxo-ui/editors': path.join(SRC, 'editors/index.ts'),
     'fluxo-ui/draw': path.join(SRC, 'components/canvas-draw/index.ts'),
 };
 

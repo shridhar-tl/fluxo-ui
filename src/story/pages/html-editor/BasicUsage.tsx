@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { HtmlEditor } from '../../../components';
+
+import { HtmlEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -48,7 +49,7 @@ editor.mount('#root');</code></pre>
 <hr/>
 <p>Try any of the toolbar actions or keyboard shortcuts — <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd>, <kbd>Ctrl+U</kbd>, <kbd>Ctrl+K</kbd>, <kbd>Ctrl+Alt+1..6</kbd>.</p>`;
 
-const code = `import { HtmlEditor } from 'fluxo-ui';
+const code = `import { HtmlEditor } from 'fluxo-ui/editors';
 
 const [value, setValue] = useState('<h1>Hello</h1>');
 

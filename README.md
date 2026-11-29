@@ -13,7 +13,7 @@ A comprehensive, accessible React component library built with TypeScript. Inclu
 - Custom state management (batched updates, computed properties, middleware)
 - Dependency injection container with singleton, scoped & transient lifetimes
 - WAI-ARIA compliant, keyboard navigable
-- Tree-shakable with multiple entry points (`fluxo-ui/charts`, `fluxo-ui/hooks`, `fluxo-ui/store`, `fluxo-ui/icons`, ...)
+- Tree-shakable with multiple entry points (`fluxo-ui/charts`, `fluxo-ui/editors`, `fluxo-ui/chat`, `fluxo-ui/hooks`, `fluxo-ui/store`, `fluxo-ui/icons`, ...)
 
 ## Prerequisites
 
@@ -227,6 +227,8 @@ function Counter() {
 
 ### Editors
 
+Import the editors from `fluxo-ui/editors`: `import { MarkdownEditor } from 'fluxo-ui/editors';`
+
 | Component       | Description                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------- |
 | Markdown Editor | Markdown editor and preview with toolbar, upload, and split view                              |
@@ -368,6 +370,8 @@ function Counter() {
 | Animate On View | Scroll-triggered CSS animations                              |
 
 ### Chat
+
+Import the chat components from `fluxo-ui/chat`: `import { ChatWindow } from 'fluxo-ui/chat';`
 
 | Component          | Description                                                                                |
 | ------------------ | ------------------------------------------------------------------------------------------ |

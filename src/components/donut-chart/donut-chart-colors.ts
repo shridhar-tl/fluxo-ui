@@ -1,4 +1,4 @@
-import { getCustomToneStyle, resolveToneClass, type ToneStyle } from '../../utils/color-tone';
+import { getCustomToneStyle, isToneColor, resolveToneClass, type ToneColor, type ToneStyle } from '../../utils/color-tone';
 import type { DonutChartColor } from './donut-chart-types';
 
 export interface ToneProps {
@@ -27,3 +27,15 @@ export const toneProps = (color: DonutChartColor): ToneProps => {
     cache.set(color, props);
     return props;
 };
+
+const toneCss: Record<ToneColor, string> = {
+    default: 'var(--eui-text-muted)',
+    primary: 'var(--eui-primary)',
+    secondary: 'var(--eui-text-muted)',
+    success: '#15803d',
+    warning: '#b45309',
+    danger: '#dc2626',
+    info: '#0e7490',
+};
+
+export const cssColor = (color: DonutChartColor | undefined): string | undefined => (color === undefined ? undefined : isToneColor(color) ? toneCss[color] : color);

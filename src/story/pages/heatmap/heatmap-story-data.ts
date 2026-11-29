@@ -1,4 +1,4 @@
-import type { CalendarHeatmapDatum, HeatmapCellDatum, HeatmapScheme } from '../../../components';
+import type { CalendarHeatmapDatum, HeatmapCellDatum, HeatmapScheme } from '../../../charts';
 
 const createRandom = (seed: number) => {
     let state = seed >>> 0;

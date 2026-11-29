@@ -1,5 +1,6 @@
 import React from 'react';
-import { HtmlPreview } from '../../../components';
+
+import { HtmlPreview } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -21,7 +22,7 @@ const sample = `<h1>Preview-only Renderer</h1>
 <h3>Blockquote</h3>
 <blockquote><p>Blockquotes can span multiple lines and contain <strong>inline formatting</strong>.</p></blockquote>
 <h3>Code block</h3>
-<pre><code>import { HtmlPreview } from 'fluxo-ui';
+<pre><code>import { HtmlPreview } from 'fluxo-ui/editors';
 &lt;HtmlPreview value={html} /&gt;</code></pre>
 <h3>Table</h3>
 <table>
@@ -34,9 +35,9 @@ const sample = `<h1>Preview-only Renderer</h1>
 <hr/>
 <p>Dangerous scripts and <code>javascript:</code> URLs are automatically stripped.</p>`;
 
-const unsafeSample = `<p>Safe paragraph</p><script>alert('xss')</script><p><a href="javascript:alert(1)">click</a></p><p onclick="alert(1)">event handler attempt</p>`;
+const unsafeSample = '<p>Safe paragraph</p><script>alert(\'xss\')</script><p><a href="javascript:alert(1)">click</a></p><p onclick="alert(1)">event handler attempt</p>';
 
-const code = `import { HtmlPreview } from 'fluxo-ui';
+const code = `import { HtmlPreview } from 'fluxo-ui/editors';
 
 <HtmlPreview value={html} openLinksInNewTab />`;
 

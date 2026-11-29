@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
-import {
-    MarkdownEditor,
-    MINIMAL_MARKDOWN_TOOLBAR,
-    type MarkdownToolbarItem,
-} from '../../../components';
+
+import { MarkdownEditor, MINIMAL_MARKDOWN_TOOLBAR, type MarkdownToolbarItem } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -34,7 +31,7 @@ Configure exactly which formatting buttons appear. Pass \`toolbar\` with any sub
 2. Press \`Ctrl+B\` for bold
 3. Press \`Ctrl+K\` to insert a link`;
 
-const code = `import { MarkdownEditor, MINIMAL_MARKDOWN_TOOLBAR } from 'fluxo-ui';
+const code = `import { MarkdownEditor, MINIMAL_MARKDOWN_TOOLBAR } from 'fluxo-ui/editors';
 
 <MarkdownEditor toolbar={MINIMAL_MARKDOWN_TOOLBAR} />
 

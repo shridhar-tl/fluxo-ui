@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { RadarChart } from '../../../components';
-import type { RadarChartAxisInfo, RadarChartDatum, RadarChartSeries } from '../../../components';
+import { RadarChart } from '../../../charts';
+import type { RadarChartAxisInfo, RadarChartDatum, RadarChartSeries } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { cardGridStyle, cardStyle, cardTitleStyle } from './radar-chart-story-data';

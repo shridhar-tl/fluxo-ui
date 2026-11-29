@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DonutChart } from '../../../components';
+import { DonutChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { salesData, wideFrameStyle } from './donut-chart-story-data';

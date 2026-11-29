@@ -1,5 +1,7 @@
-import cn from 'classnames';
 import React from 'react';
+
+import cn from 'classnames';
+
 import { CodeBlock } from '../../CodeBlock';
 import type { FeatureItem } from '../../FeatureCard';
 import { FeatureGrid } from '../../FeatureCard';
@@ -7,6 +9,7 @@ import PageLayout from '../../PageLayout';
 import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
 import { useStoryTheme } from '../../StoryThemeContext';
+import _JsonEditor_props_json from './../../../components/json-editor/JsonEditor.props.json';
 import ArrayEditing from './ArrayEditing';
 import BasicUsage from './BasicUsage';
 import ComplexData from './ComplexData';
@@ -18,7 +21,6 @@ import SortedKeys from './SortedKeys';
 import TypeShowcase from './TypeShowcase';
 
 
-import _JsonEditor_props_json from './../../../components/json-editor/JsonEditor.props.json';
 const { jsonEditorProps } = _JsonEditor_props_json;
 const sectionNavItems: SectionNavItem[] = [
     { id: 'basic', title: 'Basic', description: 'Simple editing' },
@@ -130,7 +132,7 @@ const JsonEditorPage: React.FC = () => {
 
             <section id="import" className="scroll-mt-8">
                 <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>Import</h2>
-                <CodeBlock code={`import { JsonEditor } from 'fluxo-ui';\nimport type { JsonValue, JsonEditorProps } from 'fluxo-ui';`} />
+                <CodeBlock code={'import { JsonEditor } from \'fluxo-ui/editors\';\nimport type { JsonValue, JsonEditorProps } from \'fluxo-ui/editors\';'} />
             </section>
 
             <section id="props" className="scroll-mt-8">

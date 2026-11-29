@@ -1,26 +1,28 @@
-import classNames from 'classnames';
 import React, { useState } from 'react';
+
+import classNames from 'classnames';
+
 import {
     ArrowDownIcon,
     ArrowUpIcon,
     CopyIcon,
     TrashIcon,
 } from '../../../../assets/icons';
+import { useReportBuilderContext } from '../../report-builder-context';
 import type { ReportComponent } from '../../report-definition-types';
-import { HeaderDesign } from './HeaderDesign';
-import { TextDesign } from './TextDesign';
-import { ImageDesign } from './ImageDesign';
-import { HorizontalLineDesign } from './HorizontalLineDesign';
-import { ColumnsDesign } from './ColumnsDesign';
-import { TabDesign } from './TabDesign';
-import { TableDesign } from './TableDesign';
-import { SubReportDesign } from './SubReportDesign';
 import { CanvasDesign } from './CanvasDesign';
 import { ChartDesign } from './ChartDesign';
-import { RepeaterDesign } from './RepeaterDesign';
-import { PluginDesign } from './PluginDesign';
-import { useReportBuilderContext } from '../../report-builder-context';
+import { ColumnsDesign } from './ColumnsDesign';
 import { getComponentTypeLabel } from './component-type-labels';
+import { HeaderDesign } from './HeaderDesign';
+import { HorizontalLineDesign } from './HorizontalLineDesign';
+import { ImageDesign } from './ImageDesign';
+import { PluginDesign } from './PluginDesign';
+import { RepeaterDesign } from './RepeaterDesign';
+import { SubReportDesign } from './SubReportDesign';
+import { TabDesign } from './TabDesign';
+import { TableDesign } from './TableDesign';
+import { TextDesign } from './TextDesign';
 
 interface DesignComponentProps {
     component: ReportComponent;
@@ -106,9 +108,16 @@ function renderDesignContent(
         case 'sub-report':
             return <SubReportDesign component={comp} />;
         case 'chart-bar':
+        case 'chart-horizontal-bar':
+        case 'chart-stacked-bar':
+        case 'chart-line':
+        case 'chart-area':
         case 'chart-pie':
         case 'chart-donut':
-        case 'chart-line':
+        case 'chart-polar-area':
+        case 'chart-radar':
+        case 'chart-scatter':
+        case 'chart-bubble':
             return <ChartDesign component={comp} />;
         default:
             return <PluginDesign component={comp} />;

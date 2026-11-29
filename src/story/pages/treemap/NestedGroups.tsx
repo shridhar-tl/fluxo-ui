@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { InputSwitch, SelectButton, Treemap } from '../../../components';
-import type { TreemapDisplay } from '../../../components';
+import { Treemap } from '../../../charts';
+import type { TreemapDisplay } from '../../../charts';
+import { InputSwitch, SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

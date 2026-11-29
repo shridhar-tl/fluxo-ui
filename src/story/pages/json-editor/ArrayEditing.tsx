@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import type { JsonValue } from '../../../components';
-import { JsonEditor } from '../../../components';
+
+import type { JsonValue } from '../../../editors';
+import { JsonEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { arrayData } from './json-editor-story-data';
 
-const code = `import { JsonEditor } from 'fluxo-ui';
+const code = `import { JsonEditor } from 'fluxo-ui/editors';
 
 const data = {
   fruits: ['Apple', 'Banana', 'Cherry'],

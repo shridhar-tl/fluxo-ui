@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 
-import { ScatterChart } from '../../../components';
-import type { ScatterChartPointInfo } from '../../../components';
+import { ScatterChart } from '../../../charts';
+import type { ScatterChartPointInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, stackStyle } from '../../demo-styles';

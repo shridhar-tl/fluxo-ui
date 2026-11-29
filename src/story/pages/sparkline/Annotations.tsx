@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { Card, SelectButton, Sparkline } from '../../../components';
-import type { SparklineDots } from '../../../components';
+import { Sparkline } from '../../../charts';
+import type { SparklineDots } from '../../../charts';
+import { Card, SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';

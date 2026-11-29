@@ -1,9 +1,11 @@
 import React from 'react';
+
 import { Link } from 'react-router-dom';
-import PageLayout from '../../../PageLayout';
-import type { SectionNavItem } from '../../../SectionNav';
+
 import { FeatureGrid } from '../../../FeatureCard';
 import type { FeatureItem } from '../../../FeatureCard';
+import PageLayout from '../../../PageLayout';
+import type { SectionNavItem } from '../../../SectionNav';
 
 const sectionNavItems: SectionNavItem[] = [
     { id: 'overview', title: 'Overview', description: 'What this group is about' },
@@ -18,7 +20,7 @@ const features: FeatureItem[] = [
     { title: 'Typed expression language', description: 'No eval. A hand-written tokenizer / recursive-descent parser with Datasources, Parameters, Variables, Field, RowGroup, ColGroup namespaces and 40+ built-ins.' },
     { title: 'Parameters vs Variables', description: 'Parameters are host-owned inputs (validation, datasets, Apply-on-click). Variables are in-report writable state — click actions, drill-through.' },
     { title: 'Recursive tables', description: 'Column trees with nested headers (colSpan/rowSpan), multi-level row groups, per-bucket variables, head/footer rows, multi-item cells, click actions, pivot mode.' },
-    { title: 'Eleven chart types', description: 'Bar, H-Bar, Stacked Bar, Line, Area, Pie, Donut, Polar Area, Radar, Scatter, Bubble — every Chart.js option exposed as a typed prop.' },
+    { title: 'Eleven chart types', description: 'Bar, H-Bar, Stacked Bar, Line, Area, Pie, Donut, Polar Area, Radar, Scatter, Bubble — rendered with FluxoUI charts and configured through typed props.' },
     { title: 'Sub-reports', description: 'A report can embed other reports with parameter mapping. This is nothing more than a reusable ReportDefinition loaded by the viewer.' },
     { title: 'Datasource plugins', description: 'Anything with a fetch(config, parameters) function is a plugin. Ships with Static JSON, HTTP, Jira, CSV — add your own.' },
     { title: 'Derived datasources', description: 'Flatten, pick, filter, computed transforms chain on top of any datasource. Filter a parent dataset per-parameter without a round-trip.' },
@@ -142,8 +144,8 @@ export const ReportBuilderOverviewPage: React.FC = () => {
                     Where to look
                 </h2>
                 <p style={{ color: 'var(--eui-text-muted)' }} className="text-sm mb-5">
-                    Pick the section that matches your goal. "New" pages ship in this release; "Soon" placeholders exist so links from
-                    Navigation do not 404 while I'm working through the backlog.
+                    Pick the section that matches your goal. &quot;New&quot; pages ship in this release; &quot;Soon&quot; placeholders exist so links from
+                    Navigation do not 404 while I&apos;m working through the backlog.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                     {pages.map((group) => (
@@ -172,7 +174,7 @@ export const ReportBuilderOverviewPage: React.FC = () => {
                     Strengths
                 </h2>
                 <p style={{ color: 'var(--eui-text-muted)' }} className="text-sm mb-4">
-                    What sets this module apart from "build a form, submit, render a template" reporting tools.
+                    What sets this module apart from &quot;build a form, submit, render a template&quot; reporting tools.
                 </p>
                 <FeatureGrid features={features} />
             </section>
@@ -197,7 +199,7 @@ export const ReportBuilderOverviewPage: React.FC = () => {
                 </p>
                 <p style={{ color: 'var(--eui-text-muted)' }} className="text-sm">
                     Sub-reports are just other reports. The parent passes a parameter map — each key is a parameter name on the child; each
-                    value is either a literal or an expression evaluated in the parent's context. The child receives them, fetches its own
+                    value is either a literal or an expression evaluated in the parent&apos;s context. The child receives them, fetches its own
                     datasources, and renders inline.
                 </p>
             </section>

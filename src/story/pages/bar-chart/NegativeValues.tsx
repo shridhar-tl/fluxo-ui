@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { BarChart, Card } from '../../../components';
+import { BarChart } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { captionStyle, cashFlowData, cashFlowSeries, colorBySign, profitData, profitSeries } from './bar-chart-story-data';

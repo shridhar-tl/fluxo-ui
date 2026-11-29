@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { MarkdownEditor } from '../../../components';
+
+import { MarkdownEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -46,7 +47,7 @@ Task list:
 ### Fenced code
 
 \`\`\`ts
-import { MarkdownEditor } from 'fluxo-ui';
+import { MarkdownEditor } from 'fluxo-ui/editors';
 
 const editor = <MarkdownEditor value={md} onChange={setMd} />;
 \`\`\`
@@ -65,7 +66,7 @@ const editor = <MarkdownEditor value={md} onChange={setMd} />;
 Try editing any of the above, or click the **image**, **link**, or **table** buttons in the toolbar.
 `;
 
-const code = `import { MarkdownEditor } from 'fluxo-ui';
+const code = `import { MarkdownEditor } from 'fluxo-ui/editors';
 
 const [value, setValue] = useState('# Hello');
 

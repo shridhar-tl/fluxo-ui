@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 
-import { DonutChart } from '../../../components';
-import type { DonutChartSliceInfo } from '../../../components';
+import { DonutChart } from '../../../charts';
+import type { DonutChartSliceInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { budgetData, cardGridStyle, cardStyle, cardTitleStyle, trafficData } from './donut-chart-story-data';

@@ -148,6 +148,9 @@ export interface BarChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     animate?: boolean;
     animationDuration?: number;
     initialWidth?: number;
+    gridColor?: BarChartColor;
+    axisColor?: BarChartColor;
+    valueLabelColor?: BarChartColor;
     locale?: string;
     ariaLabel?: string;
 }

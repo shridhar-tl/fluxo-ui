@@ -79,7 +79,7 @@
 
 .eui-radar-chart-grid {
     fill: none;
-    stroke: var(--eui-border-subtle);
+    stroke: var(--eui-radar-chart-grid-color, var(--eui-border-subtle));
     stroke-width: 1;
 
     &.eui-radar-chart-grid-outer {
@@ -97,7 +97,7 @@
 }
 
 .eui-radar-chart-spoke {
-    stroke: var(--eui-border-subtle);
+    stroke: var(--eui-radar-chart-grid-color, var(--eui-border-subtle));
     stroke-width: 1;
     transition: stroke 0.15s ease;
 
@@ -108,7 +108,7 @@
 }
 
 .eui-radar-chart-tick {
-    fill: var(--eui-text-muted);
+    fill: var(--eui-radar-chart-axis-color, var(--eui-text-muted));
     font-size: var(--eui-radar-chart-tick-font, 10px);
     font-variant-numeric: tabular-nums;
     paint-order: stroke;
@@ -118,7 +118,7 @@
 }
 
 .eui-radar-chart-axis-label {
-    fill: var(--eui-text);
+    fill: var(--eui-radar-chart-axis-color, var(--eui-text));
     font-size: var(--eui-radar-chart-axis-font, 12px);
     font-weight: 500;
     transition: fill 0.15s ease;
@@ -199,7 +199,7 @@
 }
 
 .eui-radar-chart-value {
-    fill: var(--eui-text);
+    fill: var(--eui-radar-chart-value-color, var(--eui-text));
     font-size: var(--eui-radar-chart-value-font, 11px);
     font-weight: 600;
     font-variant-numeric: tabular-nums;

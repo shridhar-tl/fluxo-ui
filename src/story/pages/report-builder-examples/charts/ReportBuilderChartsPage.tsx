@@ -11,8 +11,8 @@ import { buildScatterBubbleDefinition } from './definitions/scatter-bubble-defin
 const sectionNavItems: SectionNavItem[] = [
     { id: 'overview', title: 'Overview', description: 'Eleven chart types' },
     { id: 'bar-family', title: 'Bar family', description: 'Bar, horizontal, stacked' },
-    { id: 'line-area', title: 'Line & Area', description: 'Tension, points, fill' },
-    { id: 'pie-donut', title: 'Pie & Donut', description: 'Cutout, rotation, colors' },
+    { id: 'line-area', title: 'Line & Area', description: 'Curves, markers, fill' },
+    { id: 'pie-donut', title: 'Pie & Donut', description: 'Hole size, labels, colors' },
     { id: 'polar-radar', title: 'Polar & Radar', description: 'Radial axes' },
     { id: 'scatter-bubble', title: 'Scatter & Bubble', description: 'Point sizing' },
     { id: 'defaults', title: 'Defaults', description: 'Aggregation and safety' },
@@ -20,88 +20,104 @@ const sectionNavItems: SectionNavItem[] = [
 
 const barHighlights: ExpressionHighlight[] = [
     {
-        label: 'Auto-pivot via seriesField',
+        label: 'Split into series with seriesField',
         expression: "seriesField: 'category'",
         explanation:
-            'On the stacked bar, setting seriesField pivots the single yAxisField into one series per distinct value of the field. stacked: true turns the resulting series into a stack.',
+            "On the stacked bar, seriesField splits the single yAxisField into one series per distinct value of the field. The stacked bar type stacks those series; stackMode: 'percent' scales each stack to 100%.",
     },
     {
-        label: 'Tooltip + axis formatter',
-        expression: "tooltipValueFormat: 'currency', yAxis.format: 'currency'",
+        label: 'Value and axis formats',
+        expression: "valueFormat: 'currency', valueDecimals: 0, yAxis: { format: 'short' }",
         explanation:
-            'Formatters accept number / currency / percent / short — this is what gives you consistent dollar formatting across tooltip, data labels and tick marks.',
+            'valueFormat formats tooltips and data labels. Each axis has its own format, so ticks can stay compact (12K) while tooltips show full currency values.',
     },
     {
-        label: 'Bar spacing controls',
-        expression: 'barPercentage: 0.7, categoryPercentage: 0.8',
+        label: 'Bar spacing and shape',
+        expression: "barRadius: 6, barGap: 0.35, barFill: 'gradient'",
         explanation:
-            'barPercentage = bar width within its category slot; categoryPercentage = how much of the slot is used in total. Both 0–1.',
+            'barGap is the share of each category slot left empty (0 to 0.9). groupGap sets the space between bars in the same group. barRadius rounds the bar ends.',
+    },
+    {
+        label: 'Reference line',
+        expression: "referenceLines: [{ value: 6000, label: 'Target', lineStyle: 'dashed' }]",
+        explanation: 'Reference lines mark a fixed value across the plot, such as a target or a threshold.',
     },
 ];
 
 const lineHighlights: ExpressionHighlight[] = [
     {
-        label: 'Smooth vs staircase',
-        expression: 'lineTension: 0.35 (smooth) vs 0 (staircase)',
-        explanation:
-            'Tension is 0 (straight line segments) to 1 (hyper-smooth). 0.25–0.35 is the usual "smooth but not wobbly" range.',
+        label: 'Curve shape',
+        expression: "curve: 'smooth' | 'linear' | 'step'",
+        explanation: 'smooth draws a curve that never overshoots the data, linear joins points with straight segments, and step draws a staircase.',
     },
     {
-        label: 'Area toggle',
-        expression: 'areaFill: true (area chart) / false (line chart)',
-        explanation:
-            'Both chart types share the same prop surface — the type alias just flips the default fill behaviour.',
+        label: 'Markers',
+        expression: "markers: 'always' | 'hover' | 'never', markerShape: 'diamond', markerSize: 6",
+        explanation: 'Markers can stay visible, appear only on hover, or stay hidden. Shape and size apply to every series unless a series sets its own marker.',
+    },
+    {
+        label: 'Area fill',
+        expression: 'areaFill: true, areaOpacity: 0.35',
+        explanation: 'The area chart fills under each line by default. areaGradient fades the fill towards the axis.',
     },
 ];
 
 const pieHighlights: ExpressionHighlight[] = [
     {
-        label: 'Donut vs Pie',
-        expression: 'cutoutPercent: 70',
-        explanation:
-            'cutoutPercent is the radius of the empty centre, 0–100. Pie default is 0; donut default is 50.',
+        label: 'Donut hole',
+        expression: 'innerRadius: 70',
+        explanation: 'innerRadius is the hole size as a percentage of the radius. A pie has no hole; a donut uses 60 when innerRadius is not set.',
     },
     {
-        label: 'Colour palette',
+        label: 'Color palette',
         expression: "colors: ['#6366f1', '#10b981', '#f59e0b', '#ef4444']",
-        explanation:
-            'An explicit palette cycles through each slice in order. Without it the chart falls back to a built-in theme palette.',
+        explanation: 'An explicit palette cycles through each slice in order. Without it the chart uses the theme palette.',
     },
     {
-        label: 'Percent data labels',
-        expression: "showDataLabels: true, dataLabelFormat: 'percent'",
-        explanation:
-            'Percent format renders slice values as share-of-total. Use currency / number / short for other visual hints.',
+        label: 'Slice labels',
+        expression: "showDataLabels: true, sliceLabelContent: 'percent'",
+        explanation: 'Slice labels can show the percentage, the value, the label or a combination. sliceLabelPosition places them inside or outside the slices.',
+    },
+    {
+        label: 'Slice spacing',
+        expression: 'padAngle: 1.5, cornerRadius: 4',
+        explanation: 'padAngle adds a gap between slices in degrees, and cornerRadius rounds the slice corners.',
     },
 ];
 
 const polarHighlights: ExpressionHighlight[] = [
     {
-        label: 'Radar with series pivot',
+        label: 'Radar with series',
         expression: "xAxisField: 'category', yAxisField: 'revenue', seriesField: 'region'",
-        explanation:
-            'Category becomes spoke label, revenue becomes distance, region becomes a separate overlaid radar shape.',
+        explanation: 'Category becomes the spoke labels, revenue the distance from the center, and each region an overlaid shape.',
     },
     {
-        label: 'Radial axis tuning',
-        expression: 'rAxis: { beginAtZero: true, gridDisplay: true }',
-        explanation:
-            'rAxis is the polar analogue of yAxis. beginAtZero and gridDisplay are the two usual knobs.',
+        label: 'Radial axis',
+        expression: "rAxis: { gridDisplay: true, tickCount: 4, format: 'short' }",
+        explanation: 'rAxis controls the radial scale: the number of rings, the tick format and the minimum and maximum values.',
+    },
+    {
+        label: 'Radar shape',
+        expression: "radarShape: 'circle', curve: 'linear', fillOpacity: 0.18",
+        explanation: 'The grid can be a polygon or a circle, and the outlines can be straight or smooth.',
     },
 ];
 
 const scatterHighlights: ExpressionHighlight[] = [
     {
-        label: 'Scatter requires pre-aggregated data',
-        expression: 'aggregation: "none" (always for scatter / bubble)',
-        explanation:
-            'Each row becomes a point. The library enforces "none" for scatter/bubble regardless of the prop value — aggregation only makes sense when rows share an x value.',
+        label: 'One point per row',
+        expression: "xAxisField: 'units', yAxisField: 'revenue'",
+        explanation: 'Scatter and bubble charts plot every row as a point, so the data is never aggregated.',
     },
     {
-        label: 'Bubble radius',
-        expression: 'radiusField: "cost", radiusScale: 0.02',
-        explanation:
-            'The bubble radius in pixels is roughly Number(row[radiusField]) × radiusScale. Tune scale to the magnitude of the field; 0.02 is about right when cost is in hundreds.',
+        label: 'Trend line',
+        expression: 'trendline: true',
+        explanation: 'Draws a least-squares line through each series to show its direction.',
+    },
+    {
+        label: 'Bubble size',
+        expression: "radiusField: 'cost', bubbleMinSize: 6, bubbleMaxSize: 32",
+        explanation: 'radiusField sets the size of each bubble. The smallest value maps to bubbleMinSize pixels and the largest to bubbleMaxSize.',
     },
 ];
 
@@ -119,9 +135,9 @@ const ReportBuilderChartsPage: React.FC = () => {
                     Charts
                 </h1>
                 <p style={{ color: 'var(--eui-text-muted)' }} className="text-base md:text-lg mb-3">
-                    Eleven chart types backed by Chart.js. Every Chart.js option that matters is exposed as a typed
-                    prop, and every value prop is expression-capable through the same{' '}
-                    <code>fx</code> toggle used everywhere else in the builder.
+                    Eleven chart types rendered with FluxoUI charts. Every option is a typed prop, titles accept
+                    expressions through the same <code>fx</code> toggle used everywhere else in the builder, and each
+                    chart includes an accessible data table for screen readers.
                 </p>
                 <p style={{ color: 'var(--eui-text-muted)' }} className="text-sm mb-3">
                     Each section renders a live <code>ReportViewer</code>. Open the <em>Definition</em> tab to copy the
@@ -132,7 +148,7 @@ const ReportBuilderChartsPage: React.FC = () => {
             <section id="bar-family" className="scroll-mt-8">
                 <LiveExampleViewer
                     title="Bar family"
-                    description="Bar + horizontal bar + stacked bar. Stacked uses seriesField to pivot a single y-field into per-category series."
+                    description="Bar, horizontal bar and stacked bar. The stacked bar uses seriesField to split one value field into a series per category."
                     definition={barDef}
                     highlights={barHighlights}
                     height={780}
@@ -142,7 +158,7 @@ const ReportBuilderChartsPage: React.FC = () => {
             <section id="line-area" className="scroll-mt-8">
                 <LiveExampleViewer
                     title="Line & Area"
-                    description="Same data, two treatments. Adjust lineTension / showPoints / areaFill to taste."
+                    description="The same data drawn two ways. curve, markers and areaFill control the look."
                     definition={lineDef}
                     highlights={lineHighlights}
                     height={600}
@@ -152,7 +168,7 @@ const ReportBuilderChartsPage: React.FC = () => {
             <section id="pie-donut" className="scroll-mt-8">
                 <LiveExampleViewer
                     title="Pie & Donut"
-                    description="labelField + valueField. cutoutPercent turns a pie into a donut; rotation and colour palettes are explicit."
+                    description="labelField + valueField. innerRadius sets the donut hole; slice labels, gaps and colors are configurable."
                     definition={pieDef}
                     highlights={pieHighlights}
                     height={700}
@@ -172,7 +188,7 @@ const ReportBuilderChartsPage: React.FC = () => {
             <section id="scatter-bubble" className="scroll-mt-8">
                 <LiveExampleViewer
                     title="Scatter & Bubble"
-                    description="Two numeric axes. Bubble adds a radius dimension through radiusField + radiusScale."
+                    description="Two numeric axes. Bubble adds a size dimension through radiusField."
                     definition={scatterDef}
                     highlights={scatterHighlights}
                     height={760}
@@ -187,7 +203,7 @@ const ReportBuilderChartsPage: React.FC = () => {
                     <li>
                         <strong>Aggregation defaults.</strong> Bar / line / area / pie / donut / polar / radar default
                         to <code>&apos;sum&apos;</code> and group rows by xAxisField / labelField. Scatter and bubble
-                        default to <code>&apos;none&apos;</code> and the engine enforces it.
+                        always plot one point per row.
                     </li>
                     <li>
                         <strong>Pre-aggregated data.</strong> Pass <code>aggregation: &apos;none&apos;</code> explicitly

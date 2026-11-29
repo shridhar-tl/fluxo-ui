@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
 
-import { Button, Heatmap, SelectButton } from '../../../components';
-import type { HeatmapCellInfo, HeatmapSelectionMode } from '../../../components';
+import { Heatmap } from '../../../charts';
+import type { HeatmapCellInfo, HeatmapSelectionMode } from '../../../charts';
+import { Button, SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

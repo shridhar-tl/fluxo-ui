@@ -3,6 +3,7 @@
 
 .eui-donut-chart {
     --eui-donut-chart-duration: 700ms;
+    --eui-donut-chart-side-plot-max: none;
 
     position: relative;
     display: flex;
@@ -12,6 +13,7 @@
     min-width: 0;
     font-family: var(--eui-font-family);
     color: var(--eui-text);
+    container-type: inline-size;
 }
 
 .eui-donut-chart-slice,
@@ -136,7 +138,7 @@
 }
 
 .eui-donut-chart-label-outside {
-    fill: var(--eui-text);
+    fill: var(--eui-donut-chart-label-color, var(--eui-text));
 }
 
 .eui-donut-chart-leader {
@@ -392,16 +394,27 @@
     }
 }
 
+.eui-donut-chart-legend-left .eui-donut-chart-legend,
+.eui-donut-chart-legend-right .eui-donut-chart-legend {
+    justify-content: center;
+}
+
 .eui-donut-chart-legend-right .eui-donut-chart-body > .eui-donut-chart-legend {
     order: 1;
 }
 
-@media (min-width: $bp-sm) {
+@container (min-width: 30rem) {
     .eui-donut-chart-legend-left,
     .eui-donut-chart-legend-right {
         .eui-donut-chart-body {
             flex-direction: row;
             align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+
+            > .eui-donut-chart-plot {
+                max-width: var(--eui-donut-chart-side-plot-max);
+            }
         }
 
         .eui-donut-chart-legend {

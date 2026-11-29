@@ -23,7 +23,7 @@ const COMPONENT_FILE_EXTENSIONS = new Set(['.tsx', '.ts', '.jsx', '.js', '.scss'
 
 const SOURCE_FILE_EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
 
-const KNOWN_OPTIONAL_PEERS = new Set(['html2canvas', 'chart.js', 'chart.js/auto', 'react-chartjs-2']);
+const KNOWN_OPTIONAL_PEERS = new Set(['html2canvas']);
 
 const PRIVATE_COMPONENT_IDS = new Set([
   'link',

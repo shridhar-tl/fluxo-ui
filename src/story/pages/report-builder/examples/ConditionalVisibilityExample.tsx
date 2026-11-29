@@ -146,7 +146,7 @@ const definition: ReportDefinition = (() => {
                                     title: 'Revenue by Region',
                                     xAxisField: 'region',
                                     yAxisField: 'revenue',
-                                    barColor: '#4f87f7',
+                                    color: '#4f87f7',
                                     showLegend: false,
                                 },
                                 styles: {},

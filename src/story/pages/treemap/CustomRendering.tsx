@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { Sparkline, Treemap } from '../../../components';
-import type { TreemapCellRenderContext, TreemapNodeInfo } from '../../../components';
+import { Sparkline, Treemap } from '../../../charts';
+import type { TreemapCellRenderContext, TreemapNodeInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { formatSignedPercent, productPortfolio } from './treemap-story-data';

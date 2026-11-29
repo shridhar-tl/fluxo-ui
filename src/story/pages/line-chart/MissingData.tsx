@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LineChart } from '../../../components';
+import { LineChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';

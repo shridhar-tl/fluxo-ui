@@ -1,5 +1,6 @@
 import React from 'react';
-import { MarkdownEditor } from '../../../components';
+
+import { MarkdownEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -35,7 +36,7 @@ Inline formatting still renders: **bold**, *italic*, ~~strike~~, \`inline code\`
 | Preview updates  |    yes    |
 `;
 
-const code = `<MarkdownEditor value={value} readOnly defaultView="split" />`;
+const code = '<MarkdownEditor value={value} readOnly defaultView="split" />';
 
 const ReadOnly: React.FC = () => (
     <>

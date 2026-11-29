@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import type { PolarAreaChartDatum, PolarAreaChartSeries } from '../../../components';
+import type { PolarAreaChartDatum, PolarAreaChartSeries } from '../../../charts';
 
 export const chartFrameStyle: React.CSSProperties = { width: '100%', maxWidth: 640 };
 export const cardGridStyle: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem', width: '100%' };

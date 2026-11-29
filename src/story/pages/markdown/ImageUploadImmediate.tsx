@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { MarkdownEditor } from '../../../components';
+
+import { MarkdownEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 

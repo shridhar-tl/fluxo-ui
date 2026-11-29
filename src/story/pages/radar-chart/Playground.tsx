@@ -1,16 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { InputSwitch, RadarChart, SelectButton, Slider } from '../../../components';
-import type {
-    RadarChartCurve,
-    RadarChartGridShape,
-    RadarChartGridStyle,
-    RadarChartLegendPosition,
-    RadarChartLineStyle,
-    RadarChartMarkerShape,
-    RadarChartMarkerVisibility,
-    RadarChartTooltipMode,
-} from '../../../components';
+import { RadarChart } from '../../../charts';
+import type { RadarChartCurve, RadarChartGridShape, RadarChartGridStyle, RadarChartLegendPosition, RadarChartLineStyle, RadarChartMarkerShape, RadarChartMarkerVisibility, RadarChartTooltipMode } from '../../../charts';
+import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

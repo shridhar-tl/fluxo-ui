@@ -1,4 +1,5 @@
 import React from 'react';
+
 import {
     createEmptyDefinition,
     type ReportDefinition,
@@ -60,10 +61,10 @@ const subReportDefinition: ReportDefinition = (() => {
                     title: '=Concat("Revenue by category in ", Parameters.region)',
                     xAxisField: 'category',
                     yAxisField: 'revenue',
-                    barColor: '#8b5cf6',
+                    color: '#8b5cf6',
                     height: 240,
                     showLegend: false,
-                    tooltipValueFormat: 'currency',
+                    valueFormat: 'currency',
                 },
                 styles: {},
             },

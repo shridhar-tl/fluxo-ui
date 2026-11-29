@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 
-import { RadarChart } from '../../../components';
-import type { RadarChartAxisInfo, RadarChartPointInfo } from '../../../components';
+import { RadarChart } from '../../../charts';
+import type { RadarChartAxisInfo, RadarChartPointInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, stackStyle } from '../../demo-styles';

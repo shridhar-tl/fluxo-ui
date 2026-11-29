@@ -1,4 +1,4 @@
-import type { TreemapAppearance, TreemapColorMode, TreemapColorScheme, TreemapLabelPosition, TreemapLayout, TreemapNode, TreemapSize } from '../../../components';
+import type { TreemapAppearance, TreemapColorMode, TreemapColorScheme, TreemapLabelPosition, TreemapLayout, TreemapNode, TreemapSize } from '../../../charts';
 
 export interface Option<V extends string> {
     label: string;

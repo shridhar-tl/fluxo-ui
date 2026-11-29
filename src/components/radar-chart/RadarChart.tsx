@@ -5,7 +5,7 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './radar-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
-import { paletteColor } from './radar-chart-colors';
+import { cssColor, paletteColor } from './radar-chart-colors';
 import { createNumberFormatter, createTickFormatter } from './radar-chart-format';
 import { buildRadarLayout, nearestAxis, type RadarLayout, type ResolvedSeriesStyle } from './radar-chart-layout';
 import { r2 } from './radar-chart-paths';
@@ -57,6 +57,9 @@ const RadarChart = forwardRef<HTMLDivElement, RadarChartProps>(
             axisLabelFontSize = 12,
             axisLabelMaxWidth = 120,
             tickFontSize = 10,
+            gridColor,
+            axisColor,
+            valueLabelColor,
             fill = true,
             fillOpacity = 0.2,
             lineWidth = 2,
@@ -487,6 +490,9 @@ const RadarChart = forwardRef<HTMLDivElement, RadarChartProps>(
             '--eui-radar-chart-axis-font': `${axisLabelFontSize}px`,
             '--eui-radar-chart-tick-font': `${tickFontSize}px`,
             '--eui-radar-chart-value-font': `${valueLabelFontSize}px`,
+            ...(gridColor ? { '--eui-radar-chart-grid-color': cssColor(gridColor) } : {}),
+            ...(axisColor ? { '--eui-radar-chart-axis-color': cssColor(axisColor) } : {}),
+            ...(valueLabelColor ? { '--eui-radar-chart-value-color': cssColor(valueLabelColor) } : {}),
         } as React.CSSProperties;
 
         const plot = (

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Checkbox, DiffViewer } from '../../../components';
+
+import { Checkbox } from '../../../components';
+import { DiffViewer } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 

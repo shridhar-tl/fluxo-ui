@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Treemap } from '../../../components';
+import { Treemap } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { browserShare } from './treemap-story-data';

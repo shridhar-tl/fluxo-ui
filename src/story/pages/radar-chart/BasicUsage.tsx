@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { RadarChart } from '../../../components';
+import { RadarChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { chartFrameStyle, skillData, skillSeries } from './radar-chart-story-data';

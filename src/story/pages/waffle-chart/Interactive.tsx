@@ -1,7 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 
-import { SelectButton, WaffleChart } from '../../../components';
-import type { WaffleSegmentInfo } from '../../../components';
+import { WaffleChart } from '../../../charts';
+import type { WaffleSegmentInfo } from '../../../charts';
+import { SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

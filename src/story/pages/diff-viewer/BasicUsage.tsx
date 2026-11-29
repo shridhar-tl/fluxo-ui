@@ -1,10 +1,11 @@
 import React from 'react';
-import { DiffViewer } from '../../../components';
+
+import { DiffViewer } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { sampleNew, sampleOld } from './diff-sample';
 
-const code = `import { DiffViewer } from 'fluxo-ui';
+const code = `import { DiffViewer } from 'fluxo-ui/editors';
 
 <DiffViewer
     oldValue={oldText}

@@ -172,6 +172,9 @@ export interface LineChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
     navigatorHeight?: number;
     downsample?: boolean | number;
     timeZone?: string;
+    gridColor?: LineChartColor;
+    axisColor?: LineChartColor;
+    valueLabelColor?: LineChartColor;
     locale?: string;
     getPointColor?: (info: LineChartPointInfo) => LineChartColor | undefined;
     formatValue?: (value: number, info?: LineChartPointInfo) => string;

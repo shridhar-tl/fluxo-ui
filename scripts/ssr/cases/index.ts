@@ -101,6 +101,7 @@ import { radioButtonGroupSsr } from './radio-button-group.ssr';
 import { radioButtonSsr } from './radio-button.ssr';
 import { ratingSsr } from './rating.ssr';
 import { reportBuilderSsr } from './report-builder.ssr';
+import { reportChartSsr } from './report-chart.ssr';
 import { reportViewerSsr } from './report-viewer.ssr';
 import { resizableSsr } from './resizable.ssr';
 import { resourceTimelineSsr } from './resource-timeline.ssr';
@@ -250,6 +251,7 @@ export const ssrSuites: SsrSuite[] = [
     radioButtonSsr,
     ratingSsr,
     reportBuilderSsr,
+    reportChartSsr,
     reportViewerSsr,
     resizableSsr,
     resourceTimelineSsr,

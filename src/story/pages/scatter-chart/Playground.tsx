@@ -1,15 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { InputSwitch, ScatterChart, SelectButton, Slider } from '../../../components';
-import type {
-    ScatterChartGridStyle,
-    ScatterChartLabelContent,
-    ScatterChartLegendPosition,
-    ScatterChartMarkerShape,
-    ScatterChartReferenceLine,
-    ScatterChartScale,
-    ScatterChartSeries,
-} from '../../../components';
+import { ScatterChart } from '../../../charts';
+import type { ScatterChartGridStyle, ScatterChartLabelContent, ScatterChartLegendPosition, ScatterChartMarkerShape, ScatterChartReferenceLine, ScatterChartScale, ScatterChartSeries } from '../../../charts';
+import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

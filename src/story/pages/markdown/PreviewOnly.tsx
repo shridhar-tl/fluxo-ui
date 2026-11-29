@@ -1,5 +1,6 @@
 import React from 'react';
-import { MarkdownPreview } from '../../../components';
+
+import { MarkdownPreview } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -38,7 +39,7 @@ Inline: **bold**, *italic*, ***bold italic***, ~~strike~~, \`code\`, and [links]
 ### Fenced code block
 
 \`\`\`ts
-import { MarkdownPreview } from 'fluxo-ui';
+import { MarkdownPreview } from 'fluxo-ui/editors';
 
 <MarkdownPreview value={markdown} openLinksInNewTab />
 \`\`\`
@@ -56,7 +57,7 @@ import { MarkdownPreview } from 'fluxo-ui';
 Unsafe URLs like \`javascript:alert(1)\` are automatically blocked.
 `;
 
-const code = `import { MarkdownPreview } from 'fluxo-ui';
+const code = `import { MarkdownPreview } from 'fluxo-ui/editors';
 
 <MarkdownPreview value={markdown} openLinksInNewTab />`;
 

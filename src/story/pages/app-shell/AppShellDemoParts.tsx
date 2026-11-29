@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
 import { DashboardIcon, FileIcon, FolderIcon, LineChartUpIcon, SearchIcon, SettingsIcon, UsersIcon } from '../../../assets/icons';
-import { AppShellToggle, Avatar, Badge, Card, MenuNav, Sparkline } from '../../../components';
+import { Sparkline } from '../../../charts';
+import { AppShellToggle, Avatar, Badge, Card, MenuNav } from '../../../components';
 import type { MenuNavItem } from '../../../components';
 import { activityFeed, navEntries, statCards } from './app-shell-story-data';
 

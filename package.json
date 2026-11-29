@@ -107,6 +107,11 @@
             "import": "./dist/charts.js",
             "require": "./dist/charts.cjs"
         },
+        "./editors": {
+            "types": "./dist/editors/index.d.ts",
+            "import": "./dist/editors.js",
+            "require": "./dist/editors.cjs"
+        },
         "./chat": {
             "types": "./dist/components/chat/index.d.ts",
             "import": "./dist/chat.js",
@@ -137,7 +142,7 @@
         "build-cli": "node scripts/generate-manifest.mjs && vite build --config vite.cli.config.ts",
         "build-all": "npm run build-lib && npm run build-cli",
         "generate-manifest": "node scripts/generate-manifest.mjs",
-        "test": "node scripts/verify-cli.mjs && node scripts/css-wiring/verify-css-wiring.mjs && node scripts/exports-runtime/verify-exports-runtime.mjs --no-build && node scripts/tree-shaking/verify-tree-shaking.mjs --no-build && node scripts/exports/verify-exports.mjs --no-build && node scripts/ssr/verify-ssr.mjs",
+        "test": "node scripts/verify-cli.mjs && node scripts/css-wiring/verify-css-wiring.mjs && node scripts/exports-runtime/verify-exports-runtime.mjs --no-build && node scripts/tree-shaking/verify-tree-shaking.mjs --no-build && node scripts/exports/verify-exports.mjs --no-build && node scripts/vite-plugin/verify-vite-plugin.mjs && node scripts/ssr/verify-ssr.mjs",
         "test:css": "node scripts/css-wiring/verify-css-wiring.mjs",
         "test:css:fast": "node scripts/css-wiring/verify-css-wiring.mjs --no-build",
         "test:runtime": "node scripts/exports-runtime/verify-exports-runtime.mjs",
@@ -147,6 +152,7 @@
         "test:exports": "node scripts/exports/verify-exports.mjs",
         "test:exports:fast": "node scripts/exports/verify-exports.mjs --no-build",
         "test:ssr": "node scripts/ssr/verify-ssr.mjs",
+        "test:vite-plugin": "node scripts/vite-plugin/verify-vite-plugin.mjs",
         "prepublishOnly": "npm run build-all",
         "lint": "eslint ."
     },
@@ -159,12 +165,6 @@
     },
     "peerDependenciesMeta": {
         "html2canvas": {
-            "optional": true
-        },
-        "chart.js": {
-            "optional": true
-        },
-        "react-chartjs-2": {
             "optional": true
         }
     },
@@ -183,7 +183,6 @@
         "@types/react-dom": "^19.3.0",
         "@typescript/typescript6": "^6.0.2",
         "@vitejs/plugin-react": "^6.3.0",
-        "chart.js": "^4.6.2",
         "classnames": "^2.5.1",
         "date-fns": "^4.4.0",
         "eslint": "^10.16.0",
@@ -196,7 +195,6 @@
         "html2canvas": "^1.4.1",
         "puppeteer": "^25.19.0",
         "react": "^19.3.1",
-        "react-chartjs-2": "^5.3.1",
         "react-dom": "^19.3.1",
         "react-router-dom": "^7.18.7",
         "tailwindcss": "^4.3.5",

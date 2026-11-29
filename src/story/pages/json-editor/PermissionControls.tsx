@@ -1,7 +1,9 @@
-import cn from 'classnames';
 import React, { useState } from 'react';
-import { JsonEditor } from '../../../components';
-import type { JsonValue } from '../../../components';
+
+import cn from 'classnames';
+
+import { JsonEditor } from '../../../editors';
+import type { JsonValue } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { useStoryTheme } from '../../StoryThemeContext';

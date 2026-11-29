@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { InputSwitch, PolarAreaChart, SelectButton, Slider } from '../../../components';
-import type { PolarAreaChartGridStyle, PolarAreaChartLabelContent, PolarAreaChartLegendPosition, PolarAreaChartLegendValue, PolarAreaChartScale, PolarAreaChartSort } from '../../../components';
+import { PolarAreaChart } from '../../../charts';
+import type { PolarAreaChartGridStyle, PolarAreaChartLabelContent, PolarAreaChartLegendPosition, PolarAreaChartLegendValue, PolarAreaChartScale, PolarAreaChartSort } from '../../../charts';
+import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { panelStyle, rowLabelStyle, stackStyle } from '../../demo-styles';

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { BarChart, Card, Slider } from '../../../components';
-import type { BarChartReferenceLine } from '../../../components';
+import { BarChart } from '../../../charts';
+import type { BarChartReferenceLine } from '../../../charts';
+import { Card, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

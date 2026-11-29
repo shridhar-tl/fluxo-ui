@@ -3306,6 +3306,7 @@
         "components/design/TabDesign.tsx",
         "components/design/TableDesign.tsx",
         "components/design/TextDesign.tsx",
+        "components/design/chart-sample-data.ts",
         "components/design/component-type-labels.ts",
         "components/parameter-panel.scss",
         "components/props/CanvasItemPositionPanel.tsx",
@@ -3333,6 +3334,14 @@
         "components/props/TablePropsPanel.tsx",
         "components/props/TableRowGroupsEditor.tsx",
         "components/props/TextPropsPanel.tsx",
+        "components/props/chart/ChartAxesTab.tsx",
+        "components/props/chart/ChartBehaviorTab.tsx",
+        "components/props/chart/ChartDataTab.tsx",
+        "components/props/chart/ChartLabelsTab.tsx",
+        "components/props/chart/ChartPanelFields.tsx",
+        "components/props/chart/ChartSeriesTab.tsx",
+        "components/props/chart/ChartStyleTab.tsx",
+        "components/props/chart/chart-panel-options.ts",
         "components/props/color-value.ts",
         "components/subreport/SubReportEditorModal.tsx",
         "components/subreport/useSubReportDefinition.ts",
@@ -3388,6 +3397,15 @@
         "viewer/TableHeaderRenderer.tsx",
         "viewer/TableRenderer.tsx",
         "viewer/ViewerExpressionContext.tsx",
+        "viewer/charts/ReportBarChart.tsx",
+        "viewer/charts/ReportLineChart.tsx",
+        "viewer/charts/ReportPieChart.tsx",
+        "viewer/charts/ReportPolarAreaChart.tsx",
+        "viewer/charts/ReportRadarChart.tsx",
+        "viewer/charts/ReportScatterChart.tsx",
+        "viewer/charts/chart-common.ts",
+        "viewer/charts/chart-data.ts",
+        "viewer/charts/chart-format.ts",
         "viewer/component-styles.ts",
         "viewer/pdf-export.ts",
         "viewer/row-group-engine.ts",
@@ -3400,22 +3418,30 @@
       "dependencies": {
         "components": [
           "autocomplete",
+          "bar-chart",
           "button",
           "checkbox",
           "chips",
           "color-picker",
           "date-range",
           "docked-layout",
+          "donut-chart",
           "drag-drop",
           "dropdown",
           "file-upload",
+          "input-switch",
+          "line-chart",
           "masked-input",
           "modal",
           "multiselect",
           "numeric-input",
           "overlay-panel",
+          "polar-area-chart",
+          "radar-chart",
           "radio-button",
+          "scatter-chart",
           "select-button",
+          "slider",
           "text-area",
           "text-input"
         ],
@@ -3427,16 +3453,11 @@
           "types"
         ],
         "external": [
-          "chart.js",
           "classnames",
           "react",
-          "react-chartjs-2",
           "react-dom"
         ],
-        "optionalPeers": [
-          "chart.js",
-          "react-chartjs-2"
-        ]
+        "optionalPeers": []
       }
     },
     {

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ScatterChart } from '../../../components';
+import { ScatterChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { bodySeries, chartFrameStyle } from './scatter-chart-story-data';

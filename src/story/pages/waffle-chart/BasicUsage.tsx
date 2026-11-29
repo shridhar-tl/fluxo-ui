@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { WaffleChart } from '../../../components';
+import { WaffleChart } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { trafficSources } from './waffle-story-data';

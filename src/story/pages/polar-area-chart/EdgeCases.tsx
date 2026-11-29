@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { PolarAreaChart } from '../../../components';
-import type { PolarAreaChartDatum } from '../../../components';
+import { PolarAreaChart } from '../../../charts';
+import type { PolarAreaChartDatum } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { cardGridStyle, cardStyle, cardTitleStyle, channelData, monthData } from './polar-area-chart-story-data';

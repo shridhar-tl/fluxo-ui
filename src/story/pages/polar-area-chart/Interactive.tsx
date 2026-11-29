@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 
-import { PolarAreaChart } from '../../../components';
-import type { PolarAreaChartWedgeInfo } from '../../../components';
+import { PolarAreaChart } from '../../../charts';
+import type { PolarAreaChartWedgeInfo } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, stackStyle } from '../../demo-styles';

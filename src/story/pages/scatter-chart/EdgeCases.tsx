@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { ScatterChart } from '../../../components';
-import type { ScatterChartSeries } from '../../../components';
+import { ScatterChart } from '../../../charts';
+import type { ScatterChartSeries } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { bodySeries, cardGridStyle, cardStyle, cardTitleStyle } from './scatter-chart-story-data';

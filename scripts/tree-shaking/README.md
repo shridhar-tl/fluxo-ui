@@ -44,12 +44,11 @@ exactly what leaked into what.
    re-bundles the ENTIRE library for anyone importing that one component. This is
    a fast static scan of the built chunks.
 
-3. **Optional peer-dep confinement.** `chart.js`, `react-chartjs-2`, and
-   `html2canvas` are optional peer deps. A component that does not use them must
-   not bundle them — otherwise a consumer without those installed breaks just by
-   importing an unrelated component. The check fails the import if a marker for
-   one of these deps appears in a component that doesn't declare it in its source
-   import graph.
+3. **Optional peer-dep confinement.** `html2canvas` is an optional peer dep. A
+   component that does not use it must not bundle it — otherwise a consumer
+   without it installed breaks just by importing an unrelated component. The
+   check fails the import if a marker for it appears in a component that doesn't
+   declare it in its source import graph.
 
 4. **No big CSS duplication.** A component-owned class may appear as a top-level
    rule block in only one CSS file. A scoped single-property override nested

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Button, DiffViewer, NumericInput } from '../../../components';
+
+import { Button, NumericInput } from '../../../components';
+import { DiffViewer } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { largeNew, largeOld } from './diff-sample';

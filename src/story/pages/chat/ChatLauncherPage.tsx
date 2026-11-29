@@ -1,13 +1,15 @@
-import cn from 'classnames';
 import React from 'react';
+
+import cn from 'classnames';
+
 import { CodeBlock } from '../../CodeBlock';
 import PageLayout from '../../PageLayout';
 import { PropsTable } from '../../PropsTable';
 import type { SectionNavItem } from '../../SectionNav';
 import { useStoryTheme } from '../../StoryThemeContext';
+import _props_json from './../../../components/chat/launcher/ChatLauncher.props.json';
 import LauncherVariantsDemo from './LauncherVariantsDemo';
 import LauncherWithWindowDemo from './LauncherWithWindowDemo';
-import _props_json from './../../../components/chat/launcher/ChatLauncher.props.json';
 
 const { chatLauncherProps } = _props_json;
 
@@ -47,9 +49,9 @@ const ChatLauncherPage: React.FC = () => {
                 <PropsTable props={chatLauncherProps} />
                 <div className="mt-6">
                     <CodeBlock
-                        code={`import { ChatLauncher } from 'fluxo-ui';
+                        code={`import { ChatLauncher } from 'fluxo-ui/chat';
 
-import type { ChatLauncherProps, ChatLauncherVariant, ChatLauncherAlign } from 'fluxo-ui';`}
+import type { ChatLauncherProps, ChatLauncherVariant, ChatLauncherAlign } from 'fluxo-ui/chat';`}
                         language="tsx"
                     />
                 </div>

@@ -564,33 +564,42 @@ export type ChartType =
     | 'chart-bubble';
 
 export type LegendPosition = 'top' | 'bottom' | 'left' | 'right';
-export type LegendAlign = 'start' | 'center' | 'end';
 export type TitleAlign = 'start' | 'center' | 'end';
-export type PointStyle =
-    | 'circle'
-    | 'cross'
-    | 'crossRot'
-    | 'dash'
-    | 'line'
-    | 'rect'
-    | 'rectRounded'
-    | 'rectRot'
-    | 'star'
-    | 'triangle';
+export type ChartValueFormat = 'number' | 'currency' | 'percent' | 'short';
+export type ChartAggregation = 'sum' | 'avg' | 'count' | 'min' | 'max' | 'none';
+export type ChartSortOrder = 'none' | 'label-asc' | 'label-desc' | 'value-asc' | 'value-desc';
+export type ChartStackMode = 'none' | 'stacked' | 'percent';
+export type ChartMarkerShape = 'circle' | 'square' | 'diamond' | 'triangle' | 'cross' | 'none';
+export type ChartMarkerVisibility = 'always' | 'hover' | 'never';
+export type ChartLineCurve = 'linear' | 'smooth' | 'step';
+export type ChartLineStyle = 'solid' | 'dashed' | 'dotted';
+export type ChartGridStyle = 'solid' | 'dashed' | 'dotted';
+export type ChartFill = 'solid' | 'gradient';
+export type ChartTooltipMode = 'shared' | 'single';
+export type ChartLabelRotation = 'auto' | 0 | 45 | 90;
+export type ChartAxisScale = 'linear' | 'log';
+export type ChartBarLabelPosition = 'outside' | 'inside-end' | 'center' | 'inside-start';
+export type ChartSliceLabelPosition = 'auto' | 'inside' | 'outside';
+export type ChartSliceLabelContent = 'value' | 'percent' | 'label' | 'label-value' | 'label-percent';
+export type ChartLegendValue = 'none' | 'value' | 'percent';
+export type ChartSeriesKind = 'bar' | 'line';
+export type ChartSeriesAxis = 'primary' | 'secondary';
+export type ChartRadarShape = 'polygon' | 'circle';
 
 export interface ChartSeriesConfig {
     id: string;
     label?: string;
     valueField: string;
     color?: string;
-    /** Line-only: override tension, pointStyle, borderWidth per series. */
-    borderWidth?: number;
-    pointStyle?: PointStyle;
-    /** Bubble-only: field holding the radius for each point. */
+    kind?: ChartSeriesKind;
+    axis?: ChartSeriesAxis;
+    curve?: ChartLineCurve;
+    lineWidth?: number;
+    lineStyle?: ChartLineStyle;
+    marker?: ChartMarkerShape;
+    area?: boolean;
     radiusField?: string;
-    /** Scatter/bubble: x-axis numeric field (overrides the top-level xAxisField). */
     xField?: string;
-    /** Scatter/bubble: y-axis numeric field (overrides the top-level yAxisField). */
     yField?: string;
 }
 
@@ -598,107 +607,122 @@ export interface ChartAxisConfig {
     title?: string;
     display?: boolean;
     gridDisplay?: boolean;
-    gridColor?: string;
-    tickColor?: string;
     beginAtZero?: boolean;
     min?: number;
     max?: number;
-    /** Numeric-axis value formatter hint: 'number' | 'currency' | 'percent' | 'short'. */
-    format?: 'number' | 'currency' | 'percent' | 'short';
+    tickCount?: number;
+    format?: ChartValueFormat;
     currencySymbol?: string;
     decimals?: number;
+    labelRotation?: ChartLabelRotation;
+    scale?: ChartAxisScale;
+}
+
+export interface ChartReferenceLine {
+    id: string;
+    value: number;
+    label?: string;
+    color?: string;
+    lineStyle?: ChartLineStyle;
 }
 
 export interface ChartComponentProps {
     datasourceId: string;
 
-    // ── Content ─────────────────────────────────────────────────────────────
     title?: string;
     subtitle?: string;
     titleAlign?: TitleAlign;
     titleColor?: string;
     titleFontSize?: number;
 
-    // ── Field mappings ──────────────────────────────────────────────────────
     xAxisField?: string;
     yAxisField?: string;
     labelField?: string;
     valueField?: string;
-    /** Used by bar/line/area charts: pivots values per unique value of this field into separate series. */
     seriesField?: string;
+    radiusField?: string;
 
-    // ── Aggregation ─────────────────────────────────────────────────────────
-    /**
-     * How to aggregate multiple rows that share the same x/label value.
-     * Default: 'sum' for bar/line/area/pie/donut/polar/radar; 'none' for scatter/bubble.
-     * Use 'none' for a chart where each row is already its own data point (pre-aggregated).
-     */
-    aggregation?: 'sum' | 'avg' | 'count' | 'min' | 'max' | 'none';
+    aggregation?: ChartAggregation;
+    sortOrder?: ChartSortOrder;
+    limit?: number;
+    groupThreshold?: number;
+    otherLabel?: string;
 
-    // ── Multi-series (explicit series override) ─────────────────────────────
     series?: ChartSeriesConfig[];
 
-    // ── Colors / palette ────────────────────────────────────────────────────
-    barColor?: string;
-    lineColor?: string;
+    color?: string;
     colors?: string[];
+    colorByCategory?: boolean;
 
-    // ── Cartesian options ───────────────────────────────────────────────────
-    stacked?: boolean;
+    stackMode?: ChartStackMode;
     xAxis?: ChartAxisConfig;
     yAxis?: ChartAxisConfig;
+    secondaryAxis?: ChartAxisConfig;
     rAxis?: ChartAxisConfig;
+    gridStyle?: ChartGridStyle;
+    gridColor?: string;
+    axisColor?: string;
+    axisFontSize?: number;
+    referenceLines?: ChartReferenceLine[];
 
-    // ── Line / Area ─────────────────────────────────────────────────────────
-    lineTension?: number;
-    showPoints?: boolean;
-    areaFill?: boolean;
-    pointStyle?: PointStyle;
-    pointRadius?: number;
-    lineBorderWidth?: number;
-
-    // ── Bar ─────────────────────────────────────────────────────────────────
-    barBorderRadius?: number;
+    barRadius?: number;
     barBorderWidth?: number;
     barBorderColor?: string;
-    barPercentage?: number;
-    categoryPercentage?: number;
+    barGap?: number;
+    groupGap?: number;
+    maxBarSize?: number;
+    barFill?: ChartFill;
+    showBarBackground?: boolean;
 
-    // ── Pie / Donut / Polar ─────────────────────────────────────────────────
-    cutoutPercent?: number;
-    rotation?: number;
-    borderWidth?: number;
-    borderColor?: string;
+    curve?: ChartLineCurve;
+    lineWidth?: number;
+    lineStyle?: ChartLineStyle;
+    markers?: ChartMarkerVisibility;
+    markerShape?: ChartMarkerShape;
+    markerSize?: number;
+    areaFill?: boolean;
+    areaOpacity?: number;
+    areaGradient?: boolean;
+    connectNulls?: boolean;
 
-    // ── Bubble ──────────────────────────────────────────────────────────────
-    radiusField?: string;
-    radiusScale?: number;
+    innerRadius?: number;
+    startAngle?: number;
+    padAngle?: number;
+    cornerRadius?: number;
+    showCenterTotal?: boolean;
+    centerLabel?: string;
 
-    // ── Legend ──────────────────────────────────────────────────────────────
+    radarShape?: ChartRadarShape;
+    radarFill?: boolean;
+    fillOpacity?: number;
+
+    bubbleMinSize?: number;
+    bubbleMaxSize?: number;
+    trendline?: boolean;
+
     showLegend?: boolean;
     legendPosition?: LegendPosition;
-    legendAlign?: LegendAlign;
-    legendFontSize?: number;
-    legendBoxWidth?: number;
+    legendValue?: ChartLegendValue;
+    legendToggleable?: boolean;
 
-    // ── Tooltip ─────────────────────────────────────────────────────────────
     tooltipEnabled?: boolean;
-    tooltipMode?: 'nearest' | 'index' | 'point' | 'dataset';
-    tooltipIntersect?: boolean;
-    tooltipValueFormat?: 'number' | 'currency' | 'percent' | 'short';
+    tooltipMode?: ChartTooltipMode;
+    tooltipShowTotal?: boolean;
+    valueFormat?: ChartValueFormat;
+    valueDecimals?: number;
+    currencySymbol?: string;
+    locale?: string;
 
-    // ── Data labels ─────────────────────────────────────────────────────────
     showDataLabels?: boolean;
     dataLabelColor?: string;
-    dataLabelFormat?: 'number' | 'currency' | 'percent' | 'short';
-    dataLabelDecimals?: number;
+    barLabelPosition?: ChartBarLabelPosition;
+    sliceLabelPosition?: ChartSliceLabelPosition;
+    sliceLabelContent?: ChartSliceLabelContent;
 
-    // ── Sizing / behaviour ──────────────────────────────────────────────────
     height?: number;
     aspectRatio?: number;
     animate?: boolean;
 
-    // ── Drill-through / visibility ──────────────────────────────────────────
     onDrillThrough?: string;
     hidden?: string;
 }

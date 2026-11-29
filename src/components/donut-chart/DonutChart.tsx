@@ -5,6 +5,7 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './donut-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
+import { cssColor } from './donut-chart-colors';
 import { buildRings, prepareDonutData, type SliceNode } from './donut-chart-data';
 import { createNumberFormatter, createPercentFormatter } from './donut-chart-format';
 import { offsetFor, polar, toRadians, type Point } from './donut-chart-geometry';
@@ -31,6 +32,7 @@ const ringHint = ' Use the up arrow key to move to the outer ring and the down a
 const selectHint = ' Press Enter or Space to select.';
 const defaultDuration = 700;
 const hitReach = 4;
+const sidePlotRatio = 1.5;
 
 const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
 
@@ -57,6 +59,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             labelContent = 'percent',
             minLabelAngle = 10,
             labelFontSize = 11,
+            labelColor,
             centerContent = 'active',
             centerLabel,
             centerValue,
@@ -437,7 +440,13 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         ) : null;
         const legendFirst = legendPosition === 'top' || legendPosition === 'left';
         const sideLegend = legendPosition === 'left' || legendPosition === 'right';
-        const rootStyle = { ...style, '--eui-donut-chart-duration': `${duration}ms`, '--eui-donut-chart-label-font': `${labelFontSize}px` } as React.CSSProperties;
+        const rootStyle = {
+            ...style,
+            '--eui-donut-chart-duration': `${duration}ms`,
+            '--eui-donut-chart-side-plot-max': `${Math.round(chartHeight * sidePlotRatio)}px`,
+            '--eui-donut-chart-label-font': `${labelFontSize}px`,
+            ...(labelColor ? { '--eui-donut-chart-label-color': cssColor(labelColor) } : {}),
+        } as React.CSSProperties;
         const reveal = animate && duration > 0;
         const pad = layout ? 2 * (layout.radii[layout.radii.length - 1].outer * Math.sin(toRadians(clamp(padAngle, 0, 20)) / 2)) : 0;
 

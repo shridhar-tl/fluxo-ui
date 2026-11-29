@@ -5,6 +5,8 @@ import type {
     TabComponentProps,
     CanvasItemLayout,
     RepeaterComponentProps,
+    ChartComponentProps,
+    ChartType,
 } from './report-definition-types';
 
 const allChartTypes = [
@@ -187,6 +189,42 @@ function deepCloneWithNewIds(comp: ReportComponent): ReportComponent {
     };
 }
 
+
+const chartTitles: Record<ChartType, string> = {
+    'chart-bar': 'Bar Chart',
+    'chart-horizontal-bar': 'Horizontal Bar Chart',
+    'chart-stacked-bar': 'Stacked Bar Chart',
+    'chart-line': 'Line Chart',
+    'chart-area': 'Area Chart',
+    'chart-pie': 'Pie Chart',
+    'chart-donut': 'Donut Chart',
+    'chart-polar-area': 'Polar Area Chart',
+    'chart-radar': 'Radar Chart',
+    'chart-scatter': 'Scatter Chart',
+    'chart-bubble': 'Bubble Chart',
+};
+
+function defaultChartProps(type: ChartType): ChartComponentProps {
+    const base: ChartComponentProps = { datasourceId: '', title: chartTitles[type], showLegend: true, tooltipEnabled: true, animate: true };
+    switch (type) {
+        case 'chart-pie':
+        case 'chart-donut':
+            return { ...base, labelField: '', valueField: '', legendPosition: 'bottom', showDataLabels: true, sliceLabelContent: 'percent', ...(type === 'chart-donut' ? { innerRadius: 60 } : {}) };
+        case 'chart-polar-area':
+            return { ...base, labelField: '', valueField: '', legendPosition: 'bottom' };
+        case 'chart-radar':
+            return { ...base, labelField: '', yAxisField: '', legendPosition: 'bottom', radarFill: true };
+        case 'chart-scatter':
+        case 'chart-bubble':
+            return { ...base, xAxisField: '', yAxisField: '', legendPosition: 'top', ...(type === 'chart-bubble' ? { radiusField: '' } : {}) };
+        case 'chart-line':
+        case 'chart-area':
+            return { ...base, xAxisField: '', yAxisField: '', legendPosition: 'top', curve: 'smooth', markers: 'always', areaFill: type === 'chart-area' };
+        default:
+            return { ...base, xAxisField: '', yAxisField: '', legendPosition: 'top', barRadius: 4 };
+    }
+}
+
 export function createComponent(type: string, plugins: ReportComponentPlugin[] = []): ReportComponent {
     const plugin = builtInComponentTypes.has(type) ? undefined : plugins.find((p) => p.type === type);
     if (plugin) return { id: crypto.randomUUID(), type, props: plugin.createProps(), styles: {} };
@@ -268,119 +306,18 @@ export function createComponent(type: string, plugins: ReportComponentPlugin[] =
         case 'chart-bar':
         case 'chart-horizontal-bar':
         case 'chart-stacked-bar':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '',
-                    title: type === 'chart-horizontal-bar' ? 'Horizontal Bar Chart' : type === 'chart-stacked-bar' ? 'Stacked Bar Chart' : 'Bar Chart',
-                    showLegend: true,
-                    legendPosition: 'top',
-                    xAxisField: '',
-                    yAxisField: '',
-                    barColor: '#4f87f7',
-                    stacked: type === 'chart-stacked-bar',
-                    xAxis: { display: true, gridDisplay: true },
-                    yAxis: { display: true, gridDisplay: true, beginAtZero: true },
-                    tooltipEnabled: true,
-                    animate: true,
-                },
-                styles: {},
-            };
-        case 'chart-pie':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Pie Chart', showLegend: true, legendPosition: 'right',
-                    labelField: '', valueField: '', colors: [], tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
-        case 'chart-donut':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Donut Chart', showLegend: true, legendPosition: 'right',
-                    labelField: '', valueField: '', colors: [], cutoutPercent: 50,
-                    tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
         case 'chart-line':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Line Chart', showLegend: true, legendPosition: 'top',
-                    xAxisField: '', yAxisField: '',
-                    lineColor: '#4f87f7', lineTension: 0.3, showPoints: true, pointStyle: 'circle',
-                    xAxis: { display: true, gridDisplay: true },
-                    yAxis: { display: true, gridDisplay: true, beginAtZero: true },
-                    tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
         case 'chart-area':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Area Chart', showLegend: true, legendPosition: 'top',
-                    xAxisField: '', yAxisField: '',
-                    lineColor: '#4f87f7', lineTension: 0.3, showPoints: true, areaFill: true,
-                    xAxis: { display: true, gridDisplay: true },
-                    yAxis: { display: true, gridDisplay: true, beginAtZero: true },
-                    tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
+        case 'chart-pie':
+        case 'chart-donut':
         case 'chart-polar-area':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Polar Area Chart', showLegend: true, legendPosition: 'right',
-                    labelField: '', valueField: '', colors: [], tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
         case 'chart-radar':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Radar Chart', showLegend: true, legendPosition: 'top',
-                    labelField: '', xAxisField: '', yAxisField: '', showPoints: true,
-                    tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
         case 'chart-scatter':
-            return {
-                id: crypto.randomUUID(),
-                type,
-                props: {
-                    datasourceId: '', title: 'Scatter Chart', showLegend: true, legendPosition: 'top',
-                    xAxisField: '', yAxisField: '', pointStyle: 'circle', pointRadius: 5,
-                    xAxis: { display: true, gridDisplay: true },
-                    yAxis: { display: true, gridDisplay: true },
-                    tooltipEnabled: true, animate: true,
-                },
-                styles: {},
-            };
         case 'chart-bubble':
             return {
                 id: crypto.randomUUID(),
                 type,
-                props: {
-                    datasourceId: '', title: 'Bubble Chart', showLegend: true, legendPosition: 'top',
-                    xAxisField: '', yAxisField: '', radiusField: '', radiusScale: 1,
-                    xAxis: { display: true, gridDisplay: true },
-                    yAxis: { display: true, gridDisplay: true },
-                    tooltipEnabled: true, animate: true,
-                },
+                props: { ...defaultChartProps(type) },
                 styles: {},
             };
         case 'canvas':

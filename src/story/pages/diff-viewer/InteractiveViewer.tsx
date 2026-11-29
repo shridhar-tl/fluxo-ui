@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Checkbox, DiffViewer, SelectButton } from '../../../components';
+
 import { AlignLeftIcon, SplitViewIcon } from '../../../assets/icons';
-import type { DiffVariant } from '../../../components';
+import { Checkbox, SelectButton } from '../../../components';
+import { DiffViewer } from '../../../editors';
+import type { DiffVariant } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 

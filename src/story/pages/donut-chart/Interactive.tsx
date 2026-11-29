@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
 
-import { Button, DonutChart } from '../../../components';
-import type { DonutChartSliceInfo } from '../../../components';
+import { DonutChart } from '../../../charts';
+import type { DonutChartSliceInfo } from '../../../charts';
+import { Button } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, rowStyle, stackStyle } from '../../demo-styles';

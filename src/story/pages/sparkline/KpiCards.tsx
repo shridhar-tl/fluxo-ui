@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Card, Sparkline, Tag } from '../../../components';
+import { Sparkline } from '../../../charts';
+import { Card, Tag } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { kpiCards } from './sparkline-story-data';

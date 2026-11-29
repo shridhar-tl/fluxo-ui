@@ -1,4 +1,4 @@
-import type { SparklineType } from '../../../components';
+import type { SparklineType } from '../../../charts';
 
 export const revenueSeries = [42, 48, 45, 52, 58, 55, 63, 61, 70, 74, 72, 81];
 export const churnSeries = [6.2, 5.9, 6.4, 6.1, 5.4, 5.6, 5.1, 4.8, 4.9, 4.4, 4.1, 3.9];

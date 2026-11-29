@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
 
-import { Card, Sparkline } from '../../../components';
-import type { SparklinePointInfo } from '../../../components';
+import { Sparkline } from '../../../charts';
+import type { SparklinePointInfo } from '../../../charts';
+import { Card } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { readoutStyle, stackStyle } from '../../demo-styles';

@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Sparkline, Table, Tag } from '../../../components';
+import { Sparkline } from '../../../charts';
+import { Table, Tag } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { stockRows } from './sparkline-story-data';

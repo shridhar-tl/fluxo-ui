@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { MarkdownEditor, type EditorViewMode } from '../../../components';
+
+import { MarkdownEditor, type EditorViewMode } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 

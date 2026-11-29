@@ -183,6 +183,18 @@
       "default": "10",
       "description": "Font size in pixels of the value labels drawn by showValues."
     },
+    "gridColor": {
+      "type": "string",
+      "description": "Color of the grid lines, as a CSS color or a tone name. Leave unset to follow the active theme."
+    },
+    "axisColor": {
+      "type": "string",
+      "description": "Color of the tick labels, category labels and axis titles, as a CSS color or a tone name. Leave unset to follow the active theme."
+    },
+    "valueLabelColor": {
+      "type": "string",
+      "description": "Color of the value labels drawn next to the data, as a CSS color or a tone name. Leave unset to follow the active theme."
+    },
     "showValues": {
       "type": "boolean",
       "default": "false",

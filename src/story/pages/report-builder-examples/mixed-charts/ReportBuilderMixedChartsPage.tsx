@@ -22,10 +22,10 @@ const seriesFieldHighlights: ExpressionHighlight[] = [
             'Region becomes the bar groups. Revenue is aggregated per (region, category) combination. Category becomes N separate series, one colour each.',
     },
     {
-        label: 'Tooltip currency format',
-        expression: "tooltipValueFormat: 'currency'",
+        label: 'Currency values',
+        expression: "valueFormat: 'currency', yAxis: { format: 'short' }",
         explanation:
-            'Applies to every series. Use the axis format for the tick labels, the tooltip format for hover, and dataLabelFormat for printed labels.',
+            'valueFormat formats tooltips and data labels for every series. The axis format controls the tick labels, so long numbers can stay compact on the axis.',
     },
 ];
 
@@ -33,9 +33,15 @@ const explicitHighlights: ExpressionHighlight[] = [
     {
         label: 'Typed series config',
         expression:
-            "series: [{ id: 'revenue', label: 'Revenue', valueField: 'revenue', color: '#6366f1' }, { id: 'cost', ... }, { id: 'margin', ... }]",
+            "series: [{ id: 'revenue', valueField: 'revenue', color: '#6366f1' }, { id: 'cost', ... }, { id: 'margin', kind: 'line', axis: 'secondary' }]",
         explanation:
-            'Use `series` when each series comes from a different column of a pre-aggregated dataset. The dataset here is 4 rows × {region, revenue, cost, margin}; the chart renders 3 bars per region.',
+            'Use `series` when each series comes from a different column of a pre-aggregated dataset. The dataset here is 4 rows × {region, revenue, cost, margin}; revenue and cost render as bars and margin as a line.',
+    },
+    {
+        label: 'Second value axis',
+        expression: "axis: 'secondary', secondaryAxis: { format: 'short', title: 'Margin' }",
+        explanation:
+            'A series with axis set to secondary is plotted against its own scale on the right side. secondaryAxis configures that scale.',
     },
     {
         label: 'aggregation: "none" with explicit series',
@@ -96,7 +102,7 @@ const ReportBuilderMixedChartsPage: React.FC = () => {
             <section id="explicit-series" className="scroll-mt-8">
                 <LiveExampleViewer
                     title="2 · Explicit series[] array"
-                    description="Each series comes from a different column. You hand-pick colour, label, and border width."
+                    description="Each series comes from a different column. You pick the color, label, kind and axis of each one."
                     definition={explicitDef}
                     highlights={explicitHighlights}
                     height={480}
@@ -123,9 +129,9 @@ const ReportBuilderMixedChartsPage: React.FC = () => {
                         use <code>series[]</code> when each series is a different <em>column</em> of wide-format data.
                     </li>
                     <li>
-                        <strong>Dual y-axes.</strong> Per-series <code>yAxisID</code> on Chart.js primitives maps to{' '}
-                        <code>yAxis</code> / <code>yAxis2</code> in ChartComponentProps (v1 ships single-axis; use
-                        per-series <code>color</code> + scale-tied series for side-by-side scales).
+                        <strong>Two value axes.</strong> Set <code>axis: 'secondary'</code> on a series to plot it
+                        against a second scale, and configure that scale with <code>secondaryAxis</code>. Combine it
+                        with <code>kind: 'line'</code> to draw a line over bars.
                     </li>
                     <li>
                         <strong>Drill value shape.</strong> For charts, the drill-through value is the aggregated group

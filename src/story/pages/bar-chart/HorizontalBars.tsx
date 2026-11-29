@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { BarChart } from '../../../components';
-import type { BarChartReferenceLine } from '../../../components';
+import { BarChart } from '../../../charts';
+import type { BarChartReferenceLine } from '../../../charts';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { benchmarkRate, captionStyle, chartFrameStyle, colorByBenchmark, formatPercent, returnData, returnSeries } from './bar-chart-story-data';

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
-import { ScatterChart, SelectButton } from '../../../components';
-import type { ScatterChartSizeScale } from '../../../components';
+import { ScatterChart } from '../../../charts';
+import type { ScatterChartSizeScale } from '../../../charts';
+import { SelectButton } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';

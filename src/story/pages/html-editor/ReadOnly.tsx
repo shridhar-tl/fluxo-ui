@@ -1,5 +1,6 @@
 import React from 'react';
-import { HtmlEditor } from '../../../components';
+
+import { HtmlEditor } from '../../../editors';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 
@@ -14,7 +15,7 @@ const sample = `<h1>Read-only Mode</h1>
 </ul>
 <blockquote><p>Read-only doesn't mean "hidden". It means "visible but immutable."</p></blockquote>`;
 
-const code = `<HtmlEditor value={value} readOnly defaultView="split" />`;
+const code = '<HtmlEditor value={value} readOnly defaultView="split" />';
 
 const ReadOnly: React.FC = () => (
     <>
