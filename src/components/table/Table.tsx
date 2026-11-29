@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import { useEffect, useId, useState } from 'react';
 import { ShimmerTable } from '../shimmer';
-import { Column, OnChangeParams } from './table-types';
+import { Column, OnChangeParams, TablePaginationOptions } from './table-types';
 import TableBody from './TableBody';
 import TableFooter from './TableFooter';
 import TableHeader from './TableHeader';
@@ -27,6 +27,7 @@ function Table({
     rowsPerPage,
     rowCounts = defaultRowCounts,
     pagination,
+    paginationProps,
     containerClassName,
     onRowClick,
     bordered,
@@ -68,13 +69,14 @@ function Table({
         if (rowsPerPage !== undefined) setCount(rowsPerPage);
     }, [rowsPerPage]);
 
-    const totalPages = Math.ceil(totalRows / count);
+    const totalPages = Math.max(1, Math.ceil(totalRows / count));
+    const activePage = Math.min(Math.max(currentPage, 1), totalPages);
 
     const sortedRows = useSortedData(rows, sortColumn?.field as string, sortAsc, totalRows === rows?.length);
 
     const isClientSidePagination = totalRows === rows?.length;
     const paginatedRows = isClientSidePagination
-        ? sortedRows.slice((currentPage - 1) * count, currentPage * count)
+        ? sortedRows.slice((activePage - 1) * count, activePage * count)
         : sortedRows;
 
     if (isLoading) {
@@ -93,7 +95,7 @@ function Table({
             onSort(col, asc);
         }
         if (onChange) {
-            onChange({ sortColumn: col, sortAsc: asc, count, pageNumber: currentPage });
+            onChange({ sortColumn: col, sortAsc: asc, count, pageNumber: activePage });
         }
     };
 
@@ -143,13 +145,15 @@ function Table({
                 <TableBody columns={columns} rows={paginatedRows} noRowsMessage={noRowsMessage} onRowClick={onRowClick} keyField={keyField} />
                 {pagination !== false && (
                     <TableFooter
-                        columns={columns}
-                        pageIndex={currentPage}
-                        rowsCount={count}
-                        rowsCounts={rowCounts}
-                        totalPages={totalPages}
-                        onChangeCount={handleChangeRowsCount}
-                        onNavigate={goToPage}
+                        colSpan={columns.length}
+                        page={activePage}
+                        pageSize={count}
+                        pageSizeOptions={rowCounts}
+                        totalItems={totalRows}
+                        compact={compact}
+                        options={paginationProps}
+                        onPageChange={goToPage}
+                        onPageSizeChange={handleChangeRowsCount}
                     />
                 )}
             </table>
@@ -175,6 +179,7 @@ export type TableProps = {
     sortAsc?: boolean;
     page?: number;
     pagination?: boolean;
+    paginationProps?: TablePaginationOptions;
     containerClassName?: string;
     onRowClick?: (arg: { row: any; index: number; event: React.MouseEvent | React.KeyboardEvent }) => void;
     bordered?: boolean;

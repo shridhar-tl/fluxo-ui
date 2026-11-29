@@ -165,6 +165,8 @@ export { default as FitViewIcon } from './icons/fit-view.svg?react';
 export { default as MoreHorizontalIcon } from './icons/more-horizontal.svg?react';
 export { default as MinimapIcon } from './icons/minimap.svg?react';
 export { default as TidyLayoutIcon } from './icons/tidy-layout.svg?react';
+export { default as ChevronsLeftIcon } from './icons/chevrons-left.svg?react';
+export { default as ChevronsRightIcon } from './icons/chevrons-right.svg?react';
 
 export type SVGIcon = React.FunctionComponent<
     React.ComponentProps<'svg'> & { title?: string; titleId?: string; desc?: string; descId?: string }

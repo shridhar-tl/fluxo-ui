@@ -83,20 +83,20 @@ document.body.classList.add('theme-purple');
 
 Each theme is its own import, so only the theme you use is bundled:
 
-| Import | Class |
-| --- | --- |
-| `fluxo-ui/themes/blue` | `theme-blue` (default — already included) |
-| `fluxo-ui/themes/green` | `theme-green` |
-| `fluxo-ui/themes/orange` | `theme-orange` |
-| `fluxo-ui/themes/purple` | `theme-purple` |
-| `fluxo-ui/themes/lara` | `theme-lara` |
-| `fluxo-ui/themes/indigo` | `theme-indigo` |
-| `fluxo-ui/themes/rose` | `theme-rose` |
-| `fluxo-ui/themes/amber` | `theme-amber` |
-| `fluxo-ui/themes/teal` | `theme-teal` |
-| `fluxo-ui/themes/emerald` | `theme-emerald` |
-| `fluxo-ui/themes/fuchsia` | `theme-fuchsia` |
-| `fluxo-ui/themes/slate` | `theme-slate` |
+| Import                    | Class                                     |
+| ------------------------- | ----------------------------------------- |
+| `fluxo-ui/themes/blue`    | `theme-blue` (default — already included) |
+| `fluxo-ui/themes/green`   | `theme-green`                             |
+| `fluxo-ui/themes/orange`  | `theme-orange`                            |
+| `fluxo-ui/themes/purple`  | `theme-purple`                            |
+| `fluxo-ui/themes/lara`    | `theme-lara`                              |
+| `fluxo-ui/themes/indigo`  | `theme-indigo`                            |
+| `fluxo-ui/themes/rose`    | `theme-rose`                              |
+| `fluxo-ui/themes/amber`   | `theme-amber`                             |
+| `fluxo-ui/themes/teal`    | `theme-teal`                              |
+| `fluxo-ui/themes/emerald` | `theme-emerald`                           |
+| `fluxo-ui/themes/fuchsia` | `theme-fuchsia`                           |
+| `fluxo-ui/themes/slate`   | `theme-slate`                             |
 
 Enable dark mode by adding the `mode-dark` class (it works with or without a brand theme):
 
@@ -189,13 +189,13 @@ function Counter() {
 
 ### Date, Time & Color
 
-| Component         | Description                                 |
-| ----------------- | ------------------------------------------- |
+| Component         | Description                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------- |
 | Date Picker       | Single date picker with presets, constraints, highlights, locales and month/year modes |
-| Date Range Picker | Date range selection with presets           |
-| Time Picker       | 12/24 hour time picker with step increments |
-| Color Picker      | HSV canvas with hex/RGB inputs and swatches |
-| Calendar          | Full-featured event calendar                |
+| Date Range Picker | Date range selection with presets                                                      |
+| Time Picker       | 12/24 hour time picker with step increments                                            |
+| Color Picker      | HSV canvas with hex/RGB inputs and swatches                                            |
+| Calendar          | Full-featured event calendar                                                           |
 
 ### Data & Reports
 
@@ -220,26 +220,26 @@ function Counter() {
 
 ### Charts & Boards
 
-| Component       | Description                                                                     |
-| --------------- | ------------------------------------------------------------------------------- |
-| Gantt Chart     | Project timeline and task visualization                                         |
-| Kanban Board    | Drag-and-drop task board with columns                                           |
-| Flow Designer   | Visual builder for workflows and chatbot flows with free canvas and pipeline layouts |
-| Resource Timeline | Day-based scheduler with rows per resource, drag to reschedule and reassign   |
-| Timeline        | Vertical/horizontal event sequence                                              |
-| Progress Bar    | Determinate and indeterminate progress                                          |
-| Countdown Timer | Progress-aware countdown with circular, linear, segmented, and numeric variants |
-| Knob            | Circular value indicator with optional drag editing                             |
-| Activity Gauge  | Concentric multi-series ring chart                                              |
-| Sparkline       | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
+| Component         | Description                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| Gantt Chart       | Project timeline and task visualization                                                         |
+| Kanban Board      | Drag-and-drop task board with columns                                                           |
+| Flow Designer     | Visual builder for workflows and chatbot flows with free canvas and pipeline layouts            |
+| Resource Timeline | Day-based scheduler with rows per resource, drag to reschedule and reassign                     |
+| Timeline          | Vertical/horizontal event sequence                                                              |
+| Progress Bar      | Determinate and indeterminate progress                                                          |
+| Countdown Timer   | Progress-aware countdown with circular, linear, segmented, and numeric variants                 |
+| Knob              | Circular value indicator with optional drag editing                                             |
+| Activity Gauge    | Concentric multi-series ring chart                                                              |
+| Sparkline         | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
 
 ### Codes
 
-| Component  | Description                                                                  |
-| ---------- | ---------------------------------------------------------------------------- |
-| QR Code    | Encode any string with optional logo overlay                                 |
-| QR Scanner | Scan QR codes with the device camera using the native BarcodeDetector API   |
-| Barcode    | Six 1D symbologies with built-in validation                                  |
+| Component  | Description                                                               |
+| ---------- | ------------------------------------------------------------------------- |
+| QR Code    | Encode any string with optional logo overlay                              |
+| QR Scanner | Scan QR codes with the device camera using the native BarcodeDetector API |
+| Barcode    | Six 1D symbologies with built-in validation                               |
 
 ### Media
 
@@ -254,33 +254,34 @@ function Counter() {
 
 ### Data Display
 
-| Component | Description                                                                      |
-| --------- | -------------------------------------------------------------------------------- |
+| Component | Description                                                                       |
+| --------- | --------------------------------------------------------------------------------- |
 | Tag       | Labels with seven variants, icons, avatars, counts, closable and grouped overflow |
-| Badge     | Counts, dots and status indicators anchored to any element                       |
-| Chip      | Filter, choice, input and action chips with keyboard-navigable groups            |
+| Badge     | Counts, dots and status indicators anchored to any element                        |
+| Chip      | Filter, choice, input and action chips with keyboard-navigable groups             |
 
 ### Navigation
 
-| Component  | Description                           |
-| ---------- | ------------------------------------- |
-| Tab View   | Tabbed content with multiple variants |
-| Stepper    | Multi-step wizard navigation          |
-| Breadcrumb | Navigation breadcrumb trail           |
-| Menu Nav   | Multi-level menu navigation           |
-| Step Tour  | Guided UI walkthroughs                |
+| Component  | Description                                                     |
+| ---------- | --------------------------------------------------------------- |
+| Tab View   | Tabbed content with multiple variants                           |
+| Stepper    | Multi-step wizard navigation                                    |
+| Breadcrumb | Navigation breadcrumb trail                                     |
+| Pagination | Page navigation with page size, page jump and six number styles |
+| Menu Nav   | Multi-level menu navigation                                     |
+| Step Tour  | Guided UI walkthroughs                                          |
 
 ### Feedback
 
-| Component           | Description                                                       |
-| ------------------- | ----------------------------------------------------------------- |
+| Component           | Description                                                                     |
+| ------------------- | ------------------------------------------------------------------------------- |
 | Alert               | Contextual messages with six variants, actions, details, dismiss and auto-close |
-| Snackbar            | Toast notifications                                               |
-| Notification Center | Dropdown notification panel                                       |
-| Page Banner         | Page-level message banners                                        |
-| Tooltip             | Hover/focus information popups                                    |
-| Shimmer / Skeleton  | Loading placeholders and skeletons                                |
-| Empty State         | Placeholder for empty data, errors, success, and first-run states |
+| Snackbar            | Toast notifications                                                             |
+| Notification Center | Dropdown notification panel                                                     |
+| Page Banner         | Page-level message banners                                                      |
+| Tooltip             | Hover/focus information popups                                                  |
+| Shimmer / Skeleton  | Loading placeholders and skeletons                                              |
+| Empty State         | Placeholder for empty data, errors, success, and first-run states               |
 
 ### Overlays
 
@@ -295,17 +296,17 @@ function Counter() {
 
 ### Layout
 
-| Component         | Description                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| App Shell         | Responsive app frame with collapsible, resizable sidebar, mobile drawer, aside and footer |
-| Splitter          | Resizable split panels                                                               |
-| Collapsible Panel | Expand/collapse sections & accordion                                                 |
-| Accordion         | Multi-item collapsible panel group with single/multi expand and five visual variants |
-| Card              | Content container with header, body, footer, cover media, and five visual variants   |
-| Docked Layout     | VS Code-style panel layout — dock, auto-hide, float, resize, and re-dock panels      |
+| Component         | Description                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| App Shell         | Responsive app frame with collapsible, resizable sidebar, mobile drawer, aside and footer      |
+| Splitter          | Resizable split panels                                                                         |
+| Collapsible Panel | Expand/collapse sections & accordion                                                           |
+| Accordion         | Multi-item collapsible panel group with single/multi expand and five visual variants           |
+| Card              | Content container with header, body, footer, cover media, and five visual variants             |
+| Docked Layout     | VS Code-style panel layout — dock, auto-hide, float, resize, and re-dock panels                |
 | Dashboard Layout  | Grid-based dashboard — drag, resize, show/hide widgets with per-breakpoint layouts and presets |
-| Resizable         | Generic resize wrapper — 8 handles, axis lock, aspect ratio, grid snap, keyboard      |
-| Moveable          | Drag wrapper for any element — bounds, axis lock, drag handle, grid snap, keyboard    |
+| Resizable         | Generic resize wrapper — 8 handles, axis lock, aspect ratio, grid snap, keyboard               |
+| Moveable          | Drag wrapper for any element — bounds, axis lock, drag handle, grid snap, keyboard             |
 
 ### Actions & Interaction
 
@@ -327,32 +328,32 @@ function Counter() {
 
 ### Chat
 
-| Component          | Description                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| Chat Window        | Fully-controlled chat surface with composer, attachments, reactions, replies, and 9 themes  |
-| Chat Themes        | All 9 built-in themes side by side in light and dark mode                                    |
-| Chat Launcher      | 7 floating-button variants to invite users into the chat                                     |
-| Chat Conversations | Two-pane inbox with search, pinned, archived, and unread counts                              |
-| Multi-Chat         | Render multiple independent chat windows on a single screen                                  |
-| Chat Templates     | Built-in text/image/file/options/video templates plus your own custom renderers              |
+| Component          | Description                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| Chat Window        | Fully-controlled chat surface with composer, attachments, reactions, replies, and 9 themes |
+| Chat Themes        | All 9 built-in themes side by side in light and dark mode                                  |
+| Chat Launcher      | 7 floating-button variants to invite users into the chat                                   |
+| Chat Conversations | Two-pane inbox with search, pinned, archived, and unread counts                            |
+| Multi-Chat         | Render multiple independent chat windows on a single screen                                |
+| Chat Templates     | Built-in text/image/file/options/video templates plus your own custom renderers            |
 
 ### Mobile
 
-| Component            | Description                                                                  |
-| -------------------- | ---------------------------------------------------------------------------- |
-| Nav Bar              | Mobile app bar with back, title, actions, and optional sub-row              |
-| Mobile Tab Bar       | Bottom navigation with badges + four visual variants                         |
-| Action Sheet         | iOS / Material / plain bottom action list with destructive states           |
-| Pull To Refresh      | Promise-aware pull-down refresh with four indicator styles                   |
-| Swipeable List Item  | Row with reveal-on-swipe actions and full-swipe trigger                      |
-| Picker               | Wheel / flat / compact picker — single or multi-column                       |
-| PIN / OTP Input      | Auto-advancing OTP boxes with paste, masking, and error state                |
-| Floating Label Input | Material-style floating label — outlined, filled, underlined                 |
-| Step Dots            | Tiny dot / bar / numbered position indicator                                 |
-| Touch Ripple         | Drop-in Material ripple wrapper for any tappable surface                     |
-| Skeleton List        | Nine ready-made skeleton list/card placeholders                              |
-| Virtual List         | Windowed list with onEndReached for very long mobile feeds                   |
-| Safe Area View       | Wrapper that applies env(safe-area-inset-*) for iOS notches                  |
+| Component            | Description                                                       |
+| -------------------- | ----------------------------------------------------------------- |
+| Nav Bar              | Mobile app bar with back, title, actions, and optional sub-row    |
+| Mobile Tab Bar       | Bottom navigation with badges + four visual variants              |
+| Action Sheet         | iOS / Material / plain bottom action list with destructive states |
+| Pull To Refresh      | Promise-aware pull-down refresh with four indicator styles        |
+| Swipeable List Item  | Row with reveal-on-swipe actions and full-swipe trigger           |
+| Picker               | Wheel / flat / compact picker — single or multi-column            |
+| PIN / OTP Input      | Auto-advancing OTP boxes with paste, masking, and error state     |
+| Floating Label Input | Material-style floating label — outlined, filled, underlined      |
+| Step Dots            | Tiny dot / bar / numbered position indicator                      |
+| Touch Ripple         | Drop-in Material ripple wrapper for any tappable surface          |
+| Skeleton List        | Nine ready-made skeleton list/card placeholders                   |
+| Virtual List         | Windowed list with onEndReached for very long mobile feeds        |
+| Safe Area View       | Wrapper that applies env(safe-area-inset-\*) for iOS notches      |
 
 ## Hooks & Utilities
 
@@ -382,4 +383,4 @@ A class- and factory-based DI container with singleton, scoped, and transient li
 
 ## License
 
-MIT © Shridhar TL
+MIT © Utilsware.com

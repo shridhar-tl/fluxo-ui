@@ -1,3 +1,5 @@
+import type { PaginationProps } from '../pagination/pagination-types';
+
 export type Column = {
     title: string;
     field: string;
@@ -15,3 +17,16 @@ export type OnChangeParams = {
     count: number;
     pageNumber: number;
 };
+
+export type TablePaginationOptions = Omit<
+    PaginationProps,
+    | 'page'
+    | 'defaultPage'
+    | 'totalItems'
+    | 'totalPages'
+    | 'pageSize'
+    | 'defaultPageSize'
+    | 'pageSizeOptions'
+    | 'onPageChange'
+    | 'onPageSizeChange'
+>;

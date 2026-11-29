@@ -1,0 +1,148 @@
+{
+  "paginationProps": {
+    "page": {
+      "type": "number",
+      "description": "Current page (1-based). Set it to control the component, and update it from onPageChange."
+    },
+    "defaultPage": {
+      "type": "number",
+      "default": "1",
+      "description": "Initial page when the component manages its own page state."
+    },
+    "totalItems": {
+      "type": "number",
+      "description": "Total number of items. Used with pageSize to work out the number of pages and the range shown by showTotal."
+    },
+    "totalPages": {
+      "type": "number",
+      "description": "Total number of pages. Takes precedence over totalItems when both are set."
+    },
+    "pageSize": {
+      "type": "number",
+      "description": "Items per page. Set it to control the page size, and update it from onPageSizeChange."
+    },
+    "defaultPageSize": {
+      "type": "number",
+      "default": "pageSizeOptions[0]",
+      "description": "Initial page size when the component manages its own page size."
+    },
+    "pageSizeOptions": {
+      "type": "number[]",
+      "default": "[10, 20, 25, 50, 75, 100]",
+      "description": "Choices offered by the page size selector."
+    },
+    "onPageChange": {
+      "type": "(page: number) => void",
+      "description": "Called with the new page when the user navigates."
+    },
+    "onPageSizeChange": {
+      "type": "(pageSize: number, page: number) => void",
+      "description": "Called when the user picks a page size. The page resets to 1, which is passed as the second argument."
+    },
+    "variant": {
+      "type": "'pages' | 'simple' | 'compact' | 'dots'",
+      "default": "'pages'",
+      "description": "Layout. 'pages' shows numbered pages with ellipses, 'simple' shows '3 of 10', 'compact' shows an editable page number, 'dots' shows one dot per page."
+    },
+    "size": {
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "'md'",
+      "description": "Size of the page items and controls."
+    },
+    "shape": {
+      "type": "'rounded' | 'circle' | 'square'",
+      "default": "'rounded'",
+      "description": "Corner shape of the page items."
+    },
+    "appearance": {
+      "type": "'outlined' | 'filled' | 'soft' | 'ghost' | 'underline' | 'segmented'",
+      "default": "'outlined'",
+      "description": "Look of the page items and of the active page."
+    },
+    "align": {
+      "type": "'start' | 'center' | 'end' | 'between'",
+      "default": "'between'",
+      "description": "Horizontal placement. 'between' puts the total and page size selector on one side and the page controls on the other."
+    },
+    "siblingCount": {
+      "type": "number",
+      "default": "1",
+      "description": "Number of pages shown on each side of the current page."
+    },
+    "boundaryCount": {
+      "type": "number",
+      "default": "1",
+      "description": "Number of pages always shown at the start and end of the range."
+    },
+    "showFirstLast": {
+      "type": "boolean",
+      "default": "true (false for 'dots')",
+      "description": "Show first and last page buttons."
+    },
+    "showPrevNext": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show previous and next page buttons."
+    },
+    "showPageSize": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show the page size selector."
+    },
+    "showPageJump": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a 'Go to' page number input. The 'compact' variant already has an editable page number."
+    },
+    "showTotal": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show the item range, for example 'Showing 21–30 of 245'."
+    },
+    "hideOnSinglePage": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Render nothing when there is only one page."
+    },
+    "keyboardNavigation": {
+      "type": "boolean",
+      "default": "true",
+      "description": "With focus on a pagination button, ArrowLeft/ArrowRight move one page and Home/End jump to the first/last page."
+    },
+    "responsive": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Collapse numbered pages into a '3 / 10' readout and stack the controls when the pagination is narrower than 34rem. The pagination fills the width of its parent."
+    },
+    "renderTotal": {
+      "type": "(args: PaginationTotalRenderArgs) => ReactNode",
+      "description": "Custom content for the total readout. Receives page, pageSize, totalPages, totalItems, start and end."
+    },
+    "renderItem": {
+      "type": "(args: PaginationItemRenderArgs) => ReactNode",
+      "description": "Custom content inside each button. Receives type, page, selected and disabled."
+    },
+    "labels": {
+      "type": "PaginationLabels",
+      "description": "Text and accessible names for translation: rowsPerPage, goTo, go, of, first, previous, next, last, pageInput, page(), status() and range()."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable every control."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class for the nav element."
+    },
+    "id": {
+      "type": "string",
+      "description": "HTML id for the nav element."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": "'Pagination'",
+      "description": "Accessible name of the navigation landmark."
+    }
+  }
+}

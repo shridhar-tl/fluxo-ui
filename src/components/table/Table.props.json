@@ -70,6 +70,11 @@
       "default": "true",
       "description": "Show pagination footer"
     },
+    "paginationProps": {
+      "type": "TablePaginationOptions",
+      "default": "{ variant: 'simple', appearance: 'ghost', align: 'between', showPageSize: true }",
+      "description": "Pagination footer options (variant, appearance, shape, size, showTotal, showPageJump, labels, and more). Page state stays managed by the table."
+    },
     "containerClassName": {
       "type": "string",
       "description": "CSS class for the table container"

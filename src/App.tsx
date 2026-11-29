@@ -84,6 +84,7 @@ const FileUploadPage = React.lazy(() => import('./story/pages/file-upload/FileUp
 const CarouselPage = React.lazy(() => import('./story/pages/carousel/CarouselPage'));
 const DrawerPage = React.lazy(() => import('./story/pages/drawer/DrawerPage'));
 const BreadcrumbPage = React.lazy(() => import('./story/pages/breadcrumb/BreadcrumbPage'));
+const PaginationPage = React.lazy(() => import('./story/pages/pagination/PaginationPage'));
 const InfiniteScrollPage = React.lazy(() => import('./story/pages/infinite-scroll/InfiniteScrollPage'));
 const FileBrowserPage = React.lazy(() => import('./story/pages/file-browser/FileBrowserPage'));
 const NotificationCenterPage = React.lazy(() => import('./story/pages/notification-center/NotificationCenterPage'));
@@ -659,6 +660,7 @@ const App: React.FC = () => {
                     <Route path="/components/carousel" element={<LayoutWrapper><CarouselPage /></LayoutWrapper>} />
                     <Route path="/components/drawer" element={<LayoutWrapper><DrawerPage /></LayoutWrapper>} />
                     <Route path="/components/breadcrumb" element={<LayoutWrapper><BreadcrumbPage /></LayoutWrapper>} />
+                    <Route path="/components/pagination" element={<LayoutWrapper><PaginationPage /></LayoutWrapper>} />
                     <Route path="/components/infinite-scroll" element={<LayoutWrapper><InfiniteScrollPage /></LayoutWrapper>} />
                     <Route path="/components/file-browser" element={<LayoutWrapper><FileBrowserPage /></LayoutWrapper>} />
                     <Route path="/components/notification-center" element={<LayoutWrapper><NotificationCenterPage /></LayoutWrapper>} />

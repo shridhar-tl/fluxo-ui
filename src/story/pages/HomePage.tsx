@@ -130,6 +130,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/overlay-panel': () => import('./overlay-panel/ClickToOpen'),
     '/components/context-menu': () => import('./context-menu/RightClickMenu'),
     '/components/breadcrumb': () => import('./breadcrumb/BasicUsage'),
+    '/components/pagination': () => import('./pagination/BasicUsage'),
     '/components/notification-center': () => import('./notification-center/BasicUsage'),
     '/components/page-banner': () => import('./page-banner/BasicUsage'),
     '/components/menu-nav': () => import('./menu-nav/BasicUsage'),
@@ -528,6 +529,12 @@ const navigationComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     { title: 'Tab View', description: 'Tabbed content with multiple variants', path: '/components/tab-view' },
     { title: 'Stepper', description: 'Multi-step wizard navigation', path: '/components/stepper' },
     { title: 'Breadcrumb', description: 'Navigation breadcrumb trail', path: '/components/breadcrumb' },
+    {
+        title: 'Pagination',
+        description: 'Page navigation with page size, page jump and six number styles',
+        path: '/components/pagination',
+        badge: 'New',
+    },
     { title: 'Menu Nav', description: 'Multi-level menu navigation', path: '/components/menu-nav' },
     { title: 'Step Tour', description: 'Guided UI walkthroughs', path: '/components/tour' },
 ];

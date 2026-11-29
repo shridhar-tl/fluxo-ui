@@ -167,6 +167,7 @@ const navSections: NavSection[] = [
             { label: 'Tab View', path: '/components/tab-view' },
             { label: 'Stepper', path: '/components/stepper' },
             { label: 'Breadcrumb', path: '/components/breadcrumb' },
+            { label: 'Pagination', path: '/components/pagination' },
             { label: 'Menu Nav', path: '/components/menu-nav' },
             { label: 'Step Tour', path: '/components/tour' },
         ],

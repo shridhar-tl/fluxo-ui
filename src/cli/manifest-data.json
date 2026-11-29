@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-29T06:59:59.210Z",
+  "generatedAt": "2026-11-29T07:36:53.114Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -2484,6 +2484,44 @@
       }
     },
     {
+      "id": "pagination",
+      "name": "Pagination",
+      "kind": "directory",
+      "sourcePath": "components/pagination",
+      "entryFile": "components/pagination/index.ts",
+      "files": [
+        "Pagination.tsx",
+        "PaginationButton.tsx",
+        "PaginationJump.tsx",
+        "PaginationList.tsx",
+        "PaginationPageSize.tsx",
+        "index.ts",
+        "pagination-types.ts",
+        "pagination-utils.ts",
+        "pagination.scss"
+      ],
+      "category": "Navigation",
+      "label": "Pagination",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [
+          "dropdown",
+          "numeric-input"
+        ],
+        "hooks": [],
+        "utils": [],
+        "shared": [
+          "styles"
+        ],
+        "external": [
+          "classnames",
+          "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "password",
       "name": "Password",
       "kind": "flat",
@@ -3651,7 +3689,7 @@
       "private": false,
       "dependencies": {
         "components": [
-          "dropdown",
+          "pagination",
           "shimmer",
           "tooltip"
         ],

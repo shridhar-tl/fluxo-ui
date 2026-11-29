@@ -72,6 +72,7 @@ export * from './image-editor';
 export * from './lightbox';
 export * from './menu-nav';
 export * from './page-banner';
+export * from './pagination';
 export * from './pivot-table';
 export * from './slider';
 export * from './rating';
@@ -119,7 +120,7 @@ export type {
 export * from './tab-view';
 export * from './table/Table';
 export { default as Table } from './table/Table';
-export type { Column } from './table/table-types';
+export type { Column, TablePaginationOptions } from './table/table-types';
 export * from './timeline';
 export { TextArea } from './TextArea';
 export { TextInput } from './TextInput';
