@@ -75,7 +75,7 @@
         "ActivityGauge.tsx",
         "index.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Gauges & Progress",
       "label": "Activity Gauge",
       "description": "",
       "private": false,
@@ -361,7 +361,7 @@
         "index.ts",
         "use-bar-chart-width.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Bar Chart",
       "description": "",
       "private": false,
@@ -1082,7 +1082,7 @@
         "CountdownTimer.tsx",
         "index.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Gauges & Progress",
       "label": "Countdown Timer",
       "description": "",
       "private": false,
@@ -1362,7 +1362,7 @@
         "use-donut-chart-width.ts",
         "use-donut-tween.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Donut Chart",
       "description": "",
       "private": false,
@@ -1856,7 +1856,7 @@
         "heatmap-types.ts",
         "index.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Heatmap",
       "description": "",
       "private": false,
@@ -2138,7 +2138,7 @@
         "Knob.tsx",
         "index.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Gauges & Progress",
       "label": "Knob",
       "description": "",
       "private": false,
@@ -2219,7 +2219,7 @@
         "line-chart.scss",
         "use-line-chart-width.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Line Chart",
       "description": "",
       "private": false,
@@ -2946,6 +2946,54 @@
       }
     },
     {
+      "id": "polar-area-chart",
+      "name": "PolarAreaChart",
+      "kind": "directory",
+      "sourcePath": "components/polar-area-chart",
+      "entryFile": "components/polar-area-chart/index.ts",
+      "files": [
+        "PolarAreaChart.tsx",
+        "PolarAreaChartDataTable.tsx",
+        "PolarAreaChartGrid.tsx",
+        "PolarAreaChartLegend.tsx",
+        "PolarAreaChartSkeleton.tsx",
+        "PolarAreaChartTooltip.tsx",
+        "PolarAreaChartTooltipContent.tsx",
+        "PolarAreaChartWedges.tsx",
+        "index.ts",
+        "polar-area-chart-colors.ts",
+        "polar-area-chart-data.ts",
+        "polar-area-chart-format.ts",
+        "polar-area-chart-geometry.ts",
+        "polar-area-chart-layout.ts",
+        "polar-area-chart-types.ts",
+        "polar-area-chart.scss",
+        "use-polar-area-chart-width.ts",
+        "use-polar-area-tween.ts"
+      ],
+      "category": "Charts",
+      "label": "Polar Area Chart",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect",
+          "useStableId"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "popover",
       "name": "Popover",
       "kind": "flat",
@@ -2994,7 +3042,7 @@
         "ProgressBar.scss",
         "ProgressBar.tsx"
       ],
-      "category": "Charts & Gauges",
+      "category": "Gauges & Progress",
       "label": "Progress Bar",
       "description": "",
       "private": false,
@@ -3098,6 +3146,52 @@
         "external": [
           "classnames",
           "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "radar-chart",
+      "name": "RadarChart",
+      "kind": "directory",
+      "sourcePath": "components/radar-chart",
+      "entryFile": "components/radar-chart/index.ts",
+      "files": [
+        "RadarChart.tsx",
+        "RadarChartDataTable.tsx",
+        "RadarChartGrid.tsx",
+        "RadarChartLegend.tsx",
+        "RadarChartSeries.tsx",
+        "RadarChartSkeleton.tsx",
+        "RadarChartTooltip.tsx",
+        "RadarChartTooltipContent.tsx",
+        "index.ts",
+        "radar-chart-colors.ts",
+        "radar-chart-format.ts",
+        "radar-chart-layout.ts",
+        "radar-chart-paths.ts",
+        "radar-chart-types.ts",
+        "radar-chart.scss",
+        "use-radar-chart-width.ts"
+      ],
+      "category": "Charts",
+      "label": "Radar Chart",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect",
+          "useStableId"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
         ],
         "optionalPeers": []
       }
@@ -3433,6 +3527,56 @@
       }
     },
     {
+      "id": "scatter-chart",
+      "name": "ScatterChart",
+      "kind": "directory",
+      "sourcePath": "components/scatter-chart",
+      "entryFile": "components/scatter-chart/index.ts",
+      "files": [
+        "ScatterChart.tsx",
+        "ScatterChartActive.tsx",
+        "ScatterChartAxis.tsx",
+        "ScatterChartDataTable.tsx",
+        "ScatterChartLabels.tsx",
+        "ScatterChartLegend.tsx",
+        "ScatterChartPoints.tsx",
+        "ScatterChartReferences.tsx",
+        "ScatterChartSkeleton.tsx",
+        "ScatterChartTooltip.tsx",
+        "ScatterChartTooltipContent.tsx",
+        "index.ts",
+        "scatter-chart-colors.ts",
+        "scatter-chart-data.ts",
+        "scatter-chart-layout.ts",
+        "scatter-chart-paths.ts",
+        "scatter-chart-scale.ts",
+        "scatter-chart-types.ts",
+        "scatter-chart.scss",
+        "use-scatter-chart-width.ts"
+      ],
+      "category": "Charts",
+      "label": "Scatter & Bubble Chart",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect",
+          "useStableId"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "scroll-to-top",
       "name": "ScrollToTop",
       "kind": "directory",
@@ -3640,7 +3784,7 @@
         "sparkline-geometry.ts",
         "sparkline-types.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Sparkline",
       "description": "",
       "private": false,
@@ -4383,7 +4527,7 @@
         "treemap.scss",
         "use-treemap-size.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Treemap",
       "description": "",
       "private": false,
@@ -4455,7 +4599,7 @@
         "waffle-text.ts",
         "waffle-types.ts"
       ],
-      "category": "Charts & Gauges",
+      "category": "Charts",
       "label": "Waffle Chart",
       "description": "",
       "private": false,

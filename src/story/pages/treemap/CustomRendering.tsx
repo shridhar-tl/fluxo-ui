@@ -55,8 +55,8 @@ const renderCell = ({ info, rect, textColor, formattedValue }: TreemapCellRender
     );
 };
 
-const code = `import { Sparkline, Treemap } from 'fluxo-ui';
-import type { TreemapCellRenderContext, TreemapNodeInfo } from 'fluxo-ui';
+const code = `import { Sparkline, Treemap } from 'fluxo-ui/charts';
+import type { TreemapCellRenderContext, TreemapNodeInfo } from 'fluxo-ui/charts';
 
 const growthColor = (info: TreemapNodeInfo<Product>) =>
     info.colorValue === null ? undefined : info.colorValue >= 10 ? '#15803d' : info.colorValue >= 0 ? '#0e7490' : '#b91c1c';

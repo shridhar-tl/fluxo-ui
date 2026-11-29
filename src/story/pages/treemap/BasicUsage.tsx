@@ -5,7 +5,7 @@ import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { browserShare } from './treemap-story-data';
 
-const code = `import { Treemap } from 'fluxo-ui';
+const code = `import { Treemap } from 'fluxo-ui/charts';
 
 const data = [
     { id: 'chrome', label: 'Chrome', value: 6480 },

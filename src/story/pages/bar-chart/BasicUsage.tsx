@@ -5,7 +5,7 @@ import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { chartFrameStyle, revenueData, revenueSeries } from './bar-chart-story-data';
 
-const code = `import { BarChart } from 'fluxo-ui';
+const code = `import { BarChart } from 'fluxo-ui/charts';
 
 const series = [{ key: 'revenue', label: 'Revenue' }];
 const data = [

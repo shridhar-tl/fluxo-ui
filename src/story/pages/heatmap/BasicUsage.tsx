@@ -5,7 +5,7 @@ import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { hours, weekdays, weeklyActivity } from './heatmap-story-data';
 
-const code = `import { Heatmap } from 'fluxo-ui';
+const code = `import { Heatmap } from 'fluxo-ui/charts';
 
 <Heatmap
     data={activity}

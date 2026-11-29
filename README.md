@@ -13,7 +13,7 @@ A comprehensive, accessible React component library built with TypeScript. Inclu
 - Custom state management (batched updates, computed properties, middleware)
 - Dependency injection container with singleton, scoped & transient lifetimes
 - WAI-ARIA compliant, keyboard navigable
-- Tree-shakable with multiple entry points (`fluxo-ui/hooks`, `fluxo-ui/store`, `fluxo-ui/icons`, ...)
+- Tree-shakable with multiple entry points (`fluxo-ui/charts`, `fluxo-ui/hooks`, `fluxo-ui/store`, `fluxo-ui/icons`, ...)
 
 ## Prerequisites
 
@@ -127,6 +127,22 @@ function Root() {
 }
 ```
 
+### Charts
+
+Every chart is available from `fluxo-ui/charts`. Import only the charts you render; each one is bundled on its own with its own styles, so unused charts never reach your bundle.
+
+```tsx
+import { PolarAreaChart } from 'fluxo-ui/charts';
+
+const visits = [
+    { label: 'Search', value: 4200 },
+    { label: 'Direct', value: 2900 },
+    { label: 'Social', value: 1850 },
+];
+
+<PolarAreaChart data={visits} ariaLabel="Visits by channel" />;
+```
+
 ### Hooks
 
 ```tsx
@@ -228,21 +244,29 @@ function Counter() {
 | Resource Timeline | Day-based scheduler with rows per resource, drag to reschedule and reassign          |
 | Timeline          | Vertical/horizontal event sequence                                                   |
 
-### Charts & Gauges
+### Charts
 
-| Component       | Description                                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------------------------- |
-| Progress Bar    | Determinate and indeterminate progress                                                                     |
-| Countdown Timer | Progress-aware countdown with circular, linear, segmented, and numeric variants                            |
-| Knob            | Circular value indicator with optional drag editing                                                        |
-| Activity Gauge  | Concentric multi-series ring chart                                                                         |
-| Bar Chart       | Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend |
-| Line Chart      | Line, spline, step and area charts with stacked and 100% areas, numeric, time and category axes, log scale, dual axes, threshold zones, drag-to-zoom with a range navigator, reference lines and bands, end labels and downsampling for huge datasets |
-| Donut Chart     | Donut, pie, semicircle and gauge charts with padded and rounded slices, collision-free outside labels, a total or active-slice center, a nested breakdown ring, grouping into Other, selectable exploded slices and a toggleable legend |
-| Sparkline       | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie            |
-| Treemap         | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends                |
-| Waffle Chart    | Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend              |
-| Heatmap         | Matrix and calendar heatmaps with color scales, legends, summaries and selection                           |
+| Component        | Description                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| Bar Chart        | Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend |
+| Line Chart       | Line, spline, step and area charts with stacked and 100% areas, numeric, time and category axes, log scale, dual axes, threshold zones, drag-to-zoom with a range navigator, reference lines and bands, end labels and downsampling for huge datasets |
+| Donut Chart      | Donut, pie, semicircle and gauge charts with padded and rounded slices, collision-free outside labels, a total or active-slice center, a nested breakdown ring, grouping into Other, selectable exploded slices and a toggleable legend |
+| Radar Chart      | Radar and spider charts with polygon or circular grids, smooth shapes, shared or per-axis scales, reference rings, value labels, axis and point tooltips and a toggleable legend |
+| Polar Area Chart | Polar area and coxcomb charts with stacked series for wind roses, full circles or any sector, inner radius, padded and rounded wedges, linear or area scales, reference rings, category and value labels and a toggleable legend |
+| Scatter & Bubble Chart | Scatter and bubble charts with several series, marker shapes, area-scaled bubbles, linear and log axes, regression trend lines, connected points, point labels, reference lines and bands, box zooming and a toggleable legend |
+| Sparkline        | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
+| Treemap          | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends     |
+| Waffle Chart     | Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend   |
+| Heatmap          | Matrix and calendar heatmaps with color scales, legends, summaries and selection                |
+
+### Gauges & Progress
+
+| Component       | Description                                                                     |
+| --------------- | ------------------------------------------------------------------------------- |
+| Progress Bar    | Determinate and indeterminate progress                                          |
+| Countdown Timer | Progress-aware countdown with circular, linear, segmented, and numeric variants |
+| Knob            | Circular value indicator with optional drag editing                             |
+| Activity Gauge  | Concentric multi-series ring chart                                              |
 
 ### Codes
 

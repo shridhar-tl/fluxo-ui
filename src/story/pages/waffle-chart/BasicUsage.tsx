@@ -5,7 +5,7 @@ import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { trafficSources } from './waffle-story-data';
 
-const code = `import { WaffleChart } from 'fluxo-ui';
+const code = `import { WaffleChart } from 'fluxo-ui/charts';
 
 <WaffleChart
     title="Traffic sources"

@@ -45,8 +45,8 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
     { id: 'edge-cases', title: 'Edge Cases', content: <EdgeCases /> },
 ];
 
-const importCode = `import { Heatmap, CalendarHeatmap } from 'fluxo-ui';
-import type { HeatmapProps, CalendarHeatmapProps, HeatmapCellInfo } from 'fluxo-ui';`;
+const importCode = `import { Heatmap, CalendarHeatmap } from 'fluxo-ui/charts';
+import type { HeatmapProps, CalendarHeatmapProps, HeatmapCellInfo } from 'fluxo-ui/charts';`;
 
 const HeatmapPage: React.FC = () => (
     <PageLayout sectionNavItems={sectionNavItems}>

@@ -18,7 +18,7 @@ const weekdayItems = [
     { value: 'none', label: 'None' },
 ];
 
-const code = `import { CalendarHeatmap } from 'fluxo-ui';
+const code = `import { CalendarHeatmap } from 'fluxo-ui/charts';
 
 <CalendarHeatmap
     data={[{ date: '2026-03-14', value: 4 }, { date: '2026-03-15', value: 9 }]}

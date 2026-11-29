@@ -185,6 +185,9 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/bar-chart': () => import('./bar-chart/BasicUsage'),
     '/components/line-chart': () => import('./line-chart/BasicUsage'),
     '/components/donut-chart': () => import('./donut-chart/BasicUsage'),
+    '/components/radar-chart': () => import('./radar-chart/BasicUsage'),
+    '/components/polar-area-chart': () => import('./polar-area-chart/BasicUsage'),
+    '/components/scatter-chart': () => import('./scatter-chart/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
     '/components/treemap': () => import('./treemap/BasicUsage'),
     '/components/waffle-chart': () => import('./waffle-chart/BasicUsage'),
@@ -490,7 +493,7 @@ const boardComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     { title: 'Timeline', description: 'Vertical/horizontal event sequence', path: '/components/timeline' },
 ];
 
-const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
+const gaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     { title: 'Progress Bar', description: 'Determinate and indeterminate progress', path: '/components/progress-bar' },
     {
         title: 'Countdown Timer',
@@ -500,6 +503,9 @@ const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     },
     { title: 'Knob', description: 'Circular value indicator with optional drag editing', path: '/components/knob', badge: 'New' },
     { title: 'Activity Gauge', description: 'Concentric multi-series ring chart', path: '/components/activity-gauge', badge: 'New' },
+];
+
+const chartComponents: Omit<ComponentCardProps, 'isDark'>[] = [
     {
         title: 'Bar Chart',
         description: 'Vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary axis, reference lines and bands, gradient and pattern fills, value label positions and a toggleable legend',
@@ -516,6 +522,24 @@ const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Donut Chart',
         description: 'Donut, pie, semicircle and gauge charts with padded and rounded slices, collision-free outside labels, a total or active-slice center, a nested breakdown ring, grouping into Other, selectable exploded slices and a toggleable legend',
         path: '/components/donut-chart',
+        badge: 'New',
+    },
+    {
+        title: 'Radar Chart',
+        description: 'Radar and spider charts with polygon or circular grids, smooth shapes, shared or per-axis scales, reference rings, value labels, axis and point tooltips and a toggleable legend',
+        path: '/components/radar-chart',
+        badge: 'New',
+    },
+    {
+        title: 'Polar Area Chart',
+        description: 'Polar area and coxcomb charts with stacked series for wind roses, full circles or any sector, inner radius, padded and rounded wedges, linear or area scales, reference rings, category and value labels and a toggleable legend',
+        path: '/components/polar-area-chart',
+        badge: 'New',
+    },
+    {
+        title: 'Scatter & Bubble Chart',
+        description: 'Scatter and bubble charts with several series, marker shapes, area-scaled bubbles, linear and log axes, regression trend lines, connected points, point labels, reference lines and bands, box zooming and a toggleable legend',
+        path: '/components/scatter-chart',
         badge: 'New',
     },
     {
@@ -926,10 +950,11 @@ const HomePage: React.FC = () => {
                         items={boardComponents.map((i) => ({ ...i, isDark }))}
                         isDark={isDark}
                     />
+                    <CategorySection title="Charts" icon="&#9636;" items={chartComponents.map((i) => ({ ...i, isDark }))} isDark={isDark} />
                     <CategorySection
-                        title="Charts & Gauges"
-                        icon="&#9636;"
-                        items={chartGaugeComponents.map((i) => ({ ...i, isDark }))}
+                        title="Gauges & Progress"
+                        icon="&#9684;"
+                        items={gaugeComponents.map((i) => ({ ...i, isDark }))}
                         isDark={isDark}
                     />
                     <CategorySection title="Codes" icon="&#9647;" items={codeComponents.map((i) => ({ ...i, isDark }))} isDark={isDark} />

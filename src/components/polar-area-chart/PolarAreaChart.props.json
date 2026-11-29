@@ -1,0 +1,332 @@
+{
+  "polarAreaChartProps": {
+    "data": {
+      "type": "Array<PolarAreaChartDatum>",
+      "description": "Categories of the chart. Each category gets an equal angle, drawn clockwise from startAngle, and a radius set by its value. Negative, null and non-finite values are treated as missing."
+    },
+    "series": {
+      "type": "Array<PolarAreaChartSeries>",
+      "description": "Set to stack several values in every category. Each category then reads one value per series from values[series.key] and the segments are stacked outward. Leave it out to draw one wedge per category from value."
+    },
+    "height": {
+      "type": "number",
+      "default": "320",
+      "description": "Pixel height of the chart area. The chart is as wide as its container and the wedges are sized to fit both. Legends above or below are rendered outside this height. Minimum 120."
+    },
+    "startAngle": {
+      "type": "number",
+      "default": "0",
+      "description": "Angle in degrees where the first category starts. 0 is 12 o'clock and categories follow clockwise."
+    },
+    "endAngle": {
+      "type": "number",
+      "description": "Angle in degrees where the last category ends. Defaults to startAngle + 360 for a full circle. Use, for example, startAngle -90 and endAngle 90 for a half circle."
+    },
+    "innerRadius": {
+      "type": "number",
+      "default": "0",
+      "description": "Size of the empty center as a fraction of the outer radius (0 – 0.9). Values grow outward from this ring."
+    },
+    "padAngle": {
+      "type": "number",
+      "default": "0",
+      "description": "Gap between neighbouring categories in degrees (0 – 20)."
+    },
+    "cornerRadius": {
+      "type": "number",
+      "default": "0",
+      "description": "Pixel radius used to round the corners of each wedge."
+    },
+    "scale": {
+      "type": "'linear' | 'sqrt'",
+      "default": "'linear'",
+      "description": "linear maps the value to the radius. sqrt maps the value to the wedge area, so a value twice as large covers twice the area."
+    },
+    "max": {
+      "type": "number",
+      "description": "Value at the outer ring. Defaults to the largest category total rounded up to a clean tick. Larger values are drawn at the outer ring."
+    },
+    "tickCount": {
+      "type": "number",
+      "default": "4",
+      "description": "Approximate number of grid rings (1 – 20). Rings sit at clean values, so the exact count can differ."
+    },
+    "sort": {
+      "type": "'none' | 'ascending' | 'descending'",
+      "default": "'none'",
+      "description": "Order of the categories around the circle. none keeps the order of data; the others sort by category total."
+    },
+    "fillOpacity": {
+      "type": "number",
+      "default": "0.75",
+      "description": "Opacity of the wedge fill (0 – 1). The hovered or focused wedge is drawn fully opaque."
+    },
+    "showGrid": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the circular grid rings at the tick values."
+    },
+    "gridStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Line style of the grid rings."
+    },
+    "showSpokes": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws a line from the center to the outer ring between neighbouring categories."
+    },
+    "showTickLabels": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the value of each grid ring along the start angle."
+    },
+    "tickFontSize": {
+      "type": "number",
+      "default": "10",
+      "description": "Font size in pixels of the ring tick labels and reference ring labels."
+    },
+    "showCategoryLabels": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Writes each category label outside the outer ring, centered on its wedge. Long labels wrap to two lines (one line past 16 categories) and are shortened with a full-text title. When neighbouring labels would overlap, only every second (or nth) label is shown."
+    },
+    "categoryLabelFontSize": {
+      "type": "number",
+      "default": "11",
+      "description": "Font size in pixels of the category labels."
+    },
+    "categoryLabelMaxWidth": {
+      "type": "number",
+      "default": "110",
+      "description": "Width in pixels at which a category label wraps. It is reduced automatically when the chart is too small."
+    },
+    "valueLabels": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Writes a label just outside the end of every wedge. In stacked mode one label is written per category, for its total. A label that would overlap an earlier one is left out."
+    },
+    "labelContent": {
+      "type": "'value' | 'percent' | 'label' | 'label-value'",
+      "default": "'value'",
+      "description": "What the value labels show: the value, its share of the grand total, the category label, or both label and value."
+    },
+    "valueLabelFontSize": {
+      "type": "number",
+      "default": "11",
+      "description": "Font size in pixels of the value labels."
+    },
+    "referenceRings": {
+      "type": "Array<PolarAreaChartReferenceRing>",
+      "description": "Extra rings drawn at fixed values, such as a target. Values outside the scale are not drawn."
+    },
+    "showLegend": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the legend. It lists the categories, or the series in stacked mode."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "'bottom'",
+      "description": "Where the legend sits. Left and right legends stack above the chart on narrow screens."
+    },
+    "legendValue": {
+      "type": "'none' | 'value' | 'percent'",
+      "default": "'none'",
+      "description": "Adds each category's value or share of the total next to its legend label. Applies when series is not set."
+    },
+    "legendToggleable": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Renders legend items as toggle buttons that hide and show categories (or series in stacked mode)."
+    },
+    "hiddenKeys": {
+      "type": "string[]",
+      "description": "Controlled list of hidden category keys, or series keys in stacked mode. A category without a key uses item-<index>."
+    },
+    "defaultHiddenKeys": {
+      "type": "string[]",
+      "default": "[]",
+      "description": "Keys hidden on first render when hiddenKeys is not controlled."
+    },
+    "onHiddenKeysChange": {
+      "type": "(hidden: string[]) => void",
+      "description": "Called with the new list of hidden keys when a legend item is toggled."
+    },
+    "highlightOnLegendHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Dims the other wedges while a legend item is hovered or focused."
+    },
+    "dimOnHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Dims the other wedges while a wedge is hovered or focused."
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a tooltip for the hovered or focused wedge. In stacked mode it lists every series of the category and the total."
+    },
+    "tooltipFollowPointer": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Places the tooltip at the pointer height instead of at the end of the wedge."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "Locale used to format values, percentages and tick labels."
+    },
+    "formatValue": {
+      "type": "(value: number, info?: PolarAreaChartWedgeInfo) => string",
+      "description": "Formats values in the tooltip, legend, value labels and data table. info is omitted for category totals."
+    },
+    "formatPercent": {
+      "type": "(share: number, info?: PolarAreaChartWedgeInfo) => string",
+      "description": "Formats a share of the grand total given as a ratio from 0 to 1."
+    },
+    "formatTick": {
+      "type": "(value: number) => string",
+      "description": "Formats the grid ring tick labels."
+    },
+    "formatLabel": {
+      "type": "(info: PolarAreaChartWedgeInfo) => string",
+      "description": "Returns the full text of a value label, overriding labelContent. In stacked mode it receives the outermost segment of the category; info.total is the category total."
+    },
+    "renderTooltip": {
+      "type": "(info: PolarAreaChartWedgeInfo) => ReactNode",
+      "description": "Renders custom tooltip content for the active wedge."
+    },
+    "onWedgeClick": {
+      "type": "(info: PolarAreaChartWedgeInfo) => void",
+      "description": "Called when a wedge is clicked, or when Enter or Space is pressed while it is focused. Use it for drill-through."
+    },
+    "onHover": {
+      "type": "(info: PolarAreaChartWedgeInfo | null) => void",
+      "description": "Called when the hovered or focused wedge changes, and with null when it is cleared."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a skeleton instead of the chart."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Shown when no category has a positive value."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Grows the wedges in on first render and animates them to new values. Turned off when the user prefers reduced motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "700",
+      "description": "Duration of the animations in milliseconds."
+    },
+    "initialWidth": {
+      "type": "number",
+      "description": "Width in pixels used before the container is measured. Set it to render the chart during server-side rendering; without it a placeholder of the chart height is rendered until the browser measures the container."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name of the chart. Defaults to a summary of the number of categories and series."
+    }
+  },
+  "polarAreaChartDatum": {
+    "key": {
+      "type": "string",
+      "description": "Stable identifier used by hiddenKeys and the wedge info. Defaults to item-<index>."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of the category shown in the legend, tooltip and category labels."
+    },
+    "value": {
+      "type": "number | null",
+      "description": "Value of the category when series is not set."
+    },
+    "values": {
+      "type": "Record<string, number | null | undefined>",
+      "description": "One value per series, keyed by series key, when series is set."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Theme tone or CSS color of the wedge when series is not set. Defaults to the chart palette."
+    },
+    "description": {
+      "type": "string",
+      "description": "Extra text shown at the bottom of the tooltip."
+    }
+  },
+  "polarAreaChartSeries": {
+    "key": {
+      "type": "string",
+      "description": "Key used to read the value of every category from values."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of the series shown in the legend and tooltip."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Theme tone or CSS color of the series segments. Defaults to the chart palette."
+    }
+  },
+  "polarAreaChartReferenceRing": {
+    "value": {
+      "type": "number",
+      "description": "Value at which the ring is drawn."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text written on the ring, opposite the middle of the chart."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "default": "'danger'",
+      "description": "Theme tone or CSS color of the ring."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'dashed'",
+      "description": "Line style of the ring."
+    }
+  },
+  "polarAreaChartWedgeInfo": {
+    "key": {
+      "type": "string",
+      "description": "Key of the wedge: the category key, or <categoryKey>::<seriesKey> in stacked mode."
+    },
+    "categoryKey": {
+      "type": "string",
+      "description": "Key of the category."
+    },
+    "datum": {
+      "type": "PolarAreaChartDatum",
+      "description": "The category."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the category in data."
+    },
+    "series": {
+      "type": "PolarAreaChartSeries | null",
+      "description": "Series of the segment in stacked mode; otherwise null."
+    },
+    "value": {
+      "type": "number",
+      "description": "Value of the wedge or segment. 0 when the value is missing."
+    },
+    "total": {
+      "type": "number",
+      "description": "Total of the visible values in the category."
+    },
+    "share": {
+      "type": "number",
+      "description": "Value as a ratio of the total of all visible wedges (0 – 1)."
+    }
+  }
+}

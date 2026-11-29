@@ -59,8 +59,8 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
     { id: 'edge-cases', title: 'Edge Cases', content: <EdgeCases /> },
 ];
 
-const importCode = `import { LineChart } from 'fluxo-ui';
-import type { LineChartProps, LineChartSeries, LineChartDatum, LineChartPointInfo, LineChartIndexInfo, LineChartXRange } from 'fluxo-ui';`;
+const importCode = `import { LineChart } from 'fluxo-ui/charts';
+import type { LineChartProps, LineChartSeries, LineChartDatum, LineChartPointInfo, LineChartIndexInfo, LineChartXRange } from 'fluxo-ui/charts';`;
 
 const LineChartPage: React.FC = () => (
     <PageLayout sectionNavItems={sectionNavItems}>

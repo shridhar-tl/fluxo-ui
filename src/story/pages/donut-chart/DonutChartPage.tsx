@@ -50,8 +50,8 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
     { id: 'edge-cases', title: 'Edge Cases', content: <EdgeCases /> },
 ];
 
-const importCode = `import { DonutChart } from 'fluxo-ui';
-import type { DonutChartProps, DonutChartDatum, DonutChartSliceInfo } from 'fluxo-ui';`;
+const importCode = `import { DonutChart } from 'fluxo-ui/charts';
+import type { DonutChartProps, DonutChartDatum, DonutChartSliceInfo } from 'fluxo-ui/charts';`;
 
 const DonutChartPage: React.FC = () => (
     <PageLayout sectionNavItems={sectionNavItems}>

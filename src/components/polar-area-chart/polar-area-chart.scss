@@ -1,0 +1,477 @@
+@use '../eui-vars' as *;
+@use '../eui-tones' as *;
+
+.eui-polar-area-chart {
+    --eui-polar-area-chart-duration: 700ms;
+    --eui-polar-area-chart-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    font-family: var(--eui-font-family);
+    color: var(--eui-text);
+}
+
+.eui-polar-area-chart-wedge,
+.eui-polar-area-chart-reference,
+.eui-polar-area-chart-swatch {
+    @include eui-tone-palette('eui-polar-area-chart');
+
+    &.eui-polar-area-chart-tone-default {
+        --eui-tone-base: var(--eui-text-muted);
+        --eui-tone-on: var(--eui-bg);
+    }
+}
+
+.eui-polar-area-chart-plot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    line-height: 0;
+    border-radius: var(--eui-radius-sm);
+
+    &:focus {
+        outline: none;
+    }
+
+    &.eui-polar-area-chart-interactive:focus-visible {
+        outline: 2px solid var(--eui-primary);
+        outline-offset: 4px;
+    }
+}
+
+.eui-polar-area-chart-svg {
+    display: block;
+    overflow: visible;
+    touch-action: manipulation;
+
+    &.eui-polar-area-chart-svg-pointer {
+        cursor: pointer;
+    }
+}
+
+.eui-polar-area-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+    border: 1px dashed var(--eui-border);
+    border-radius: var(--eui-radius-md);
+    box-sizing: border-box;
+    color: var(--eui-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.eui-polar-area-chart-grid-layer,
+.eui-polar-area-chart-overlay,
+.eui-polar-area-chart-wedges {
+    pointer-events: none;
+}
+
+.eui-polar-area-chart-grid {
+    fill: none;
+    stroke: var(--eui-border-subtle);
+    stroke-width: 1;
+
+    &.eui-polar-area-chart-grid-outer {
+        stroke: var(--eui-border);
+    }
+
+    &.eui-polar-area-chart-grid-dashed {
+        stroke-dasharray: 4 4;
+    }
+
+    &.eui-polar-area-chart-grid-dotted {
+        stroke-dasharray: 1 3;
+        stroke-linecap: round;
+    }
+}
+
+.eui-polar-area-chart-spoke {
+    stroke: var(--eui-border-subtle);
+    stroke-width: 1;
+}
+
+.eui-polar-area-chart-wedge {
+    fill: var(--eui-tone-base);
+    fill-opacity: var(--eui-polar-area-chart-fill-opacity, 0.75);
+    stroke: var(--eui-bg);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transition:
+        opacity 0.18s ease,
+        fill-opacity 0.18s ease;
+
+    &.eui-polar-area-chart-wedge-active {
+        fill-opacity: 1;
+        filter: drop-shadow(0 1px 4px color-mix(in srgb, var(--eui-tone-base) 50%, transparent));
+    }
+
+    &.eui-polar-area-chart-wedge-dim {
+        opacity: 0.25;
+    }
+}
+
+.eui-polar-area-chart-tick {
+    fill: var(--eui-text-muted);
+    font-size: var(--eui-polar-area-chart-tick-font, 10px);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--eui-bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.eui-polar-area-chart-category {
+    fill: var(--eui-text);
+    font-size: var(--eui-polar-area-chart-category-font, 11px);
+    font-weight: 500;
+    transition: fill 0.15s ease;
+
+    &.eui-polar-area-chart-category-active {
+        fill: var(--eui-primary);
+        font-weight: 700;
+    }
+}
+
+.eui-polar-area-chart-reference-line {
+    fill: none;
+    stroke: var(--eui-tone-base);
+    stroke-width: 1.5;
+
+    &.eui-polar-area-chart-reference-dashed {
+        stroke-dasharray: 6 4;
+    }
+
+    &.eui-polar-area-chart-reference-dotted {
+        stroke-dasharray: 1 4;
+        stroke-linecap: round;
+    }
+}
+
+.eui-polar-area-chart-reference-label {
+    fill: var(--eui-text);
+    font-size: var(--eui-polar-area-chart-tick-font, 10px);
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--eui-bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.eui-polar-area-chart-value {
+    fill: var(--eui-text);
+    font-size: var(--eui-polar-area-chart-value-font, 11px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--eui-bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    animation: euiPolarAreaChartFade 0.2s ease both;
+}
+
+@keyframes euiPolarAreaChartFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.eui-polar-area-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.eui-polar-area-chart-legend-entry {
+    display: flex;
+    min-width: 0;
+}
+
+.eui-polar-area-chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--eui-radius-md);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--eui-text);
+    box-sizing: border-box;
+    transition:
+        background-color 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.eui-polar-area-chart-legend-toggle {
+    min-height: 44px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--eui-bg-subtle);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--eui-primary);
+        outline-offset: 1px;
+    }
+}
+
+.eui-polar-area-chart-legend-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.eui-polar-area-chart-legend-value {
+    margin-left: auto;
+    padding-left: 0.5rem;
+    color: var(--eui-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.eui-polar-area-chart-legend-item-hidden {
+    .eui-polar-area-chart-swatch {
+        opacity: 0.35;
+    }
+
+    .eui-polar-area-chart-legend-label {
+        text-decoration: line-through;
+        color: var(--eui-text-muted);
+    }
+}
+
+.eui-polar-area-chart-swatch {
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 3px;
+    background-color: var(--eui-tone-base);
+}
+
+.eui-polar-area-chart-tooltip {
+    position: absolute;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 8rem;
+    max-width: min(20rem, calc(100vw - 16px));
+    transform: translate(-50%, calc(-100% - 12px));
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--eui-tooltip-border);
+    border-radius: var(--eui-radius-md);
+    background-color: var(--eui-tooltip-bg);
+    color: var(--eui-tooltip-text);
+    font-family: var(--eui-font-family);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+    box-shadow: var(--eui-tooltip-shadow);
+    pointer-events: none;
+
+    &.eui-polar-area-chart-tooltip-below {
+        transform: translate(-50%, 14px);
+    }
+
+    &.eui-polar-area-chart-tooltip-pointer {
+        transform: translate(-50%, calc(-100% - 16px));
+
+        &.eui-polar-area-chart-tooltip-below {
+            transform: translate(-50%, 20px);
+        }
+    }
+
+    .eui-polar-area-chart-swatch {
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+}
+
+.eui-polar-area-chart-tooltip-title {
+    margin-bottom: 0.125rem;
+    font-weight: 600;
+    color: var(--eui-tooltip-title);
+    overflow-wrap: anywhere;
+}
+
+.eui-polar-area-chart-tooltip-head .eui-polar-area-chart-tooltip-title {
+    margin-bottom: 0;
+}
+
+.eui-polar-area-chart-tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.eui-polar-area-chart-tooltip-row-active .eui-polar-area-chart-tooltip-label {
+    color: var(--eui-tooltip-title);
+    font-weight: 600;
+}
+
+.eui-polar-area-chart-tooltip-total {
+    margin-top: 0.125rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--eui-tooltip-border);
+}
+
+.eui-polar-area-chart-tooltip-label {
+    color: var(--eui-tooltip-muted);
+}
+
+.eui-polar-area-chart-tooltip-value {
+    margin-left: auto;
+    padding-left: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--eui-tooltip-title);
+}
+
+.eui-polar-area-chart-tooltip-description {
+    max-width: 18rem;
+    margin-top: 0.125rem;
+    color: var(--eui-tooltip-muted);
+    white-space: normal;
+}
+
+.eui-polar-area-chart-legend-bottom .eui-polar-area-chart-legend,
+.eui-polar-area-chart-legend-top .eui-polar-area-chart-legend {
+    justify-content: center;
+}
+
+.eui-polar-area-chart-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+
+    > .eui-polar-area-chart-plot {
+        flex: 1 1 auto;
+    }
+}
+
+.eui-polar-area-chart-legend-right .eui-polar-area-chart-body > .eui-polar-area-chart-legend {
+    order: 1;
+}
+
+@media (min-width: $bp-sm) {
+    .eui-polar-area-chart-legend-left,
+    .eui-polar-area-chart-legend-right {
+        .eui-polar-area-chart-body {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .eui-polar-area-chart-legend {
+            flex: 0 1 auto;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            min-width: 8rem;
+            max-width: 40%;
+        }
+    }
+}
+
+.eui-polar-area-chart-skeleton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem;
+}
+
+.eui-polar-area-chart-skeleton-svg {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+}
+
+.eui-polar-area-chart-skeleton-wedge {
+    fill: var(--eui-border);
+    stroke: var(--eui-bg);
+    stroke-width: 1;
+    animation: euiPolarAreaChartPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes euiPolarAreaChartPulse {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.eui-polar-area-chart-animate {
+    .eui-polar-area-chart-wedges {
+        animation: euiPolarAreaChartGrow var(--eui-polar-area-chart-duration) var(--eui-polar-area-chart-ease) both;
+    }
+
+    .eui-polar-area-chart-grid,
+    .eui-polar-area-chart-reference-line {
+        transition: d calc(var(--eui-polar-area-chart-duration) * 0.6) var(--eui-polar-area-chart-ease);
+    }
+}
+
+@keyframes euiPolarAreaChartGrow {
+    from {
+        opacity: 0;
+        transform: scale(0) rotate(-30deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eui-polar-area-chart-animate {
+        .eui-polar-area-chart-wedges {
+            animation: none;
+        }
+
+        .eui-polar-area-chart-grid,
+        .eui-polar-area-chart-reference-line {
+            transition: none;
+        }
+    }
+
+    .eui-polar-area-chart-skeleton-wedge,
+    .eui-polar-area-chart-value {
+        animation: none;
+    }
+
+    .eui-polar-area-chart-wedge,
+    .eui-polar-area-chart-category,
+    .eui-polar-area-chart-legend-item {
+        transition: none;
+    }
+}

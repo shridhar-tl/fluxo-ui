@@ -7,7 +7,7 @@ import { ComponentDemo } from '../../ComponentDemo';
 import { stackStyle } from '../../demo-styles';
 import { donationHearts, formatNumber, reviewRatings, surveyPeople } from './waffle-story-data';
 
-const code = `import { WaffleChart } from 'fluxo-ui';
+const code = `import { WaffleChart } from 'fluxo-ui/charts';
 import { HeartFilledIcon, UserFilledIcon } from 'fluxo-ui/icons';
 
 <WaffleChart

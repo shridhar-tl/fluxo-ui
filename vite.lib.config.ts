@@ -19,6 +19,7 @@ const libEntries: Record<string, string> = {
     'report-builder': resolve(__dirname, 'src/components/report-builder/index.ts'),
     'report-viewer': resolve(__dirname, 'src/components/report-builder/report-viewer-index.ts'),
     chat: resolve(__dirname, 'src/components/chat/index.ts'),
+    charts: resolve(__dirname, 'src/charts/index.ts'),
     pdf: resolve(__dirname, 'src/pdf/index.ts'),
     'pdf-html': resolve(__dirname, 'src/pdf/html/index.ts'),
     draw: resolve(__dirname, 'src/components/canvas-draw/index.ts'),

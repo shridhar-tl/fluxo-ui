@@ -1,0 +1,499 @@
+{
+  "scatterChartProps": {
+    "series": {
+      "type": "Array<ScatterChartSeries>",
+      "description": "Groups of points. Each series has its own color, marker and legend entry. Points whose x or y is missing, non-finite, or not positive on a log axis are skipped."
+    },
+    "height": {
+      "type": "number",
+      "default": "300",
+      "description": "Pixel height of the chart area. The chart is as wide as its container. Legends above or below are rendered outside this height. Minimum 100."
+    },
+    "xScale": {
+      "type": "'linear' | 'log'",
+      "default": "'linear'",
+      "description": "Scale of the horizontal axis. log spaces decades evenly and needs positive x values."
+    },
+    "yScale": {
+      "type": "'linear' | 'log'",
+      "default": "'linear'",
+      "description": "Scale of the vertical axis. log spaces decades evenly and needs positive y values."
+    },
+    "xMin": {
+      "type": "number",
+      "description": "Lowest x value on the axis. Defaults to the smallest x, padded so markers are not cut off and rounded to a clean tick."
+    },
+    "xMax": {
+      "type": "number",
+      "description": "Highest x value on the axis. Defaults to the largest x, padded and rounded to a clean tick."
+    },
+    "yMin": {
+      "type": "number",
+      "description": "Lowest y value on the axis. Defaults to the smallest y, padded and rounded to a clean tick."
+    },
+    "yMax": {
+      "type": "number",
+      "description": "Highest y value on the axis. Defaults to the largest y, padded and rounded to a clean tick."
+    },
+    "xIncludeZero": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Extend the x axis so that it always includes 0. Ignored on a log axis."
+    },
+    "yIncludeZero": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Extend the y axis so that it always includes 0. Ignored on a log axis."
+    },
+    "xTickCount": {
+      "type": "number",
+      "description": "Approximate number of x ticks. Defaults to one tick about every 90 pixels."
+    },
+    "yTickCount": {
+      "type": "number",
+      "description": "Approximate number of y ticks. Defaults to one tick about every 44 pixels."
+    },
+    "showGrid": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draw horizontal grid lines at the y ticks."
+    },
+    "showXGrid": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draw vertical grid lines at the x ticks."
+    },
+    "gridStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Line style of the grid."
+    },
+    "showXAxis": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the x tick labels."
+    },
+    "showYAxis": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the y tick labels."
+    },
+    "showAxisLine": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draw the left and bottom axis lines."
+    },
+    "showZeroLines": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Emphasise x = 0 and y = 0 when they fall inside a linear axis."
+    },
+    "axisFontSize": {
+      "type": "number",
+      "default": "11",
+      "description": "Font size of the tick labels in pixels."
+    },
+    "xAxisLabel": {
+      "type": "string",
+      "description": "Title below the x axis. Also used as the x label in the tooltip and the accessible table."
+    },
+    "yAxisLabel": {
+      "type": "string",
+      "description": "Title beside the y axis. Also used as the y label in the tooltip and the accessible table."
+    },
+    "marker": {
+      "type": "'circle' | 'square' | 'diamond' | 'triangle' | 'cross'",
+      "default": "'circle'",
+      "description": "Marker shape for every series that does not set its own."
+    },
+    "markerSize": {
+      "type": "number",
+      "default": "5",
+      "description": "Marker radius in pixels for points without a size."
+    },
+    "fillOpacity": {
+      "type": "number",
+      "description": "Fill opacity of the markers (0 - 1). Defaults to 0.8, or 0.6 when any point has a size so overlapping bubbles stay readable."
+    },
+    "sizeRange": {
+      "type": "[number, number]",
+      "default": "[4, 28]",
+      "description": "Smallest and largest bubble radius in pixels. Points with a size are scaled into this range."
+    },
+    "sizeScale": {
+      "type": "'area' | 'radius'",
+      "default": "'area'",
+      "description": "How a point size maps to its bubble. area keeps the bubble area proportional to the value; radius scales the radius linearly."
+    },
+    "sizeMin": {
+      "type": "number",
+      "description": "Size value drawn at the smallest radius. Defaults to 0."
+    },
+    "sizeMax": {
+      "type": "number",
+      "description": "Size value drawn at the largest radius. Defaults to the largest size in the data, including hidden series so bubbles keep their size when the legend is toggled. Larger sizes are drawn at the largest radius."
+    },
+    "sizeLabel": {
+      "type": "string",
+      "default": "'Size'",
+      "description": "Name of the size measure, shown in the tooltip, the size legend and the accessible table."
+    },
+    "showSizeLegend": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a legend of reference bubbles when any point has a size."
+    },
+    "showLine": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Connect the points of each series in the order they appear in data."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Style of the connecting lines."
+    },
+    "trendline": {
+      "type": "'none' | 'linear'",
+      "default": "'none'",
+      "description": "Draw a least-squares regression line for each series, labelled with its R² value."
+    },
+    "valueLabels": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a label above each point. Labels that would overlap another label are skipped."
+    },
+    "labelContent": {
+      "type": "'label' | 'x' | 'y' | 'xy' | 'size'",
+      "default": "'label'",
+      "description": "What the point labels show. label uses the point label and falls back to y."
+    },
+    "valueLabelFontSize": {
+      "type": "number",
+      "default": "10",
+      "description": "Font size of the point and trend labels in pixels."
+    },
+    "referenceLines": {
+      "type": "Array<ScatterChartReferenceLine>",
+      "description": "Horizontal lines at y values, such as a target or average."
+    },
+    "referenceBands": {
+      "type": "Array<ScatterChartReferenceBand>",
+      "description": "Shaded horizontal ranges between two y values."
+    },
+    "xReferenceLines": {
+      "type": "Array<ScatterChartReferenceLine>",
+      "description": "Vertical lines at x values."
+    },
+    "xReferenceBands": {
+      "type": "Array<ScatterChartReferenceBand>",
+      "description": "Shaded vertical ranges between two x values."
+    },
+    "showLegend": {
+      "type": "boolean",
+      "description": "Show the series legend. Defaults to true when there is more than one series. Set to false to hide the size legend as well."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "'top'",
+      "description": "Where the legend is placed. Side legends move above the chart on narrow screens."
+    },
+    "legendToggleable": {
+      "type": "boolean",
+      "description": "Let legend items show and hide their series. Defaults to true when there is more than one series."
+    },
+    "hiddenSeries": {
+      "type": "string[]",
+      "description": "Keys of the hidden series. Pass it with onHiddenSeriesChange to control visibility."
+    },
+    "defaultHiddenSeries": {
+      "type": "string[]",
+      "default": "[]",
+      "description": "Keys of the series hidden on the first render when visibility is not controlled."
+    },
+    "onHiddenSeriesChange": {
+      "type": "(hidden: string[]) => void",
+      "description": "Called with the new list of hidden keys when a legend item is toggled."
+    },
+    "highlightOnLegendHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Fade the other series while a legend item is hovered or focused."
+    },
+    "dimOnHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Fade the other series while a point is active."
+    },
+    "showTooltip": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a tooltip for the active point."
+    },
+    "tooltipFollowPointer": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Place the tooltip at the pointer height instead of above the point."
+    },
+    "crosshair": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draw guide lines from the active point to both axes."
+    },
+    "zoomable": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Let users zoom by dragging a box over the chart, with Ctrl or Cmd plus the mouse wheel, or with the plus and minus keys. Drag a thin horizontal or vertical box to zoom one axis."
+    },
+    "viewport": {
+      "type": "ScatterChartViewport | null",
+      "description": "The visible x and y range when zoomable is set. Pass it with onViewportChange to control zooming. null shows everything."
+    },
+    "defaultViewport": {
+      "type": "ScatterChartViewport | null",
+      "default": "null",
+      "description": "Visible range on the first render when zooming is not controlled."
+    },
+    "onViewportChange": {
+      "type": "(viewport: ScatterChartViewport | null) => void",
+      "description": "Called when the visible range changes. Receives null when the zoom is reset."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "Locale used to format numbers."
+    },
+    "formatX": {
+      "type": "(value: number, info?: ScatterChartPointInfo) => string",
+      "description": "Formats x values in tooltips, labels and the accessible table."
+    },
+    "formatY": {
+      "type": "(value: number, info?: ScatterChartPointInfo) => string",
+      "description": "Formats y values in tooltips, labels and the accessible table."
+    },
+    "formatSize": {
+      "type": "(value: number, info?: ScatterChartPointInfo) => string",
+      "description": "Formats size values in tooltips, labels, the size legend and the accessible table."
+    },
+    "formatXTick": {
+      "type": "(value: number) => string",
+      "description": "Formats x axis tick labels. Defaults to compact numbers."
+    },
+    "formatYTick": {
+      "type": "(value: number) => string",
+      "description": "Formats y axis tick labels. Defaults to compact numbers."
+    },
+    "formatLabel": {
+      "type": "(info: ScatterChartPointInfo) => string",
+      "description": "Returns the text of a point label. Takes priority over labelContent."
+    },
+    "renderTooltip": {
+      "type": "(info: ScatterChartPointInfo) => ReactNode",
+      "description": "Replaces the tooltip content."
+    },
+    "onPointClick": {
+      "type": "(info: ScatterChartPointInfo) => void",
+      "description": "Called when a point is clicked or selected with Enter or Space."
+    },
+    "onHover": {
+      "type": "(info: ScatterChartPointInfo | null) => void",
+      "description": "Called when the active point changes, with null when nothing is active."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Show a loading skeleton instead of the chart."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Shown when no series has a point to draw."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Fade the points in and move them smoothly when the data or zoom changes. Movement is skipped above 1500 points. Disabled when the user prefers reduced motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "700",
+      "description": "Animation length in milliseconds."
+    },
+    "initialWidth": {
+      "type": "number",
+      "description": "Width in pixels used before the container is measured. Set it to render the chart during server-side rendering."
+    },
+    "accessibleTableLimit": {
+      "type": "number",
+      "default": "1000",
+      "description": "Maximum number of points in the hidden table read by screen readers."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible name of the chart. Defaults to a summary such as 'Scatter chart with 40 points in 2 series'."
+    }
+  },
+  "scatterChartSeries": {
+    "key": {
+      "type": "string",
+      "description": "Unique id of the series, used by hiddenSeries."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name shown in the legend, tooltip and accessible table."
+    },
+    "data": {
+      "type": "Array<ScatterChartPoint>",
+      "description": "Points of the series."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Theme tone or CSS color. Defaults to the chart palette."
+    },
+    "marker": {
+      "type": "'circle' | 'square' | 'diamond' | 'triangle' | 'cross'",
+      "description": "Marker shape for this series."
+    },
+    "markerSize": {
+      "type": "number",
+      "description": "Marker radius for points without a size."
+    },
+    "fillOpacity": {
+      "type": "number",
+      "description": "Fill opacity of this series (0 - 1)."
+    },
+    "showLine": {
+      "type": "boolean",
+      "description": "Connect the points of this series in the order they appear in data."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "description": "Style of the connecting line."
+    },
+    "trendline": {
+      "type": "'none' | 'linear'",
+      "description": "Regression line for this series."
+    },
+    "valueLabels": {
+      "type": "boolean",
+      "description": "Show point labels for this series."
+    }
+  },
+  "scatterChartPoint": {
+    "key": {
+      "type": "string",
+      "description": "Stable id of the point. Keeps the point animating smoothly when data changes."
+    },
+    "x": {
+      "type": "number | null",
+      "description": "Horizontal value."
+    },
+    "y": {
+      "type": "number | null",
+      "description": "Vertical value."
+    },
+    "size": {
+      "type": "number | null",
+      "description": "Value drawn as the bubble size. Leave it out to draw a regular marker."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of the point, shown as the tooltip title and in labels."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Color of this point only."
+    },
+    "description": {
+      "type": "string",
+      "description": "Extra text shown at the bottom of the tooltip."
+    }
+  },
+  "scatterChartReferenceLine": {
+    "value": {
+      "type": "number",
+      "description": "Value where the line is drawn."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text shown at the end of the line."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "default": "'default'",
+      "description": "Line color."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'dashed'",
+      "description": "Line style."
+    }
+  },
+  "scatterChartReferenceBand": {
+    "from": {
+      "type": "number",
+      "description": "Start of the range."
+    },
+    "to": {
+      "type": "number",
+      "description": "End of the range."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text shown inside the band when it fits."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "default": "'default'",
+      "description": "Band color."
+    }
+  },
+  "scatterChartViewport": {
+    "xMin": {
+      "type": "number",
+      "description": "Lowest visible x value."
+    },
+    "xMax": {
+      "type": "number",
+      "description": "Highest visible x value."
+    },
+    "yMin": {
+      "type": "number",
+      "description": "Lowest visible y value."
+    },
+    "yMax": {
+      "type": "number",
+      "description": "Highest visible y value."
+    }
+  },
+  "scatterChartPointInfo": {
+    "point": {
+      "type": "ScatterChartPoint",
+      "description": "The original point."
+    },
+    "pointIndex": {
+      "type": "number",
+      "description": "Index of the point in series.data."
+    },
+    "series": {
+      "type": "ScatterChartSeries",
+      "description": "The series the point belongs to."
+    },
+    "seriesIndex": {
+      "type": "number",
+      "description": "Index of the series in the series prop."
+    },
+    "x": {
+      "type": "number",
+      "description": "Horizontal value."
+    },
+    "y": {
+      "type": "number",
+      "description": "Vertical value."
+    },
+    "size": {
+      "type": "number | null",
+      "description": "Size value, or null for a regular marker."
+    }
+  }
+}

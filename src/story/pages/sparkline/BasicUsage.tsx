@@ -6,7 +6,7 @@ import { ComponentDemo } from '../../ComponentDemo';
 import { rowLabelStyle, rowStyle, stackStyle } from '../../demo-styles';
 import { profitSeries, revenueSeries, signupSeries } from './sparkline-story-data';
 
-const code = `import { Sparkline } from 'fluxo-ui';
+const code = `import { Sparkline } from 'fluxo-ui/charts';
 
 <Sparkline data={[42, 48, 45, 52, 58, 55, 63, 61, 70, 74, 72, 81]} />
 <Sparkline type="area" color="success" data={signups} />

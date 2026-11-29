@@ -102,6 +102,11 @@
             "import": "./dist/report-viewer.js",
             "require": "./dist/report-viewer.cjs"
         },
+        "./charts": {
+            "types": "./dist/charts/index.d.ts",
+            "import": "./dist/charts.js",
+            "require": "./dist/charts.cjs"
+        },
         "./chat": {
             "types": "./dist/components/chat/index.d.ts",
             "import": "./dist/chat.js",

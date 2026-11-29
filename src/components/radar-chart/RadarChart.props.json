@@ -1,0 +1,391 @@
+{
+  "radarChartProps": {
+    "data": {
+      "type": "Array<RadarChartDatum>",
+      "description": "Axes of the chart, drawn clockwise from startAngle. Each axis has a label and one value per series in values, keyed by series key. Use at least three axes for a readable shape."
+    },
+    "series": {
+      "type": "Array<RadarChartSeries>",
+      "description": "Shapes drawn on the chart. Each series reads its value on every axis from values[series.key]."
+    },
+    "height": {
+      "type": "number",
+      "default": "320",
+      "description": "Pixel height of the chart area. The chart is as wide as its container; the web is sized to fit both, leaving room for the axis labels. Legends above or below are rendered outside this height. Minimum 120."
+    },
+    "shape": {
+      "type": "'polygon' | 'circle'",
+      "default": "'polygon'",
+      "description": "Shape of the grid rings and reference rings: straight-edged polygons or circles."
+    },
+    "curve": {
+      "type": "'linear' | 'smooth'",
+      "default": "'linear'",
+      "description": "linear joins the points of each series with straight lines; smooth draws a closed curve through them."
+    },
+    "startAngle": {
+      "type": "number",
+      "default": "0",
+      "description": "Angle in degrees of the first axis. 0 is 12 o'clock and the other axes follow clockwise."
+    },
+    "scaleMode": {
+      "type": "'shared' | 'per-axis'",
+      "default": "'shared'",
+      "description": "shared uses one value scale for every axis. per-axis scales each axis on its own, from its min (or min, or 0) to its max (or its largest value), so axes with different units can share one chart; ring tick labels are hidden in this mode."
+    },
+    "min": {
+      "type": "number",
+      "description": "Value at the center. Defaults to 0, or the smallest value when it is negative. In per-axis mode it is the default min of every axis."
+    },
+    "max": {
+      "type": "number",
+      "description": "Value at the outer ring in shared mode. Defaults to the largest value rounded up to a clean tick. Larger values are drawn at the outer ring."
+    },
+    "tickCount": {
+      "type": "number",
+      "default": "4",
+      "description": "Approximate number of grid rings (1 – 20). In shared mode the rings sit at clean values, so the exact count can differ."
+    },
+    "missingValues": {
+      "type": "'skip' | 'zero'",
+      "default": "'skip'",
+      "description": "How null, undefined and non-finite values are drawn. skip leaves the axis out of the shape and joins its neighbours; zero draws the point at the center. Tooltips and the screen reader table show No data either way."
+    },
+    "showGrid": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the grid rings."
+    },
+    "gridStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Line style of the grid rings."
+    },
+    "showSpokes": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a line from the center to each axis label."
+    },
+    "showTickLabels": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the value of each grid ring along the first axis. Shared scale only."
+    },
+    "showAxisLabels": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the axis labels around the web."
+    },
+    "axisLabelFontSize": {
+      "type": "number",
+      "default": "12",
+      "description": "Pixel font size of the axis labels."
+    },
+    "axisLabelMaxWidth": {
+      "type": "number",
+      "default": "120",
+      "description": "Maximum pixel width of an axis label. Longer labels are shortened with an ellipsis and shown in full on hover. Labels are shortened further when the chart is too small to fit them."
+    },
+    "tickFontSize": {
+      "type": "number",
+      "default": "10",
+      "description": "Pixel font size of the ring tick labels and reference ring labels."
+    },
+    "fill": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Fills the area inside each series shape."
+    },
+    "fillOpacity": {
+      "type": "number",
+      "default": "0.2",
+      "description": "Opacity (0 – 1) of the series fill."
+    },
+    "lineWidth": {
+      "type": "number",
+      "default": "2",
+      "description": "Pixel width of the series outlines. 0 draws filled shapes without an outline."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'solid'",
+      "description": "Line style of the series outlines."
+    },
+    "markers": {
+      "type": "'always' | 'hover' | 'never'",
+      "default": "'always'",
+      "description": "always shows a marker on every point; hover shows markers only on the hovered or focused axis; never hides them."
+    },
+    "markerShape": {
+      "type": "'circle' | 'square' | 'diamond' | 'triangle' | 'cross' | 'none'",
+      "default": "'circle'",
+      "description": "Marker shape of every series that does not set its own."
+    },
+    "markerSize": {
+      "type": "number",
+      "default": "6",
+      "description": "Pixel size of the markers."
+    },
+    "valueLabels": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the value next to every point."
+    },
+    "valueLabelFontSize": {
+      "type": "number",
+      "default": "11",
+      "description": "Pixel font size of the value labels."
+    },
+    "referenceRings": {
+      "type": "Array<RadarChartReferenceRing>",
+      "default": "[]",
+      "description": "Extra rings marking a target or threshold, such as a goal score."
+    },
+    "showLegend": {
+      "type": "boolean",
+      "default": "true with more than one series",
+      "description": "Shows a legend of the series."
+    },
+    "legendPosition": {
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "default": "'bottom'",
+      "description": "Where the legend is placed. Left and right legends move below the chart on narrow screens."
+    },
+    "legendToggleable": {
+      "type": "boolean",
+      "default": "true with more than one series",
+      "description": "Lets users hide and show series by clicking legend entries."
+    },
+    "hiddenSeries": {
+      "type": "string[]",
+      "description": "Controlled keys of hidden series. Use with onHiddenSeriesChange."
+    },
+    "defaultHiddenSeries": {
+      "type": "string[]",
+      "default": "[]",
+      "description": "Keys of series hidden on first render when the legend is uncontrolled."
+    },
+    "onHiddenSeriesChange": {
+      "type": "(hidden: string[]) => void",
+      "description": "Called with the new hidden keys when a legend entry is toggled."
+    },
+    "highlightOnLegendHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Dims the other series while a legend entry is hovered or focused."
+    },
+    "dimOnHover": {
+      "type": "boolean",
+      "default": "true",
+      "description": "In point tooltip mode, dims the other series while a point is hovered or focused."
+    },
+    "tooltipMode": {
+      "type": "'axis' | 'point' | 'none'",
+      "default": "'axis'",
+      "description": "axis shows every series on the hovered axis; point shows only the point nearest the pointer, and the up and down arrow keys move between series; none turns the tooltip off."
+    },
+    "tooltipFollowPointer": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Places the tooltip at the mouse pointer. Otherwise it is anchored to the outermost active point."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "Locale used to format values and ticks. Set it explicitly so server and browser output match."
+    },
+    "formatValue": {
+      "type": "(value: number, info?: RadarChartPointInfo) => string",
+      "description": "Formats values in tooltips, value labels and the screen reader table."
+    },
+    "formatLabel": {
+      "type": "(value: number, info: RadarChartPointInfo) => string",
+      "description": "Formats the value labels drawn next to points. Defaults to formatValue."
+    },
+    "formatTick": {
+      "type": "(value: number) => string",
+      "description": "Formats the ring tick labels."
+    },
+    "formatAxisLabel": {
+      "type": "(datum: RadarChartDatum, index: number) => string",
+      "description": "Builds the text of each axis label. Defaults to datum.label."
+    },
+    "renderTooltip": {
+      "type": "(info: RadarChartAxisInfo) => ReactNode",
+      "description": "Renders your own tooltip content."
+    },
+    "onPointClick": {
+      "type": "(info: RadarChartPointInfo) => void",
+      "description": "Called when a point is clicked or activated with Enter or Space. In axis mode it fires only when onAxisClick is not set and the axis has a single point."
+    },
+    "onAxisClick": {
+      "type": "(info: RadarChartAxisInfo) => void",
+      "description": "Called when an axis is clicked or activated with Enter or Space."
+    },
+    "onHover": {
+      "type": "(info: RadarChartAxisInfo | null) => void",
+      "description": "Called when the hovered or focused axis or point changes, with null when it is cleared."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a pulsing placeholder and sets aria-busy."
+    },
+    "emptyMessage": {
+      "type": "ReactNode",
+      "default": "'No data to display'",
+      "description": "Shown when there are no axes or no visible series has a value."
+    },
+    "animate": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Grows the shapes out of the center on first render and morphs them when data changes. Animations are skipped when the user prefers reduced motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "700",
+      "description": "Duration of the animations in milliseconds."
+    },
+    "initialWidth": {
+      "type": "number",
+      "description": "Width in pixels to render with before the container can be measured. Set it to render the full chart during server-side rendering; otherwise the server renders a sized placeholder and the chart appears once the browser has measured the container."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": "'Radar chart with N axes and M series'",
+      "description": "Accessible name of the chart. Describe what the data shows."
+    }
+  },
+  "radarChartDatum": {
+    "key": {
+      "type": "string",
+      "description": "Stable id of the axis."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name of the axis shown around the web, in tooltips and in the screen reader table."
+    },
+    "values": {
+      "type": "Record<string, number | null | undefined>",
+      "description": "Value of each series on this axis, keyed by series key."
+    },
+    "min": {
+      "type": "number",
+      "description": "per-axis mode: value at the center for this axis."
+    },
+    "max": {
+      "type": "number",
+      "description": "per-axis mode: value at the outer ring for this axis, such as the top of a rating scale."
+    },
+    "description": {
+      "type": "string",
+      "description": "Extra text shown in the tooltip for this axis."
+    }
+  },
+  "radarChartSeries": {
+    "key": {
+      "type": "string",
+      "description": "Unique key, used to read values and for hiding."
+    },
+    "label": {
+      "type": "string",
+      "description": "Name shown in the legend, tooltip and screen reader table."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "description": "Tone name or any CSS color. Defaults to the next palette color."
+    },
+    "fill": {
+      "type": "boolean",
+      "description": "Overrides fill for this series."
+    },
+    "fillOpacity": {
+      "type": "number",
+      "description": "Overrides fillOpacity for this series."
+    },
+    "lineWidth": {
+      "type": "number",
+      "description": "Overrides lineWidth for this series."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "description": "Overrides lineStyle for this series."
+    },
+    "curve": {
+      "type": "'linear' | 'smooth'",
+      "description": "Overrides curve for this series."
+    },
+    "marker": {
+      "type": "'circle' | 'square' | 'diamond' | 'triangle' | 'cross' | 'none'",
+      "description": "Overrides markerShape for this series."
+    },
+    "markerSize": {
+      "type": "number",
+      "description": "Overrides markerSize for this series."
+    },
+    "valueLabels": {
+      "type": "boolean",
+      "description": "Overrides valueLabels for this series."
+    }
+  },
+  "radarChartReferenceRing": {
+    "value": {
+      "type": "number",
+      "description": "Value where the ring is drawn. In per-axis mode it is a fraction (0 – 1) of each axis's range."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text drawn on the ring."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "default": "'danger'",
+      "description": "Tone name or any CSS color."
+    },
+    "lineStyle": {
+      "type": "'solid' | 'dashed' | 'dotted'",
+      "default": "'dashed'",
+      "description": "Line style of the ring."
+    }
+  },
+  "radarChartPointInfo": {
+    "datum": {
+      "type": "RadarChartDatum",
+      "description": "The axis the point is on."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the axis in data."
+    },
+    "series": {
+      "type": "RadarChartSeries",
+      "description": "The series of the point."
+    },
+    "value": {
+      "type": "number",
+      "description": "Value of the point. NaN when the value is missing."
+    },
+    "ratio": {
+      "type": "number",
+      "description": "Position of the point from the center (0) to the outer ring (1)."
+    }
+  },
+  "radarChartAxisInfo": {
+    "datum": {
+      "type": "RadarChartDatum",
+      "description": "The axis."
+    },
+    "datumIndex": {
+      "type": "number",
+      "description": "Index of the axis in data."
+    },
+    "points": {
+      "type": "RadarChartPointInfo[]",
+      "description": "Points of the visible series that have a value on this axis."
+    },
+    "point": {
+      "type": "RadarChartPointInfo | null",
+      "description": "In point mode, the hovered or focused point; otherwise null."
+    }
+  }
+}

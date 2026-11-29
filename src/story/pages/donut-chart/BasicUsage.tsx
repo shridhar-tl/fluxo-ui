@@ -5,7 +5,7 @@ import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
 import { chartFrameStyle, trafficData } from './donut-chart-story-data';
 
-const code = `import { DonutChart } from 'fluxo-ui';
+const code = `import { DonutChart } from 'fluxo-ui/charts';
 
 const data = [
     { key: 'direct', label: 'Direct', value: 4200 },
