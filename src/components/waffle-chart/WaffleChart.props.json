@@ -1,0 +1,253 @@
+{
+  "waffleChartProps": {
+    "data": {
+      "type": "Array<{ id?: string; label: string; value: number; color?: string; icon?: ComponentType<SVGProps> }>",
+      "description": "Segments drawn in order. Negative, NaN and infinite values count as 0. Duplicate or missing ids get unique ids."
+    },
+    "value": {
+      "type": "number",
+      "description": "Single-value mode: draws one segment against max when data is not set."
+    },
+    "max": {
+      "type": "number",
+      "default": "100",
+      "description": "Denominator for single-value mode."
+    },
+    "label": {
+      "type": "string",
+      "default": "'Value'",
+      "description": "Segment label in single-value mode."
+    },
+    "color": {
+      "type": "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | string",
+      "default": "'primary'",
+      "description": "Segment color in single-value mode: a tone or any CSS color."
+    },
+    "total": {
+      "type": "number",
+      "description": "Denominator for data. Space not covered by the data is drawn as empty cells. A total below the data sum uses the sum."
+    },
+    "rows": {
+      "type": "number",
+      "default": "10",
+      "description": "Grid rows. In unit mode this is the minimum row count; rows grow to fit."
+    },
+    "columns": {
+      "type": "number",
+      "default": "10",
+      "description": "Grid columns."
+    },
+    "unitValue": {
+      "type": "number",
+      "description": "Unit mode: each cell represents this amount and the grid grows to fit the data. Scaled up automatically when the data would exceed maxCells."
+    },
+    "unitLabel": {
+      "type": "string",
+      "description": "Unit name shown after values, e.g. 'people'."
+    },
+    "showUnitCaption": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show an 'Each cell = …' caption in unit mode."
+    },
+    "maxCells": {
+      "type": "number",
+      "default": "2500",
+      "description": "Upper limit on rendered cells."
+    },
+    "partialCells": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Unit mode: draw the remainder of each segment as a partly filled cell."
+    },
+    "keepSmallSegments": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Give every non-zero segment at least one cell."
+    },
+    "cellSize": {
+      "type": "number",
+      "default": "20",
+      "description": "Cell size in pixels (scales with width when width is set)."
+    },
+    "cellGap": {
+      "type": "number",
+      "default": "3",
+      "description": "Gap between cells in pixels."
+    },
+    "cellRadius": {
+      "type": "number",
+      "description": "Corner radius for square and rounded cells. Defaults to 22% of cellSize for rounded, 0 for square."
+    },
+    "strokeWidth": {
+      "type": "number",
+      "default": "1.5",
+      "description": "Stroke width of outline and soft cells, in pixels at the base cell size."
+    },
+    "width": {
+      "type": "number | string",
+      "description": "Grid width, e.g. 240 or '100%'. The grid scales to fit while keeping its aspect ratio."
+    },
+    "shape": {
+      "type": "'square' | 'rounded' | 'circle' | 'diamond' | 'icon'",
+      "default": "'rounded'",
+      "description": "Cell shape. 'icon' draws the segment icon or the icon prop."
+    },
+    "icon": {
+      "type": "ComponentType<SVGProps<SVGSVGElement>>",
+      "description": "Icon for icon cells when a segment has no icon of its own."
+    },
+    "variant": {
+      "type": "'solid' | 'soft' | 'outline'",
+      "default": "'solid'",
+      "description": "Fill style of segment cells."
+    },
+    "emptyVariant": {
+      "type": "'solid' | 'soft' | 'outline'",
+      "default": "'outline' when variant is outline, otherwise 'solid'",
+      "description": "Fill style of empty cells."
+    },
+    "colors": {
+      "type": "string[]",
+      "description": "Palette used for segments without a color."
+    },
+    "emptyColor": {
+      "type": "string",
+      "description": "Color of empty cells."
+    },
+    "showEmpty": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Draw empty cells."
+    },
+    "emptyLabel": {
+      "type": "string",
+      "default": "'Remaining'",
+      "description": "Label for empty cells in the legend, tooltip and summary."
+    },
+    "fillDirection": {
+      "type": "'row' | 'column'",
+      "default": "'row'",
+      "description": "Fill cells row by row or column by column."
+    },
+    "startCorner": {
+      "type": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "default": "'top-left'",
+      "description": "Corner the first cell starts from."
+    },
+    "pattern": {
+      "type": "'linear' | 'snake'",
+      "default": "'linear'",
+      "description": "'snake' reverses every other line so segments stay contiguous."
+    },
+    "legend": {
+      "type": "'top' | 'bottom' | 'left' | 'right' | 'none'",
+      "default": "'bottom', or 'none' in single-value mode",
+      "description": "Legend position."
+    },
+    "legendValue": {
+      "type": "'percent' | 'value' | 'cells' | 'value-percent' | 'none'",
+      "default": "'percent'",
+      "description": "Figure shown beside each legend label."
+    },
+    "showEmptyInLegend": {
+      "type": "boolean",
+      "default": "true when total or single-value mode is used",
+      "description": "List the empty remainder in the legend."
+    },
+    "toggleable": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Legend items become buttons that hide and show segments."
+    },
+    "hiddenIds": {
+      "type": "string[]",
+      "description": "Controlled hidden segment ids."
+    },
+    "defaultHiddenIds": {
+      "type": "string[]",
+      "description": "Initially hidden segment ids (uncontrolled)."
+    },
+    "onHiddenChange": {
+      "type": "(hiddenIds: string[]) => void",
+      "description": "Called when a legend toggle changes the hidden segments."
+    },
+    "title": {
+      "type": "ReactNode",
+      "description": "Chart title. The chart is exposed as a figure labelled by it."
+    },
+    "headline": {
+      "type": "ReactNode",
+      "description": "Large figure under the title."
+    },
+    "caption": {
+      "type": "ReactNode",
+      "description": "Note under the chart."
+    },
+    "animation": {
+      "type": "'none' | 'fade' | 'cascade' | 'scale'",
+      "default": "'cascade'",
+      "description": "Entry animation. Replays when the cell allocation changes. Disabled for reduced motion."
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": "700",
+      "description": "Animation length in milliseconds."
+    },
+    "interactive": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Hover, focus and keyboard inspection of segments."
+    },
+    "tooltip": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a tooltip for the active segment."
+    },
+    "activeId": {
+      "type": "string | null",
+      "description": "Controlled highlighted segment id. Use '__empty' for the empty cells."
+    },
+    "onSegmentHover": {
+      "type": "(segment: WaffleSegmentInfo | null) => void",
+      "description": "Called when the active segment changes."
+    },
+    "onSegmentClick": {
+      "type": "(segment: WaffleSegmentInfo) => void",
+      "description": "Called on click, Enter or Space on the active segment."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "Value formatter for legend, tooltip and summary. Numbers are formatted with locale when omitted."
+    },
+    "locale": {
+      "type": "string",
+      "default": "'en-US'",
+      "description": "BCP 47 locale for the default number format. Set it explicitly so server and client render the same text."
+    },
+    "formatPercent": {
+      "type": "(percent: number) => string",
+      "description": "Percent formatter; receives 0–100."
+    },
+    "renderTooltip": {
+      "type": "(segment: { id, index, label, value, percent, cells, color, isEmpty, hidden }) => ReactNode",
+      "description": "Custom tooltip content."
+    },
+    "renderCell": {
+      "type": "(cell: { x, y, size, index, row, column, fill, isTrack, segment }) => ReactNode",
+      "description": "Custom SVG for each cell, drawn inside the cell box. Use currentColor to pick up the segment color. Partly filled cells call it twice: once for the empty track (isTrack) and once for the clipped fill."
+    },
+    "ariaLabel": {
+      "type": "string",
+      "description": "Accessible label for the grid; a summary of every segment is generated when omitted."
+    },
+    "valueLabel": {
+      "type": "string",
+      "description": "Name of the measure used in the generated summary, e.g. 'Budget'."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class."
+    }
+  }
+}

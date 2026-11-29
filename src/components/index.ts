@@ -173,6 +173,7 @@ export * from './badge';
 export * from './chip';
 export * from './alert';
 export * from './sparkline';
+export * from './waffle-chart';
 export * from './treemap';
 export * from './heatmap';
 export * from './date-picker';

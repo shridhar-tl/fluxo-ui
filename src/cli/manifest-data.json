@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-29T08:59:53.917Z",
+  "generatedAt": "2026-11-29T09:09:49.192Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -4225,6 +4225,46 @@
         "external": [
           "classnames",
           "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "waffle-chart",
+      "name": "WaffleChart",
+      "kind": "directory",
+      "sourcePath": "components/waffle-chart",
+      "entryFile": "components/waffle-chart/index.ts",
+      "files": [
+        "WaffleCell.tsx",
+        "WaffleChart.tsx",
+        "WaffleGrid.tsx",
+        "WaffleLegend.tsx",
+        "WaffleTooltip.tsx",
+        "index.ts",
+        "use-waffle-interaction.ts",
+        "waffle-chart.scss",
+        "waffle-layout.ts",
+        "waffle-text.ts",
+        "waffle-types.ts"
+      ],
+      "category": "Charts & Gauges",
+      "label": "Waffle Chart",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect"
+        ],
+        "utils": [
+          "color-tone"
+        ],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react",
+          "react-dom"
         ],
         "optionalPeers": []
       }

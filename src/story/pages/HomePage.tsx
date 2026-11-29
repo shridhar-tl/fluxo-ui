@@ -181,6 +181,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/alert': () => import('./alert/BasicUsage'),
     '/components/sparkline': () => import('./sparkline/BasicUsage'),
     '/components/treemap': () => import('./treemap/BasicUsage'),
+    '/components/waffle-chart': () => import('./waffle-chart/BasicUsage'),
     '/components/heatmap': () => import('./heatmap/BasicUsage'),
     '/components/date-picker': () => import('./date-picker/BasicUsage'),
     '/components/app-shell': () => import('./app-shell/BasicUsage'),
@@ -503,6 +504,12 @@ const chartGaugeComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Treemap',
         description: 'Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends',
         path: '/components/treemap',
+        badge: 'New',
+    },
+    {
+        title: 'Waffle Chart',
+        description: 'Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend',
+        path: '/components/waffle-chart',
         badge: 'New',
     },
     {

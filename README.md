@@ -238,6 +238,7 @@ function Counter() {
 | Activity Gauge    | Concentric multi-series ring chart                                                              |
 | Sparkline         | Mini inline trend charts for KPI cards and table cells — line, area, bar, win/loss, bullet, pie |
 | Treemap           | Hierarchical data as nested tiles sized by value, with drill-down, color scales and legends     |
+| Waffle Chart      | Part-to-whole grid chart with cell shapes, icon pictograms, unit mode and a toggleable legend   |
 | Heatmap           | Matrix and calendar heatmaps with color scales, legends, summaries and selection                |
 
 ### Codes

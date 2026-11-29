@@ -135,6 +135,7 @@ const navSections: NavSection[] = [
             { label: 'Activity Gauge', path: '/components/activity-gauge' },
             { label: 'Sparkline', path: '/components/sparkline' },
             { label: 'Treemap', path: '/components/treemap' },
+            { label: 'Waffle Chart', path: '/components/waffle-chart' },
             { label: 'Heatmap', path: '/components/heatmap' },
         ],
     },
