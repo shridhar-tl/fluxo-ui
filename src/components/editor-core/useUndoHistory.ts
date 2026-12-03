@@ -18,6 +18,7 @@ export interface UseUndoHistoryResult {
     canUndo: boolean;
     canRedo: boolean;
     reset: (entry: HistoryEntry) => void;
+    syncExternalValue: (value: string) => void;
 }
 
 export function useUndoHistory(initial: HistoryEntry, options: UseUndoHistoryOptions = {}): UseUndoHistoryResult {
@@ -93,6 +94,15 @@ export function useUndoHistory(initial: HistoryEntry, options: UseUndoHistoryOpt
         forceRender((n) => n + 1);
     }, []);
 
+    const syncExternalValue = useCallback(
+        (value: string) => {
+            if (pendingRef.current?.value === value) return;
+            if (stackRef.current[indexRef.current]?.value === value) return;
+            reset({ value, selection: { start: value.length, end: value.length } });
+        },
+        [reset],
+    );
+
     return {
         record,
         undo,
@@ -100,5 +110,6 @@ export function useUndoHistory(initial: HistoryEntry, options: UseUndoHistoryOpt
         canUndo: indexRef.current > 0,
         canRedo: indexRef.current < stackRef.current.length - 1,
         reset,
+        syncExternalValue,
     };
 }

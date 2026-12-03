@@ -5,6 +5,9 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './bar-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
+import type { ChartAxisLabelItem, ChartAxisLabelRenderer } from '../chart-axis-labels/chart-axis-labels-types';
+import { axisImageStride, defaultAxisImageSize, fitAxisImageSize, resolveAxisImage } from '../chart-axis-labels/chart-axis-labels-utils';
+import { ChartAxisLabels } from '../chart-axis-labels/ChartAxisLabels';
 import { cssColor, seriesPalette } from './bar-chart-colors';
 import { buildBarChartLayout, defaultAxisFontSize, defaultValueFontSize, isLineSeries, resolveChartHeight, usesSecondaryAxis, type BarChartLayout, type VisibleSeries } from './bar-chart-layout';
 import { isNavigationKey, nextBarIndex, nextCategoryIndex, type BarNavigationKey } from './bar-chart-navigation';
@@ -13,6 +16,8 @@ import { createNumberFormatter, sanitizeValue } from './bar-chart-scale';
 import type {
     BarChartBarInfo,
     BarChartCategoryInfo,
+    BarChartCategoryReferenceBand,
+    BarChartCategoryReferenceLine,
     BarChartColor,
     BarChartDatum,
     BarChartProps,
@@ -21,6 +26,7 @@ import type {
 } from './bar-chart-types';
 import { BarChartAxis } from './BarChartAxis';
 import { BarChartBars } from './BarChartBars';
+import { BarChartCategoryReferenceLines } from './BarChartCategoryReferences';
 import { BarChartDataTable } from './BarChartDataTable';
 import { BarChartDefs } from './BarChartDefs';
 import { BarChartLegend, type BarChartLegendItem } from './BarChartLegend';
@@ -34,6 +40,10 @@ import { useBarChartSize } from './use-bar-chart-size';
 
 const noReferenceLines: BarChartReferenceLine[] = [];
 const noReferenceBands: BarChartReferenceBand[] = [];
+const noCategoryReferenceLines: BarChartCategoryReferenceLine[] = [];
+const noCategoryReferenceBands: BarChartCategoryReferenceBand[] = [];
+const customLabelTextRow = (font: number) => font + 8;
+const customLabelMinWidth = 40;
 const noHidden: string[] = [];
 const missingText = 'No data';
 const barKeyboardHint = 'Use the arrow keys to move between bars, Home and End to jump to the first or last bar.';
@@ -97,6 +107,11 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             reverseCategories = false,
             categoryLabelWidth = 120,
             categoryLabelRotation = 'auto',
+            categoryLabelSize,
+            categoryImageSize = defaultAxisImageSize,
+            categoryImageShape = 'circle',
+            showCategoryImageLabel = false,
+            renderCategoryLabel,
             valueAxisLabel,
             categoryAxisLabel,
             secondaryAxisLabel,
@@ -105,6 +120,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             secondaryMin,
             secondaryMax,
             tickCount,
+            integerTicks = false,
             showGrid = true,
             showCategoryGrid = false,
             gridStyle = 'solid',
@@ -122,6 +138,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             stackLabels = 'total',
             showLegend,
             legendPosition = 'top',
+            legendAlign,
             legendToggleable,
             hiddenSeries,
             defaultHiddenSeries = noHidden,
@@ -130,6 +147,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             dimOnHover = true,
             referenceLines = noReferenceLines,
             referenceBands = noReferenceBands,
+            categoryReferenceLines = noCategoryReferenceLines,
+            categoryReferenceBands = noCategoryReferenceBands,
             tooltipMode = 'category',
             tooltipSort = 'none',
             tooltipShowTotal,
@@ -215,6 +234,22 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             [getBarColor, negativeColor, colorBy],
         );
 
+        const categoryImages = useMemo(() => data.map((datum) => resolveAxisImage(datum.image, datum.label, categoryImageShape)), [data, categoryImageShape]);
+        const hasCategoryImages = categoryImages.some((image) => image !== null);
+        const customCategoryLabels = showCategoryAxis && (hasCategoryImages || Boolean(renderCategoryLabel));
+        const requestedImageSize = Math.max(12, categoryImageSize);
+        const imageTextRow = hasCategoryImages && showCategoryImageLabel ? customLabelTextRow(axisFontSize) : 0;
+        const customCategorySize = !customCategoryLabels
+            ? null
+            : (categoryLabelSize ??
+              (vertical
+                  ? hasCategoryImages
+                      ? requestedImageSize + 10 + imageTextRow
+                      : customLabelMinWidth
+                  : hasCategoryImages && !showCategoryImageLabel
+                    ? requestedImageSize + 14
+                    : categoryLabelWidth));
+
         const chartHeight = resolveChartHeight({
             orientation,
             height: height === 'fill' ? plotHeight : height,
@@ -250,6 +285,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                           reverseCategories,
                           categoryLabelWidth,
                           categoryLabelRotation,
+                          customCategorySize,
                           valueAxisLabel,
                           categoryAxisLabel,
                           secondaryAxisLabel,
@@ -258,6 +294,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                           secondaryMin,
                           secondaryMax,
                           tickCount,
+                          integerTicks,
                           showValueAxis,
                           showCategoryAxis,
                           axisFontSize,
@@ -267,6 +304,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                           stackLabels,
                           referenceLines,
                           referenceBands,
+                          categoryReferenceLines,
+                          categoryReferenceBands,
                           formatValue: format,
                           formatLabel,
                           formatTick: tickFormat,
@@ -294,6 +333,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                 reverseCategories,
                 categoryLabelWidth,
                 categoryLabelRotation,
+                customCategorySize,
                 valueAxisLabel,
                 categoryAxisLabel,
                 secondaryAxisLabel,
@@ -302,6 +342,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                 secondaryMin,
                 secondaryMax,
                 tickCount,
+                integerTicks,
                 showValueAxis,
                 showCategoryAxis,
                 axisFontSize,
@@ -311,6 +352,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                 stackLabels,
                 referenceLines,
                 referenceBands,
+                categoryReferenceLines,
+                categoryReferenceBands,
                 format,
                 formatLabel,
                 tickFormat,
@@ -324,6 +367,67 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         const activeBar = target?.barIndex ?? null;
         const activeCategory = target && byCategory ? target.categoryIndex : null;
         const multiSeries = series.length > 1;
+
+        const axisImageSize = useMemo(() => {
+            const slot = layout?.categories[0]?.slot;
+            if (!layout || !slot) return requestedImageSize;
+            const along = layout.categoryBandSize;
+            const across = vertical ? slot.height - imageTextRow : slot.width - (showCategoryImageLabel ? customLabelMinWidth : 0);
+            return fitAxisImageSize(requestedImageSize, along, across);
+        }, [layout, vertical, requestedImageSize, imageTextRow, showCategoryImageLabel]);
+
+        const axisLabelItems = useMemo<ChartAxisLabelItem[]>(() => {
+            if (!layout?.customCategoryLabels) return [];
+            const stride = hasCategoryImages ? axisImageStride(axisImageSize, layout.categoryBandSize) : 1;
+            const items: ChartAxisLabelItem[] = [];
+            layout.categories.forEach((category, index) => {
+                const slot = category.slot;
+                const order = reverseCategories ? layout.categories.length - 1 - index : index;
+                if (!slot || order % stride !== 0) return;
+                items.push({
+                    key: category.id,
+                    index,
+                    left: slot.x,
+                    top: slot.y,
+                    width: slot.width,
+                    height: slot.height,
+                    side: vertical ? 'bottom' : 'left',
+                    text: category.full,
+                    image: categoryImages[index] ?? null,
+                    active: activeCategory === index,
+                });
+            });
+            return items;
+        }, [layout, hasCategoryImages, axisImageSize, reverseCategories, vertical, categoryImages, activeCategory]);
+
+        const renderAxisLabel = useMemo<ChartAxisLabelRenderer | undefined>(
+            () =>
+                renderCategoryLabel
+                    ? (item, renderDefault) =>
+                          renderCategoryLabel({
+                              datum: data[item.index],
+                              index: item.index,
+                              label: item.text,
+                              image: item.image,
+                              imageSize: axisImageSize,
+                              width: item.width,
+                              height: item.height,
+                              orientation,
+                              active: item.active,
+                              renderDefault,
+                          })
+                    : undefined,
+            [renderCategoryLabel, data, axisImageSize, orientation],
+        );
+
+        const axisLabelStyle = useMemo(
+            () =>
+                ({
+                    '--eui-chart-axis-label-font': `${axisFontSize}px`,
+                    ...(axisColor ? { '--eui-chart-axis-label-color': cssColor(axisColor) } : {}),
+                }) as React.CSSProperties,
+            [axisFontSize, axisColor],
+        );
 
         const onHoverRef = useRef(onHover);
         onHoverRef.current = onHover;
@@ -376,6 +480,22 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                 else if (onBarClick && info.bars.length === 1) onBarClick(info.bars[0]);
             },
             [categoryInfo, onBarClick, onCategoryClick, setActive],
+        );
+
+        const hoverAxisLabel = useCallback((item: ChartAxisLabelItem) => setActive(item.index), [setActive]);
+        const clearActive = useCallback(() => setActive(null), [setActive]);
+        const clickAxisLabel = useCallback(
+            (item: ChartAxisLabelItem) => {
+                if (byCategory) {
+                    selectCategory(item.index);
+                    return;
+                }
+                const info = categoryInfo(item.index);
+                if (!info) return;
+                if (onCategoryClick) onCategoryClick(info);
+                else if (onBarClick && info.bars.length === 1) onBarClick(info.bars[0]);
+            },
+            [byCategory, selectCategory, categoryInfo, onCategoryClick, onBarClick],
         );
 
         const toggleSeries = useCallback(
@@ -524,6 +644,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                     >
                         <BarChartDefs id={defsId} clipId={clipId} plot={layout.plot} gradient={barFill === 'gradient'} patterns={hasPatterns} />
                         <BarChartReferenceBands bands={layout.bands} plot={layout.plot} vertical={vertical} />
+                        <BarChartReferenceBands bands={layout.categoryBands} plot={layout.plot} vertical={!vertical} />
                         <BarChartAxis
                             layout={layout}
                             vertical={vertical}
@@ -583,9 +704,23 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                             clipId={clipId}
                         />
                         <BarChartReferenceLines references={layout.references} plot={layout.plot} vertical={vertical} />
+                        <BarChartCategoryReferenceLines references={layout.categoryReferences} plot={layout.plot} vertical={vertical} />
                         <BarChartValues labels={layout.labels} vertical={vertical} highlightSeries={highlightSeries} />
                         {!byCategory && <BarChartHits bars={layout.bars} onHoverBar={setActive} onSelectBar={selectBar} />}
                     </svg>
+                )}
+                {layout && axisLabelItems.length > 0 && (
+                    <ChartAxisLabels
+                        className="eui-bar-chart-axis-labels"
+                        style={axisLabelStyle}
+                        items={axisLabelItems}
+                        imageSize={axisImageSize}
+                        showImageText={showCategoryImageLabel}
+                        render={renderAxisLabel}
+                        onItemHover={byCategory ? hoverAxisLabel : undefined}
+                        onItemLeave={byCategory ? clearActive : undefined}
+                        onItemClick={onCategoryClick || onBarClick ? clickAxisLabel : undefined}
+                    />
                 )}
             </div>
         );
@@ -600,6 +735,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                     'eui-bar-chart',
                     `eui-bar-chart-${orientation}`,
                     `eui-bar-chart-legend-${legendPosition}`,
+                    legendAlign && `eui-bar-chart-legend-align-${legendAlign}`,
                     {
                         'eui-bar-chart-animate': animate,
                         'eui-bar-chart-fill': fillHeight,

@@ -10,6 +10,7 @@ import AreaCharts from './AreaCharts';
 import AxesAndScales from './AxesAndScales';
 import BasicUsage from './BasicUsage';
 import CurvesAndStyles from './CurvesAndStyles';
+import CustomXLabels from './CustomXLabels';
 import EdgeCases from './EdgeCases';
 import Formatting from './Formatting';
 import Interactive from './Interactive';
@@ -21,7 +22,7 @@ import StateAndControl from './StateAndControl';
 import TimeSeries from './TimeSeries';
 import ZonesAndThresholds from './ZonesAndThresholds';
 
-const { lineChartProps, lineChartSeries, lineChartPointInfo, lineChartIndexInfo } = lineChartPropsJson;
+const { lineChartProps, lineChartSeries, lineChartPointInfo, lineChartIndexInfo, lineChartXLabelContext } = lineChartPropsJson;
 
 const sectionNavItems: SectionNavItem[] = [
     { id: 'basic-usage', title: 'Basic Usage', description: 'A single line' },
@@ -33,6 +34,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'axes', title: 'Axes & Scales', description: 'Log scale, ticks, sizing' },
     { id: 'zones', title: 'Zones & Thresholds', description: 'Color by value' },
     { id: 'labels', title: 'Labels & Annotations', description: 'Values and end labels' },
+    { id: 'custom-x-labels', title: 'Custom X Labels', description: 'Images and any content' },
     { id: 'missing', title: 'Missing Data', description: 'Gaps and nulls' },
     { id: 'interactive', title: 'Interactive', description: 'Click and keyboard' },
     { id: 'state-control', title: 'State & Control', description: 'Loading, legend, zoom' },
@@ -52,6 +54,7 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
     { id: 'axes', title: 'Logarithmic Scale, Axis Control & Sizing', content: <AxesAndScales /> },
     { id: 'zones', title: 'Zones, Thresholds & Point Colors', content: <ZonesAndThresholds /> },
     { id: 'labels', title: 'Value Labels, End Labels & Annotations', content: <LabelsAndAnnotations /> },
+    { id: 'custom-x-labels', title: 'Images & Custom X Axis Labels', content: <CustomXLabels /> },
     { id: 'missing', title: 'Missing Data', content: <MissingData /> },
     { id: 'interactive', title: 'Click, Keyboard & Screen Readers', content: <Interactive /> },
     { id: 'state-control', title: 'Loading, Controlled Legend & Controlled Zoom', content: <StateAndControl /> },
@@ -60,7 +63,7 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
 ];
 
 const importCode = `import { LineChart } from 'fluxo-ui/charts';
-import type { LineChartProps, LineChartSeries, LineChartDatum, LineChartPointInfo, LineChartIndexInfo, LineChartXRange } from 'fluxo-ui/charts';`;
+import type { LineChartProps, LineChartSeries, LineChartDatum, LineChartPointInfo, LineChartIndexInfo, LineChartXRange, LineChartXLabelContext } from 'fluxo-ui/charts';`;
 
 const LineChartPage: React.FC = () => (
     <PageLayout sectionNavItems={sectionNavItems}>
@@ -109,6 +112,10 @@ const LineChartPage: React.FC = () => (
                 LineChartIndexInfo
             </h3>
             <PropsTable props={lineChartIndexInfo} />
+            <h3 className="text-xl font-semibold mt-8 mb-4" style={headingStyle}>
+                LineChartXLabelContext
+            </h3>
+            <PropsTable props={lineChartXLabelContext} />
         </section>
     </PageLayout>
 );

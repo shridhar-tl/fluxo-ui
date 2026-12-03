@@ -86,7 +86,7 @@ const BarChartAxisBase: React.FC<BarChartAxisProps> = ({ layout, vertical, showG
                 ) : null,
             )}
             {categories.map((category) => {
-                if (!category.visible) return null;
+                if (!category.visible || layout.customCategoryLabels) return null;
                 const title = category.text !== category.full ? <title>{category.full}</title> : null;
                 const flat = !vertical || categoryRotation === 0;
                 return (

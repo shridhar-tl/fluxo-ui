@@ -18,3 +18,4 @@ export type {
     TableCell as MarkdownTableCell,
 } from './parser';
 export { parseMarkdown } from './parser';
+export type { MarkdownShortcode, MarkdownShortcodeRenderer } from './renderer';

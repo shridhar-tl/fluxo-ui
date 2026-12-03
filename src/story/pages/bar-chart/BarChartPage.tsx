@@ -9,7 +9,9 @@ import type { SectionNavItem } from '../../SectionNav';
 import Annotations from './Annotations';
 import BarStyling from './BarStyling';
 import BasicUsage from './BasicUsage';
+import CategoryReferences from './CategoryReferences';
 import ComboCharts from './ComboCharts';
+import CustomAxisLabels from './CustomAxisLabels';
 import EdgeCases from './EdgeCases';
 import Formatting from './Formatting';
 import GroupedStacked from './GroupedStacked';
@@ -22,7 +24,7 @@ import SizingAndExport from './SizingAndExport';
 import StackGroups from './StackGroups';
 import StateAndControl from './StateAndControl';
 
-const { barChartProps, barChartBarInfo, barChartCategoryInfo } = barChartPropsJson;
+const { barChartProps, barChartBarInfo, barChartCategoryInfo, barChartCategoryLabelContext } = barChartPropsJson;
 
 const sectionNavItems: SectionNavItem[] = [
     { id: 'basic-usage', title: 'Basic Usage', description: 'Vertical bars' },
@@ -34,6 +36,8 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'combo', title: 'Combo Charts', description: 'Lines and dual axes' },
     { id: 'bar-styling', title: 'Bar Styling', description: 'Shapes, fills, patterns' },
     { id: 'annotations', title: 'Annotations', description: 'Bands and label positions' },
+    { id: 'category-markers', title: 'Category Markers', description: 'Histogram median and range' },
+    { id: 'custom-axis-labels', title: 'Custom Axis Labels', description: 'Images and any content' },
     { id: 'labels-axes', title: 'Labels & Axes', description: 'Rotation, titles, tooltips' },
     { id: 'formatting', title: 'Formatting', description: 'Labels and tooltips' },
     { id: 'interactive', title: 'Interactive', description: 'Click and keyboard' },
@@ -54,6 +58,8 @@ const sections: { id: string; title: string; content: React.ReactNode }[] = [
     { id: 'combo', title: 'Combo Charts & Secondary Axis', content: <ComboCharts /> },
     { id: 'bar-styling', title: 'Bar Styling', content: <BarStyling /> },
     { id: 'annotations', title: 'Reference Bands, Label Positions & Minimal Charts', content: <Annotations /> },
+    { id: 'category-markers', title: 'Category Reference Lines & Bands', content: <CategoryReferences /> },
+    { id: 'custom-axis-labels', title: 'Images & Custom Category Labels', content: <CustomAxisLabels /> },
     { id: 'labels-axes', title: 'Crowded Labels, Axis Titles & Tooltip Modes', content: <LabelsAndAxes /> },
     { id: 'formatting', title: 'Formatting & Tooltips', content: <Formatting /> },
     { id: 'interactive', title: 'Click, Keyboard & Screen Readers', content: <Interactive /> },
@@ -72,7 +78,7 @@ const BarChartPage: React.FC = () => (
                 Responsive vertical and horizontal bar charts with grouped, stacked, 100% stacked and grouped stacks, combo line series on a secondary
                 axis, negative values, reference lines and bands, gradient and pattern fills, background tracks, pill-shaped bars, value labels in four
                 positions, axis titles, auto-rotating labels, a toggleable legend in four positions, category and bar tooltips, a loading skeleton and
-                full keyboard and screen reader support. No chart library required.
+                full keyboard and screen reader support. Category labels can be images or any React content, and category-axis markers annotate histograms. No chart library required.
             </p>
         </div>
 
@@ -89,7 +95,7 @@ const BarChartPage: React.FC = () => (
             <h2 className="text-2xl font-semibold mb-4" style={headingStyle}>
                 Import
             </h2>
-            <CodeBlock code={'import { BarChart } from \'fluxo-ui\';\nimport type { BarChartProps, BarChartBarInfo, BarChartCategoryInfo, BarChartSeries, BarChartDatum } from \'fluxo-ui\';'} />
+            <CodeBlock code={'import { BarChart } from \'fluxo-ui\';\nimport type { BarChartProps, BarChartBarInfo, BarChartCategoryInfo, BarChartSeries, BarChartDatum, BarChartCategoryLabelContext } from \'fluxo-ui\';'} />
         </section>
 
         <section id="props" className="scroll-mt-8">
@@ -105,6 +111,10 @@ const BarChartPage: React.FC = () => (
                 BarChartCategoryInfo
             </h3>
             <PropsTable props={barChartCategoryInfo} />
+            <h3 className="text-xl font-semibold mt-8 mb-4" style={headingStyle}>
+                BarChartCategoryLabelContext
+            </h3>
+            <PropsTable props={barChartCategoryLabelContext} />
         </section>
     </PageLayout>
 );

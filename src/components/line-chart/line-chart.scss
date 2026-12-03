@@ -540,6 +540,21 @@
     justify-content: center;
 }
 
+.eui-line-chart-legend-top.eui-line-chart-legend-align-start .eui-line-chart-legend,
+.eui-line-chart-legend-bottom.eui-line-chart-legend-align-start .eui-line-chart-legend {
+    justify-content: flex-start;
+}
+
+.eui-line-chart-legend-top.eui-line-chart-legend-align-center .eui-line-chart-legend,
+.eui-line-chart-legend-bottom.eui-line-chart-legend-align-center .eui-line-chart-legend {
+    justify-content: center;
+}
+
+.eui-line-chart-legend-top.eui-line-chart-legend-align-end .eui-line-chart-legend,
+.eui-line-chart-legend-bottom.eui-line-chart-legend-align-end .eui-line-chart-legend {
+    justify-content: flex-end;
+}
+
 .eui-line-chart-body {
     display: flex;
     flex-direction: column;

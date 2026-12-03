@@ -6,6 +6,7 @@ export type InlineNode =
     | { type: 'code'; value: string }
     | { type: 'link'; href: string; title?: string; children: InlineNode[] }
     | { type: 'image'; src: string; alt: string; title?: string }
+    | { type: 'shortcode'; name: string; value: string; raw: string }
     | { type: 'break' };
 
 export type BlockNode =
@@ -49,6 +50,7 @@ const UL_RE = /^(\s*)([-*+])\s+(.*)$/;
 const BLOCKQUOTE_RE = /^ {0,3}>\s?(.*)$/;
 const TASK_RE = /^\[([ xX])\]\s+(.*)$/;
 const TABLE_SEP_RE = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/;
+const SHORTCODE_RE = /^\{([a-zA-Z][\w-]*):([^\s{}]+)\}/;
 
 function isBlank(line: string): boolean {
     return /^\s*$/.test(line);
@@ -387,6 +389,16 @@ export function parseInline(src: string): InlineNode[] {
                 flush();
                 nodes.push({ type: 'code', value: codeText });
                 i = endIdx + runLen;
+                continue;
+            }
+        }
+
+        if (ch === '{') {
+            const match = src.slice(i).match(SHORTCODE_RE);
+            if (match) {
+                flush();
+                nodes.push({ type: 'shortcode', name: match[1], value: match[2], raw: match[0] });
+                i += match[0].length;
                 continue;
             }
         }

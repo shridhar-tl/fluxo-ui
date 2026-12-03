@@ -15,12 +15,28 @@ export type LineChartMarkerVisibility = 'auto' | 'always' | 'hover' | 'never';
 export type LineChartTooltipMode = 'index' | 'nearest' | 'none';
 export type LineChartTooltipSort = 'none' | 'ascending' | 'descending';
 export type LineChartLegendPosition = 'top' | 'bottom' | 'left' | 'right';
+export type LineChartLegendAlign = 'start' | 'center' | 'end';
 export type LineChartLabelRotation = 'auto' | 0 | 45 | 90;
 export type LineChartGridStyle = 'solid' | 'dashed' | 'dotted';
 export type LineChartValueLabels = 'none' | 'all' | 'last' | 'extremes';
 export type LineChartAreaFill = 'solid' | 'gradient';
 export type LineChartSeriesAxis = 'primary' | 'secondary';
 export type LineChartCrosshair = 'none' | 'x' | 'xy';
+export type LineChartImageShape = 'circle' | 'rounded' | 'square';
+
+export interface LineChartXImage {
+    src?: string;
+    alt?: string;
+    name?: string;
+    shape?: LineChartImageShape;
+}
+
+export interface LineChartResolvedImage {
+    src?: string;
+    alt?: string;
+    name: string;
+    shape: LineChartImageShape;
+}
 
 export interface LineChartZone {
     until?: number;
@@ -52,6 +68,7 @@ export interface LineChartDatum {
     x: LineChartX;
     label?: string;
     values: Record<string, number | null | undefined>;
+    image?: string | LineChartXImage;
 }
 
 export interface LineChartReferenceLine {
@@ -105,6 +122,20 @@ export interface LineChartIndexInfo {
     total: number;
 }
 
+export interface LineChartXLabelContext {
+    value: number;
+    label: string;
+    datum: LineChartDatum | null;
+    datumIndex: number | null;
+    image: LineChartResolvedImage | null;
+    imageSize: number;
+    width: number;
+    height: number;
+    major: boolean;
+    active: boolean;
+    renderDefault: () => React.ReactNode;
+}
+
 export interface LineChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'color' | 'children' | 'onClick'> {
     data: LineChartDatum[];
     series: LineChartSeries[];
@@ -131,6 +162,7 @@ export interface LineChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
     xMin?: LineChartX;
     xMax?: LineChartX;
     tickCount?: number;
+    integerTicks?: boolean;
     xTickCount?: number;
     showGrid?: boolean;
     showXGrid?: boolean;
@@ -142,6 +174,11 @@ export interface LineChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
     axisFontSize?: number;
     valueLabelFontSize?: number;
     xLabelRotation?: LineChartLabelRotation;
+    xLabelSize?: number;
+    xImageSize?: number;
+    xImageShape?: LineChartImageShape;
+    showXImageLabel?: boolean;
+    renderXLabel?: (context: LineChartXLabelContext) => React.ReactNode;
     yAxisLabel?: string;
     xAxisLabel?: string;
     secondaryAxisLabel?: string;
@@ -149,6 +186,7 @@ export interface LineChartProps extends Omit<React.HTMLAttributes<HTMLDivElement
     endLabels?: boolean;
     showLegend?: boolean;
     legendPosition?: LineChartLegendPosition;
+    legendAlign?: LineChartLegendAlign;
     legendToggleable?: boolean;
     hiddenSeries?: string[];
     defaultHiddenSeries?: string[];

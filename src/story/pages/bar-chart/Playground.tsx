@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 
 import { BarChart } from '../../../charts';
-import type { BarChartBarFill, BarChartGridStyle, BarChartLegendPosition, BarChartMode, BarChartOrientation, BarChartSeries, BarChartStackLabels, BarChartTooltipMode, BarChartTooltipSort, BarChartValueLabelPosition } from '../../../charts';
+import type { BarChartBarFill, BarChartGridStyle, BarChartLegendAlign, BarChartLegendPosition, BarChartMode, BarChartOrientation, BarChartSeries, BarChartStackLabels, BarChartTooltipMode, BarChartTooltipSort, BarChartValueLabelPosition } from '../../../charts';
 import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
@@ -23,6 +23,11 @@ const legendItems = [
     { value: 'bottom', label: 'Bottom' },
     { value: 'left', label: 'Left' },
     { value: 'right', label: 'Right' },
+];
+const legendAlignItems = [
+    { value: 'start', label: 'Start' },
+    { value: 'center', label: 'Center' },
+    { value: 'end', label: 'End' },
 ];
 const fillItems = [
     { value: 'solid', label: 'Solid' },
@@ -76,6 +81,7 @@ const Playground: React.FC = () => {
     const [orientation, setOrientation] = useState<BarChartOrientation>('vertical');
     const [mode, setMode] = useState<BarChartMode>('grouped');
     const [legendPosition, setLegendPosition] = useState<BarChartLegendPosition>('top');
+    const [legendAlign, setLegendAlign] = useState<BarChartLegendAlign>('start');
     const [barFill, setBarFill] = useState<BarChartBarFill>('solid');
     const [labelPosition, setLabelPosition] = useState<BarChartValueLabelPosition>('outside');
     const [stackLabels, setStackLabels] = useState<BarChartStackLabels>('total');
@@ -117,6 +123,7 @@ const Playground: React.FC = () => {
             orientation !== 'vertical' && `orientation="${orientation}"`,
             mode !== 'grouped' && `mode="${mode}"`,
             legendPosition !== 'top' && `legendPosition="${legendPosition}"`,
+            legendAlign !== 'start' && `legendAlign="${legendAlign}"`,
             barFill !== 'solid' && `barFill="${barFill}"`,
             barRadius !== 4 && `barRadius={${barRadius}}`,
             pill && 'barRadiusPosition="both"',
@@ -159,6 +166,7 @@ const Playground: React.FC = () => {
         orientation,
         mode,
         legendPosition,
+        legendAlign,
         barFill,
         barRadius,
         pill,
@@ -202,6 +210,10 @@ const Playground: React.FC = () => {
                         <div style={fieldStyle}>
                             <span style={rowLabelStyle}>Legend</span>
                             <SelectButton items={legendItems} value={legendPosition} onChange={(event) => setLegendPosition(event.value as BarChartLegendPosition)} ariaLabel="Legend position" />
+                        </div>
+                        <div style={fieldStyle}>
+                            <span style={rowLabelStyle}>Legend align</span>
+                            <SelectButton items={legendAlignItems} value={legendAlign} onChange={(event) => setLegendAlign(event.value as BarChartLegendAlign)} ariaLabel="Legend alignment" />
                         </div>
                         <div style={fieldStyle}>
                             <span style={rowLabelStyle}>Fill</span>
@@ -278,6 +290,7 @@ const Playground: React.FC = () => {
                             orientation={orientation}
                             mode={mode}
                             legendPosition={legendPosition}
+                            legendAlign={legendAlign}
                             barFill={barFill}
                             barRadius={barRadius}
                             barRadiusPosition={pill ? 'both' : 'end'}

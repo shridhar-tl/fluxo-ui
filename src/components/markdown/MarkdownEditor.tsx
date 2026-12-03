@@ -30,6 +30,7 @@ import {
 import { HeadingIcon, TableIcon } from '../../assets/icons';
 import { TableGridPicker } from './TableGridPicker';
 import { MarkdownPreview } from './MarkdownPreview';
+import type { MarkdownShortcodeRenderer } from './renderer';
 import {
     clearHeading,
     continueListOnEnter,
@@ -93,6 +94,7 @@ export interface MarkdownEditorProps {
     autoFocus?: boolean;
     spellCheck?: boolean;
     previewEmptyFallback?: React.ReactNode;
+    renderShortcode?: MarkdownShortcodeRenderer;
     openLinksInNewTab?: boolean;
     id?: string;
     name?: string;
@@ -137,6 +139,7 @@ const MarkdownEditorInner = forwardRef<MarkdownEditorHandle, MarkdownEditorProps
         autoFocus = false,
         spellCheck = true,
         previewEmptyFallback,
+        renderShortcode,
         openLinksInNewTab = true,
         id,
         name,
@@ -158,6 +161,11 @@ const MarkdownEditorInner = forwardRef<MarkdownEditorHandle, MarkdownEditorProps
     const syncingRef = useRef<'none' | 'editor' | 'preview'>('none');
 
     const history = useUndoHistory({ value: currentValue, selection: { start: 0, end: 0 } });
+    const { syncExternalValue } = history;
+
+    useEffect(() => {
+        if (isControlled) syncExternalValue(controlledValue as string);
+    }, [controlledValue, isControlled, syncExternalValue]);
 
     const applyEdit = useCallback(
         (result: EditResult, recordImmediate = true) => {
@@ -685,6 +693,7 @@ const MarkdownEditorInner = forwardRef<MarkdownEditorHandle, MarkdownEditorProps
             ref={previewRef}
             value={currentValue}
             openLinksInNewTab={openLinksInNewTab}
+            renderShortcode={renderShortcode}
             emptyFallback={previewEmptyFallback ?? <span className="eui-md-preview-empty">Nothing to preview</span>}
         />
     );

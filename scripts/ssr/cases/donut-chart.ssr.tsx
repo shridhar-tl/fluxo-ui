@@ -186,5 +186,10 @@ export const donutChartSsr: SsrSuite = {
             contains: ['<ul class="eui-donut-chart-legend"'],
             notContains: ['aria-pressed', 'mask="url(#', 'eui-donut-chart-legend-value'],
         },
+        {
+            name: 'shows both the value and the share in the legend',
+            render: () => <DonutChart data={data} initialWidth={640} legendValue="value-percent" />,
+            contains: [svgPresent, 'eui-donut-chart-legend-value', '<span class="eui-donut-chart-legend-percent">42.9%</span>', '>420<'],
+        },
     ],
 };

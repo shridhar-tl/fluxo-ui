@@ -71,7 +71,7 @@ const LineChartAxisBase: React.FC<LineChartAxisProps> = ({ layout, showGrid, sho
                 ) : null,
             )}
             {xTicks.map((tick) =>
-                tick.showLabel ? (
+                tick.showLabel && !layout.customXLabels ? (
                     <text
                         key={`x${tick.value}`}
                         className={cn('eui-line-chart-x-tick', { 'eui-line-chart-x-tick-major': tick.major })}

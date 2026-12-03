@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import React, { forwardRef, memo, useMemo } from 'react';
 import { parseMarkdown } from './parser';
-import { renderBlocks, type RenderOptions } from './renderer';
+import { renderBlocks, type MarkdownShortcodeRenderer, type RenderOptions } from './renderer';
 import '../eui-base.scss';
 import './markdown.scss';
 
@@ -11,14 +11,15 @@ export interface MarkdownPreviewProps {
     openLinksInNewTab?: boolean;
     sanitizeUrl?: (url: string) => string | null;
     imageResolver?: (src: string) => string;
+    renderShortcode?: MarkdownShortcodeRenderer;
     emptyFallback?: React.ReactNode;
 }
 
 const MarkdownPreviewInner = forwardRef<HTMLDivElement, MarkdownPreviewProps>(
-    ({ value, className, openLinksInNewTab = true, sanitizeUrl, imageResolver, emptyFallback }, ref) => {
+    ({ value, className, openLinksInNewTab = true, sanitizeUrl, imageResolver, renderShortcode, emptyFallback }, ref) => {
         const options = useMemo<RenderOptions>(
-            () => ({ openLinksInNewTab, sanitizeUrl, imageResolver }),
-            [openLinksInNewTab, sanitizeUrl, imageResolver],
+            () => ({ openLinksInNewTab, sanitizeUrl, imageResolver, renderShortcode }),
+            [openLinksInNewTab, sanitizeUrl, imageResolver, renderShortcode],
         );
         const content = useMemo(() => {
             if (!value || value.trim() === '') return null;

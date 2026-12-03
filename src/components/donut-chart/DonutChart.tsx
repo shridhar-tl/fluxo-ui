@@ -370,15 +370,11 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             () =>
                 prepared.map((slice) => {
                     const isHidden = hidden.includes(slice.key);
-                    const valueText =
-                        legendValue === 'none' || isHidden || slice.missing
-                            ? ''
-                            : legendValue === 'value'
-                              ? format(slice.value, nodes.get(slice.key)?.info)
-                              : target.total > 0
-                                ? formatShare(slice.value / target.total, nodes.get(slice.key)?.info)
-                                : '';
-                    return { key: slice.key, label: slice.datum.label, color: slice.color, hidden: isHidden, valueText };
+                    const shown = legendValue !== 'none' && !isHidden && !slice.missing;
+                    const info = nodes.get(slice.key)?.info;
+                    const valueText = shown && (legendValue === 'value' || legendValue === 'value-percent') ? format(slice.value, info) : '';
+                    const percentText = shown && (legendValue === 'percent' || legendValue === 'value-percent') && target.total > 0 ? formatShare(slice.value / target.total, info) : '';
+                    return { key: slice.key, label: slice.datum.label, color: slice.color, hidden: isHidden, valueText, percentText };
                 }),
             [prepared, hidden, legendValue, format, formatShare, nodes, target.total],
         );

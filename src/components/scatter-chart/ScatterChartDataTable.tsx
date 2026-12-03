@@ -38,29 +38,31 @@ const ScatterChartDataTableBase: React.FC<ScatterChartDataTableProps> = ({ capti
     if (!count) return null;
     const withLabels = series.some((s) => s.points.some((p) => p.info.point.label !== undefined));
     return (
-        <table className="eui-visually-hidden">
-            <caption>{count < total ? `${caption}. Showing the first ${count} of ${total} points; use the arrow keys on the chart to read every point.` : caption}</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Series</th>
-                    {withLabels && <th scope="col">Label</th>}
-                    <th scope="col">{xHeader}</th>
-                    <th scope="col">{yHeader}</th>
-                    {sizeHeader && <th scope="col">{sizeHeader}</th>}
-                </tr>
-            </thead>
-            <tbody>
-                {rows.map(({ series: s, point: p }) => (
-                    <tr key={p.id}>
-                        <th scope="row">{s.series.label}</th>
-                        {withLabels && <td>{p.info.point.label ?? ''}</td>}
-                        <td>{formatX(p.x, p.info)}</td>
-                        <td>{formatY(p.y, p.info)}</td>
-                        {sizeHeader && <td>{p.size === null ? '' : formatSize(p.size, p.info)}</td>}
+        <div className="eui-visually-hidden">
+            <table>
+                <caption>{count < total ? `${caption}. Showing the first ${count} of ${total} points; use the arrow keys on the chart to read every point.` : caption}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Series</th>
+                        {withLabels && <th scope="col">Label</th>}
+                        <th scope="col">{xHeader}</th>
+                        <th scope="col">{yHeader}</th>
+                        {sizeHeader && <th scope="col">{sizeHeader}</th>}
                     </tr>
-                ))}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {rows.map(({ series: s, point: p }) => (
+                        <tr key={p.id}>
+                            <th scope="row">{s.series.label}</th>
+                            {withLabels && <td>{p.info.point.label ?? ''}</td>}
+                            <td>{formatX(p.x, p.info)}</td>
+                            <td>{formatY(p.y, p.info)}</td>
+                            {sizeHeader && <td>{p.size === null ? '' : formatSize(p.size, p.info)}</td>}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
     );
 };
 

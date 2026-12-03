@@ -123,9 +123,9 @@
       "description": "Where the legend is placed. Left and right legends move below the chart on narrow screens."
     },
     "legendValue": {
-      "type": "'none' | 'value' | 'percent'",
+      "type": "'none' | 'value' | 'percent' | 'value-percent'",
       "default": "'percent'",
-      "description": "Value shown next to each legend entry. Hidden slices show no value."
+      "description": "Value shown next to each legend entry; 'value-percent' shows the value followed by its share. Hidden slices show no value."
     },
     "legendToggleable": {
       "type": "boolean",

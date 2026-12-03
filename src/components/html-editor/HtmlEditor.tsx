@@ -674,6 +674,11 @@ const HtmlEditorInner = forwardRef<HtmlEditorHandle, HtmlEditorProps>((props, re
     currentValueRef.current = currentValue;
 
     const history = useUndoHistory({ value: currentValue, selection: { start: 0, end: 0 } });
+    const { syncExternalValue } = history;
+
+    useEffect(() => {
+        if (isControlled) syncExternalValue(controlledValue as string);
+    }, [controlledValue, isControlled, syncExternalValue]);
 
     const setEditableRef = useCallback((el: HTMLDivElement | null) => {
         editableRef.current = el;

@@ -44,6 +44,25 @@ function backgroundBehind(element: Element): string {
     return '#ffffff';
 }
 
+function radiusOf(value: string, w: number, h: number): number {
+    const radius = value.trim().endsWith('%') ? (parseFloat(value) / 100) * Math.min(w, h) : px(value);
+    return Math.max(0, Math.min(radius, w / 2, h / 2));
+}
+
+function roundedClipFor(el: Element): (Box & { radius: number }) | null {
+    for (let node: Element | null = el; node; node = node.parentElement) {
+        const cs = getComputedStyle(node);
+        const clips = node === el || cs.overflow !== 'visible';
+        if (clips) {
+            const rect = node.getBoundingClientRect();
+            const radius = radiusOf(cs.borderTopLeftRadius, rect.width, rect.height);
+            if (radius > 0) return { x: rect.left, y: rect.top, w: rect.width, h: rect.height, radius };
+            if (node !== el) return null;
+        }
+    }
+    return null;
+}
+
 function loadSvg(svg: SVGSVGElement, box: Box): Promise<HTMLImageElement | null> {
     const url = URL.createObjectURL(new Blob([serializeSvg(svg, box.w, box.h)], { type: 'image/svg+xml' }));
     const img = new Image();
@@ -195,7 +214,17 @@ export async function chartToImage(element: HTMLElement, options: ChartImageOpti
             return;
         }
         if (el instanceof HTMLCanvasElement || el instanceof HTMLImageElement) {
-            draws.push((ctx) => ((ctx.globalAlpha = alpha), ctx.drawImage(el, box.x, box.y, box.w, box.h)));
+            if (el instanceof HTMLImageElement && (!el.complete || el.naturalWidth === 0)) return;
+            const clip = roundedClipFor(el);
+            draws.push((ctx) => {
+                ctx.globalAlpha = alpha;
+                if (clip) {
+                    ctx.beginPath();
+                    ctx.roundRect(clip.x, clip.y, clip.w, clip.h, clip.radius);
+                    ctx.clip();
+                }
+                ctx.drawImage(el, box.x, box.y, box.w, box.h);
+            });
             return;
         }
 

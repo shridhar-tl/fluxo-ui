@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { BarChart } from '../../../src/components/bar-chart';
 import type { BarChartDatum, BarChartSeries } from '../../../src/components/bar-chart';
 import { countMatches, type SsrSuite } from '../ssr-harness';
@@ -20,6 +18,22 @@ const comboSeries: BarChartSeries[] = [
     ...barSeries,
     { key: 'margin', label: 'Margin', type: 'line', axis: 'secondary', curve: 'smooth', area: true, dashed: true, marker: 'diamond', connectNulls: true },
 ];
+
+const smallCounts: BarChartDatum[] = [
+    { key: 'a', label: 'A', values: { online: 1 } },
+    { key: 'b', label: 'B', values: { online: 2 } },
+    { key: 'c', label: 'C', values: { online: 0 } },
+];
+
+const people: BarChartDatum[] = [
+    { key: 'ada', label: 'Ada Lovelace', values: { online: 12 }, image: 'https://example.com/ada.png' },
+    { key: 'alan', label: 'Alan Turing', values: { online: 9 }, image: { name: 'Alan Turing', shape: 'rounded' } },
+    { key: 'grace', label: 'Grace Hopper', values: { online: 7 } },
+];
+
+const histogram: BarChartDatum[] = Array.from({ length: 6 }, (_, i) => ({ key: `b${i}`, label: `Bucket ${i}`, values: { online: 6 - i } }));
+const axisLabels = /class="eui-chart-axis-labels eui-bar-chart-axis-labels"/;
+const svgCategoryText = /class="eui-bar-chart-category"/;
 
 const noop = () => undefined;
 const svgPresent = /<svg[^>]*class="eui-bar-chart-svg"/;
@@ -181,6 +195,112 @@ export const barChartSsr: SsrSuite = {
             render: () => <BarChart data={data} series={barSeries.slice(0, 1)} initialWidth={640} showLegend legendToggleable={false} />,
             contains: ['<ul class="eui-bar-chart-legend"'],
             notContains: ['aria-pressed'],
+        },
+        ...(['start', 'center', 'end'] as const).map((legendAlign) => ({
+            name: `aligns a top legend to the ${legendAlign}`,
+            render: () => <BarChart data={data} series={barSeries} initialWidth={640} legendAlign={legendAlign} />,
+            contains: [svgPresent, `eui-bar-chart-legend-align-${legendAlign}`, '<ul class="eui-bar-chart-legend"'],
+        })),
+        {
+            name: 'omits the alignment class when legendAlign is not set',
+            render: () => <BarChart data={data} series={barSeries} initialWidth={640} legendPosition="bottom" />,
+            contains: ['eui-bar-chart-legend-bottom'],
+            notContains: ['eui-bar-chart-legend-align-'],
+        },
+        {
+            name: 'keeps value ticks on whole numbers with integerTicks',
+            render: () => <BarChart data={smallCounts} series={barSeries.slice(0, 1)} initialWidth={640} integerTicks />,
+            contains: [svgPresent, '>1<', '>2<'],
+            notContains: ['>0.5<', '>1.5<'],
+        },
+        {
+            name: 'uses fractional ticks for small values without integerTicks',
+            render: () => <BarChart data={smallCounts} series={barSeries.slice(0, 1)} initialWidth={640} />,
+            contains: [svgPresent, '>0.5<'],
+        },
+        {
+            name: 'shows category images with initials for missing images instead of axis text',
+            render: () => <BarChart data={people} series={barSeries.slice(0, 1)} initialWidth={640} />,
+            contains: [svgPresent, axisLabels, 'src="https://example.com/ada.png"', 'eui-avatar-shape-rounded', '>AT<', '>Grace Hopper<', 'eui-chart-axis-label-bottom'],
+            notContains: [svgCategoryText, 'eui-chart-axis-label-clickable'],
+            assert: [(html) => (countMatches(html, /class="eui-chart-axis-label eui-chart-axis-label-bottom/) === 3 ? null : 'expected one axis label per category')],
+        },
+        {
+            name: 'makes category images clickable when onCategoryClick is set',
+            render: () => <BarChart data={people} series={barSeries.slice(0, 1)} initialWidth={640} onCategoryClick={() => undefined} />,
+            contains: [axisLabels, 'eui-chart-axis-label-clickable'],
+            assert: [(html) => (countMatches(html, /eui-chart-axis-label-clickable/) === 3 ? null : 'expected every axis label to be clickable')],
+        },
+        {
+            name: 'keeps the screen reader table inside a visually hidden wrapper',
+            render: () => <BarChart data={people} series={barSeries.slice(0, 1)} initialWidth={640} />,
+            contains: ['<div class="eui-visually-hidden"><table><caption>'],
+            notContains: ['<table class="eui-visually-hidden">'],
+        },
+        {
+            name: 'reserves the requested image size and shows the text under each image',
+            render: () => <BarChart data={people} series={barSeries.slice(0, 1)} initialWidth={640} categoryImageSize={40} categoryImageShape="square" showCategoryImageLabel />,
+            contains: [axisLabels, 'eui-avatar-shape-square', 'width:40px;height:40px', '>Ada Lovelace<'],
+        },
+        {
+            name: 'places images left of the plot in horizontal charts',
+            render: () => <BarChart data={people} series={barSeries.slice(0, 1)} orientation="horizontal" initialWidth={640} showCategoryImageLabel />,
+            contains: [axisLabels, 'eui-chart-axis-label-left', '>Alan Turing<'],
+            notContains: [svgCategoryText],
+        },
+        {
+            name: 'renders custom category labels and falls back to the default for undefined',
+            render: () => (
+                <BarChart
+                    data={people}
+                    series={barSeries.slice(0, 1)}
+                    initialWidth={640}
+                    categoryLabelSize={56}
+                    renderCategoryLabel={(context) =>
+                        context.index === 0 ? (
+                            <span data-custom-label={context.datum.key}>
+                                {context.renderDefault()}
+                                <b>{`#${context.index + 1} ${context.width > 0 ? 'sized' : 'empty'}`}</b>
+                            </span>
+                        ) : context.index === 1 ? null : undefined
+                    }
+                />
+            ),
+            contains: [axisLabels, 'data-custom-label="ada"', '>#1 sized<', 'src="https://example.com/ada.png"', '>Grace Hopper<', 'height:50px'],
+            notContains: ['>AT<', svgCategoryText],
+        },
+        {
+            name: 'renders custom labels for text-only categories',
+            render: () => <BarChart data={data} series={barSeries} initialWidth={640} renderCategoryLabel={(context) => <i>{context.label.slice(0, 3)}</i>} />,
+            contains: [axisLabels, '<i>Jan</i>', '<i>Apr</i>'],
+            notContains: [svgCategoryText],
+        },
+        {
+            name: 'keeps svg category text when no images or renderer are set',
+            render: () => <BarChart data={data} series={barSeries} initialWidth={640} />,
+            contains: [svgCategoryText],
+            notContains: [axisLabels],
+        },
+        {
+            name: 'draws category reference lines and bands with labels',
+            render: () => (
+                <BarChart
+                    data={histogram}
+                    series={barSeries.slice(0, 1)}
+                    initialWidth={640}
+                    categoryReferenceLines={[{ at: 1.25, label: 'Median 2d', color: 'danger' }, { at: 40, label: 'Out of range' }]}
+                    categoryReferenceBands={[{ from: 0.5, to: 3.5, label: 'IQR', color: 'info' }]}
+                />
+            ),
+            contains: [svgPresent, 'eui-bar-chart-category-references', '>Median 2d<', '>IQR<', 'eui-bar-chart-reference-dashed'],
+            notContains: ['>Out of range<'],
+            assert: [(html) => (countMatches(html, /class="eui-bar-chart-reference-band"/) === 1 ? null : 'expected one category band')],
+        },
+        {
+            name: 'draws solid category reference lines in horizontal charts',
+            render: () => <BarChart data={histogram} series={barSeries.slice(0, 1)} orientation="horizontal" initialWidth={640} categoryReferenceLines={[{ at: 2, label: 'Cutoff', dashed: false }]} />,
+            contains: ['eui-bar-chart-category-references', '>Cutoff<'],
+            notContains: ['eui-bar-chart-reference-dashed'],
         },
     ],
 };

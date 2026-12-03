@@ -13,30 +13,32 @@ interface BarChartDataTableProps {
 }
 
 const BarChartDataTableBase: React.FC<BarChartDataTableProps> = ({ caption, data, series, formatValue, missingText }) => (
-    <table className="eui-visually-hidden">
-        <caption>{caption}</caption>
-        <thead>
-            <tr>
-                <th scope="col">Category</th>
-                {series.map(({ series: s, index }) => (
-                    <th key={`${s.key}-${index}`} scope="col">
-                        {s.label}
-                    </th>
-                ))}
-            </tr>
-        </thead>
-        <tbody>
-            {data.map((datum, datumIndex) => (
-                <tr key={`${datum.key ?? 'c'}-${datumIndex}`}>
-                    <th scope="row">{datum.label}</th>
-                    {series.map(({ series: s, index }) => {
-                        const value = sanitizeValue(datum.values[s.key]);
-                        return <td key={`${s.key}-${index}`}>{value === null ? missingText : formatValue(value, { datum, datumIndex, series: s, value, share: null })}</td>;
-                    })}
+    <div className="eui-visually-hidden">
+        <table>
+            <caption>{caption}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Category</th>
+                    {series.map(({ series: s, index }) => (
+                        <th key={`${s.key}-${index}`} scope="col">
+                            {s.label}
+                        </th>
+                    ))}
                 </tr>
-            ))}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {data.map((datum, datumIndex) => (
+                    <tr key={`${datum.key ?? 'c'}-${datumIndex}`}>
+                        <th scope="row">{datum.label}</th>
+                        {series.map(({ series: s, index }) => {
+                            const value = sanitizeValue(datum.values[s.key]);
+                            return <td key={`${s.key}-${index}`}>{value === null ? missingText : formatValue(value, { datum, datumIndex, series: s, value, share: null })}</td>;
+                        })}
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
 );
 
 const BarChartDataTable = memo(BarChartDataTableBase);

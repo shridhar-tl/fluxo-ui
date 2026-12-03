@@ -20,6 +20,8 @@ import {
 } from './bar-chart-scale';
 import type {
     BarChartBarInfo,
+    BarChartCategoryReferenceBand,
+    BarChartCategoryReferenceLine,
     BarChartColor,
     BarChartDatum,
     BarChartLabelRotation,
@@ -89,6 +91,7 @@ export interface CategoryShape {
     full: string;
     visible: boolean;
     band: Rect;
+    slot: Rect | null;
     firstBar: number;
     lastBar: number;
     anchor: { x: number; y: number };
@@ -101,6 +104,12 @@ export interface ReferenceShape {
     label?: string;
     color?: BarChartColor;
     dashed: boolean;
+}
+
+export interface CategoryReferenceShape extends ReferenceShape {
+    labelX: number;
+    labelY: number;
+    labelAnchor: 'start' | 'end';
 }
 
 export interface BandShape {
@@ -155,12 +164,16 @@ export interface BarChartLayout {
     tickLabelOffset: number;
     categories: CategoryShape[];
     categoryRotation: 0 | 45 | 90;
+    customCategoryLabels: boolean;
+    categoryBandSize: number;
     bars: BarShape[];
     labels: ValueLabelShape[];
     tracks: TrackShape[];
     lines: LineShape[];
     references: ReferenceShape[];
     bands: BandShape[];
+    categoryReferences: CategoryReferenceShape[];
+    categoryBands: BandShape[];
     valueTitle: AxisTitleShape | null;
     categoryTitle: AxisTitleShape | null;
     secondaryTitle: AxisTitleShape | null;
@@ -184,6 +197,7 @@ export interface BarChartLayoutInput {
     reverseCategories: boolean;
     categoryLabelWidth: number;
     categoryLabelRotation: BarChartLabelRotation;
+    customCategorySize: number | null;
     valueAxisLabel?: string;
     categoryAxisLabel?: string;
     secondaryAxisLabel?: string;
@@ -192,6 +206,7 @@ export interface BarChartLayoutInput {
     secondaryMin?: number;
     secondaryMax?: number;
     tickCount?: number;
+    integerTicks?: boolean;
     showValueAxis: boolean;
     showCategoryAxis: boolean;
     axisFontSize: number;
@@ -201,6 +216,8 @@ export interface BarChartLayoutInput {
     stackLabels: BarChartStackLabels;
     referenceLines: BarChartReferenceLine[];
     referenceBands: BarChartReferenceBand[];
+    categoryReferenceLines: BarChartCategoryReferenceLine[];
+    categoryReferenceBands: BarChartCategoryReferenceBand[];
     formatValue: (value: number, info?: BarChartBarInfo) => string;
     formatLabel?: (value: number, info?: BarChartBarInfo) => string;
     formatTick: (value: number) => string;
@@ -237,6 +254,9 @@ const sin45 = Math.SQRT1_2;
 const defaultStack = '\u0000';
 const defaultMarkerSize = 7;
 const pointHitSize = 24;
+const categoryReferenceFont = 11;
+const categoryReferenceRow = 16;
+const customSlotGap = 4;
 
 const oppositeSide: Record<BarSide, BarSide> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 
@@ -461,18 +481,21 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
     let secondaryDomain: ValueDomain | null = null;
     let rotation: 0 | 45 | 90 = 0;
     let widest = 0;
+    const customSize = input.showCategoryAxis && input.customCategorySize !== null ? Math.max(8, input.customCategorySize) : null;
     const secondaryFor = (primary: ValueDomain) =>
-        secondaryExtent ? computeValueDomain(secondaryExtent, Math.max(2, primary.ticks.length - 1), input.secondaryMin, input.secondaryMax) : null;
+        secondaryExtent ? computeValueDomain(secondaryExtent, Math.max(2, primary.ticks.length - 1), input.secondaryMin, input.secondaryMax, input.integerTicks) : null;
 
     if (vertical) {
-        widest = input.showCategoryAxis
+        widest = input.showCategoryAxis && customSize === null
             ? Math.min(verticalLabelCap, data.reduce((acc, d, i) => Math.max(acc, estimateTextWidth(categoryText(d, i), categoryFont)), 0))
             : 0;
         const roughBand = count > 0 ? Math.max(1, width - 56 - valueTitleSpace) / count : 0;
-        rotation = input.showCategoryAxis ? resolveRotation(input.categoryLabelRotation, widest, roughBand, categoryFont) : 0;
+        rotation = input.showCategoryAxis && customSize === null ? resolveRotation(input.categoryLabelRotation, widest, roughBand, categoryFont) : 0;
         const categorySpace = !input.showCategoryAxis
             ? hiddenAxisSize
-            : rotation === 0
+            : customSize !== null
+              ? customSize
+              : rotation === 0
               ? axisSize
               : rotation === 45
                 ? Math.ceil((widest + categoryFont) * sin45) + 12
@@ -480,7 +503,7 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
         const top = edgePad + (showValues ? valueLabelSpace : 0);
         const bottom = height - categorySpace - categoryTitleSpace;
         const plotHeight = Math.max(1, bottom - top);
-        domain = computeValueDomain(extent, input.tickCount ?? Math.min(8, Math.max(2, Math.round(plotHeight / 48))), percentMin, percentMax);
+        domain = computeValueDomain(extent, input.tickCount ?? Math.min(8, Math.max(2, Math.round(plotHeight / 48))), percentMin, percentMax, input.integerTicks && mode !== 'percent');
         secondaryDomain = secondaryFor(domain);
         const tickWidth = input.showValueAxis ? widestTick(domain, formatTick, tickFont) : 0;
         const left = (input.showValueAxis ? Math.min(Math.max(28, tickWidth + 12), Math.max(28, width * 0.4)) : edgePad) + valueTitleSpace;
@@ -490,9 +513,9 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
         plot = { left, top, right: Math.max(left + 1, width - rightSpace), bottom: Math.max(top + 1, bottom) };
     } else {
         const top = horizontalTop(referenceLines, hasSecondary, Boolean(secondaryTitleSpace), input.showValueAxis);
-        const left = (input.showCategoryAxis ? Math.max(0, Math.min(input.categoryLabelWidth, width * 0.5)) : 4) + categoryTitleSpace;
+        const left = (input.showCategoryAxis ? Math.max(0, Math.min(customSize ?? input.categoryLabelWidth, width * 0.5)) : 4) + categoryTitleSpace;
         const roughWidth = Math.max(1, width - left - 24 - valueLabelWidth);
-        domain = computeValueDomain(extent, input.tickCount ?? Math.min(8, Math.max(2, Math.round(roughWidth / 90))), percentMin, percentMax);
+        domain = computeValueDomain(extent, input.tickCount ?? Math.min(8, Math.max(2, Math.round(roughWidth / 90))), percentMin, percentMax, input.integerTicks && mode !== 'percent');
         secondaryDomain = secondaryFor(domain);
         const halfTickOf = (d: ValueDomain | null, format: (v: number) => string) => {
             const last = d?.ticks[d.ticks.length - 1];
@@ -789,6 +812,12 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
               ? (baseline ?? plot.bottom)
               : (baseline ?? plot.left);
         const label = categoryText(datum, i);
+        const labelSlot: Rect | null =
+            customSize === null
+                ? null
+                : vertical
+                  ? { x: bandRect.x, y: plot.bottom + customSlotGap, width: band, height: Math.max(0, customSize - customSlotGap - 2) }
+                  : { x: categoryTitleSpace, y: bandRect.y, width: Math.max(0, plot.left - categoryTitleSpace - customSlotGap * 2), height: band };
         categories.push({
             id: categoryId,
             position,
@@ -796,6 +825,7 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
             full: label,
             visible: slotIndex % categoryStride === 0,
             band: bandRect,
+            slot: labelSlot,
             firstBar: startIndex,
             lastBar: bars.length - 1,
             anchor: vertical ? { x: position, y: tip } : { x: tip, y: position },
@@ -848,6 +878,52 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
         })
         .filter((item) => item.end - item.start >= 0.5);
 
+    const catEnd = vertical ? plot.right : plot.bottom;
+    const categoryPixel = (at: number) => catStart + band * ((input.reverseCategories ? count - 1 - at : at) + 0.5);
+    const clampCategory = (pixel: number) => Math.max(catStart, Math.min(catEnd, pixel));
+
+    const categoryBands: BandShape[] = input.categoryReferenceBands
+        .map((item, i) => ({ item, i }))
+        .filter(({ item }) => Number.isFinite(item.from) && Number.isFinite(item.to))
+        .map(({ item, i }) => {
+            const a = clampCategory(categoryPixel(item.from));
+            const b = clampCategory(categoryPixel(item.to));
+            return { id: `cb${i}`, start: Math.min(a, b), end: Math.max(a, b), label: item.label, color: item.color };
+        })
+        .filter((item) => item.end - item.start >= 0.5);
+
+    const bandLabelOffset = categoryBands.some((item) => Boolean(item.label)) ? categoryReferenceRow : 0;
+    const categoryReferences: CategoryReferenceShape[] = input.categoryReferenceLines
+        .map((line, i) => ({ line, i }))
+        .filter(({ line }) => Number.isFinite(line.at) && line.at >= -0.5 && line.at <= count - 0.5)
+        .map(({ line, i }) => {
+            const position = clampCategory(categoryPixel(line.at));
+            const textWidth = line.label ? estimateTextWidth(line.label, categoryReferenceFont) : 0;
+            if (vertical) {
+                const flip = position + 4 + textWidth > plot.right;
+                return {
+                    id: `cr${i}`,
+                    position,
+                    label: line.label,
+                    color: line.color,
+                    dashed: line.dashed !== false,
+                    labelX: flip ? position - 4 : position + 4,
+                    labelY: plot.top + 12 + bandLabelOffset,
+                    labelAnchor: flip ? 'end' : 'start',
+                };
+            }
+            return {
+                id: `cr${i}`,
+                position,
+                label: line.label,
+                color: line.color,
+                dashed: line.dashed !== false,
+                labelX: plot.right - 4,
+                labelY: position - 4 - categoryReferenceFont < plot.top ? position + categoryReferenceFont + 3 : position - 4,
+                labelAnchor: 'end',
+            };
+        });
+
     const plotMiddleX = (plot.left + plot.right) / 2;
     const plotMiddleY = (plot.top + plot.bottom) / 2;
     const valueTitle: AxisTitleShape | null = input.valueAxisLabel
@@ -881,12 +957,16 @@ export const buildBarChartLayout = (input: BarChartLayoutInput): BarChartLayout 
         tickLabelOffset: plot.bottom + tickFont + 5,
         categories: input.showCategoryAxis ? categories : categories.map((category) => ({ ...category, visible: false })),
         categoryRotation: rotation,
+        customCategoryLabels: customSize !== null,
+        categoryBandSize: band,
         bars,
         labels,
         tracks,
         lines,
         references,
         bands,
+        categoryReferences,
+        categoryBands,
         valueTitle,
         categoryTitle,
         secondaryTitle,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-30T12:15:34.420Z",
+  "generatedAt": "2026-12-02T09:28:02.573Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -342,6 +342,7 @@
         "BarChart.tsx",
         "BarChartAxis.tsx",
         "BarChartBars.tsx",
+        "BarChartCategoryReferences.tsx",
         "BarChartDataTable.tsx",
         "BarChartDefs.tsx",
         "BarChartLegend.tsx",
@@ -366,7 +367,9 @@
       "description": "",
       "private": false,
       "dependencies": {
-        "components": [],
+        "components": [
+          "chart-axis-labels"
+        ],
         "hooks": [
           "useIsomorphicLayoutEffect",
           "useStableId"
@@ -681,6 +684,36 @@
       "private": false,
       "dependencies": {
         "components": [],
+        "hooks": [],
+        "utils": [],
+        "shared": [],
+        "external": [
+          "classnames",
+          "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
+      "id": "chart-axis-labels",
+      "name": "ChartAxisLabelsTypes",
+      "kind": "directory",
+      "sourcePath": "components/chart-axis-labels",
+      "entryFile": "components/chart-axis-labels/chart-axis-labels-types.ts",
+      "files": [
+        "ChartAxisLabels.tsx",
+        "chart-axis-labels-types.ts",
+        "chart-axis-labels-utils.ts",
+        "chart-axis-labels.scss"
+      ],
+      "category": "Misc",
+      "label": "ChartAxisLabels",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [
+          "avatar"
+        ],
         "hooks": [],
         "utils": [],
         "shared": [],
@@ -2224,7 +2257,9 @@
       "description": "",
       "private": false,
       "dependencies": {
-        "components": [],
+        "components": [
+          "chart-axis-labels"
+        ],
         "hooks": [
           "useIsomorphicLayoutEffect",
           "useStableId"

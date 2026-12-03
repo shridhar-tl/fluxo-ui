@@ -261,6 +261,15 @@
     white-space: nowrap;
 }
 
+.eui-donut-chart-legend-percent {
+    display: inline-block;
+    min-width: 3.25em;
+    padding-left: 0.5rem;
+    color: var(--eui-text-muted);
+    font-size: 0.9em;
+    text-align: right;
+}
+
 .eui-donut-chart-legend-item-hidden {
     .eui-donut-chart-swatch {
         opacity: 0.35;

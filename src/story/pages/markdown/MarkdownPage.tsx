@@ -13,6 +13,7 @@ import ImageUploadDeferred from './ImageUploadDeferred';
 import ImageUploadImmediate from './ImageUploadImmediate';
 import PreviewOnly from './PreviewOnly';
 import ReadOnly from './ReadOnly';
+import Shortcodes from './Shortcodes';
 import ViewModes from './ViewModes';
 
 const { editorProps, previewProps } = _Markdown_props_json;
@@ -20,6 +21,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'basic', title: 'Basic Usage', description: 'Editor with split preview' },
     { id: 'views', title: 'View Modes', description: 'Edit, Split, Preview' },
     { id: 'preview-only', title: 'Preview Only', description: 'Render markdown without the editor' },
+    { id: 'shortcodes', title: 'Shortcodes', description: 'Render {name:value} tokens' },
     { id: 'toolbar', title: 'Custom Toolbar', description: 'Configure toolbar actions' },
     { id: 'upload-immediate', title: 'Upload (Immediate)', description: 'Upload on selection' },
     { id: 'upload-deferred', title: 'Upload (Deferred)', description: 'Upload on submit via flushUploads' },
@@ -96,6 +98,11 @@ const MarkdownPage: React.FC = () => {
                 <PreviewOnly />
             </section>
 
+            <section id="shortcodes" className="scroll-mt-8">
+                <h2 className="text-2xl font-semibold mb-4" style={headingStyle}>Shortcodes</h2>
+                <Shortcodes />
+            </section>
+
             <section id="toolbar" className="scroll-mt-8">
                 <h2 className="text-2xl font-semibold mb-4" style={headingStyle}>Custom Toolbar</h2>
                 <CustomToolbar />
@@ -120,7 +127,7 @@ const MarkdownPage: React.FC = () => {
                 <h2 className="text-2xl font-semibold mb-4" style={headingStyle}>Import</h2>
                 <CodeBlock
                     code={`import { MarkdownEditor, MarkdownPreview } from 'fluxo-ui/editors';
-import type { MarkdownEditorProps, MarkdownEditorHandle, MarkdownPreviewProps } from 'fluxo-ui/editors';`}
+import type { MarkdownEditorProps, MarkdownEditorHandle, MarkdownPreviewProps, MarkdownShortcode } from 'fluxo-ui/editors';`}
                 />
             </section>
 

@@ -99,6 +99,10 @@
       "default": "true",
       "description": "Open preview links with target=\"_blank\"."
     },
+    "renderShortcode": {
+      "type": "(shortcode: MarkdownShortcode) => React.ReactNode",
+      "description": "Render inline shortcodes written as {name:value} (for example {image:diagram} or {video:intro}). Return a React node to replace the shortcode, or null/undefined to show it as plain text."
+    },
     "spellCheck": {
       "type": "boolean",
       "default": "true",
@@ -132,6 +136,10 @@
     "imageResolver": {
       "type": "(src: string) => string",
       "description": "Rewrite image URLs before rendering."
+    },
+    "renderShortcode": {
+      "type": "(shortcode: MarkdownShortcode) => React.ReactNode",
+      "description": "Render inline shortcodes written as {name:value} (for example {image:diagram} or {video:intro}). Return a React node to replace the shortcode, or null/undefined to show it as plain text."
     },
     "emptyFallback": {
       "type": "React.ReactNode",

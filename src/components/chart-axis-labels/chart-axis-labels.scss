@@ -1,0 +1,79 @@
+@use '../eui-vars' as *;
+
+.eui-chart-axis-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    line-height: 1.2;
+    font-family: var(--eui-font-family);
+    font-size: var(--eui-chart-axis-label-font, 11px);
+    color: var(--eui-chart-axis-label-color, var(--eui-text-muted));
+}
+
+.eui-chart-axis-label {
+    position: absolute;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    pointer-events: auto;
+    transition: opacity 0.18s ease;
+}
+
+.eui-chart-axis-label-clickable {
+    cursor: pointer;
+}
+
+.eui-chart-axis-label-bottom {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.eui-chart-axis-label-left {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: end;
+}
+
+.eui-chart-axis-label-default {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+
+    .eui-chart-axis-label-bottom & {
+        flex-direction: column;
+    }
+
+    .eui-chart-axis-label-left & {
+        flex-direction: row-reverse;
+    }
+}
+
+.eui-chart-axis-label-image {
+    flex: 0 0 auto;
+}
+
+.eui-chart-axis-label-text {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.eui-chart-axis-label-active .eui-chart-axis-label-text {
+    color: var(--eui-text);
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eui-chart-axis-label {
+        transition: none;
+    }
+}

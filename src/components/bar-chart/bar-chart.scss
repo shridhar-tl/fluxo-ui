@@ -450,6 +450,21 @@
     justify-content: center;
 }
 
+.eui-bar-chart-legend-top.eui-bar-chart-legend-align-start .eui-bar-chart-legend,
+.eui-bar-chart-legend-bottom.eui-bar-chart-legend-align-start .eui-bar-chart-legend {
+    justify-content: flex-start;
+}
+
+.eui-bar-chart-legend-top.eui-bar-chart-legend-align-center .eui-bar-chart-legend,
+.eui-bar-chart-legend-bottom.eui-bar-chart-legend-align-center .eui-bar-chart-legend {
+    justify-content: center;
+}
+
+.eui-bar-chart-legend-top.eui-bar-chart-legend-align-end .eui-bar-chart-legend,
+.eui-bar-chart-legend-bottom.eui-bar-chart-legend-align-end .eui-bar-chart-legend {
+    justify-content: flex-end;
+}
+
 .eui-bar-chart-body {
     display: flex;
     flex-direction: column;
@@ -676,4 +691,8 @@
     .eui-bar-chart-animate * {
         transition: none;
     }
+}
+
+.eui-bar-chart-axis-labels {
+    --eui-chart-axis-label-color: var(--eui-bar-chart-axis-color, var(--eui-text));
 }

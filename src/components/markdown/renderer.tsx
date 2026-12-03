@@ -1,10 +1,18 @@
 import React from 'react';
 import type { BlockNode, InlineNode, ListItem } from './parser';
 
+export interface MarkdownShortcode {
+    name: string;
+    value: string;
+}
+
+export type MarkdownShortcodeRenderer = (shortcode: MarkdownShortcode) => React.ReactNode;
+
 export interface RenderOptions {
     openLinksInNewTab?: boolean;
     sanitizeUrl?: (url: string) => string | null;
     imageResolver?: (src: string) => string;
+    renderShortcode?: MarkdownShortcodeRenderer;
 }
 
 const SAFE_PROTOCOLS = /^(https?:|mailto:|tel:|data:image\/|blob:|#|\/|\.\/|\.\.\/)/i;
@@ -37,6 +45,13 @@ export function renderInline(nodes: InlineNode[], options: RenderOptions, keyPre
                         {node.value}
                     </code>
                 );
+            case 'shortcode': {
+                const rendered = options.renderShortcode?.({ name: node.name, value: node.value });
+                if (rendered === undefined || rendered === null || rendered === false) {
+                    return <React.Fragment key={key}>{node.raw}</React.Fragment>;
+                }
+                return <React.Fragment key={key}>{rendered}</React.Fragment>;
+            }
             case 'break':
                 return <br key={key} />;
             case 'link': {

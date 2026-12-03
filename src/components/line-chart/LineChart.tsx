@@ -5,6 +5,9 @@ import cn from 'classnames';
 import '../eui-base.scss';
 import './line-chart.scss';
 import { useStableId } from '../../hooks/useStableId';
+import type { ChartAxisLabelItem, ChartAxisLabelRenderer } from '../chart-axis-labels/chart-axis-labels-types';
+import { defaultAxisImageSize, fitAxisImageSize, resolveAxisImage } from '../chart-axis-labels/chart-axis-labels-utils';
+import { ChartAxisLabels } from '../chart-axis-labels/ChartAxisLabels';
 import { cssColor, paletteColor } from './line-chart-colors';
 import { plotSeries, prepareData, resolveXAxisType, resolveXValue, type PlottedSeries, type PreparedData } from './line-chart-data';
 import { buildLineChartLayout, defaultAxisFontSize, defaultValueFontSize, type LineChartLayout, type ResolvedSeriesStyle } from './line-chart-layout';
@@ -72,6 +75,9 @@ interface ActiveTarget {
 }
 
 const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
+const customLabelTextRow = (font: number) => font + 8;
+const customLabelDefaultHeight = 40;
+const customLabelTextWidth = 64;
 
 const fullDomainOf = (prepared: PreparedData, xMin: number | undefined, xMax: number | undefined): { from: number; to: number } => {
     const { xs, xType } = prepared;
@@ -111,6 +117,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             xMin,
             xMax,
             tickCount,
+            integerTicks = false,
             xTickCount,
             showGrid = true,
             showXGrid = false,
@@ -125,6 +132,11 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             axisColor,
             valueLabelColor,
             xLabelRotation = 'auto',
+            xLabelSize,
+            xImageSize = defaultAxisImageSize,
+            xImageShape = 'circle',
+            showXImageLabel = false,
+            renderXLabel,
             yAxisLabel,
             xAxisLabel,
             secondaryAxisLabel,
@@ -132,6 +144,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             endLabels = false,
             showLegend,
             legendPosition = 'top',
+            legendAlign,
             legendToggleable,
             hiddenSeries,
             defaultHiddenSeries = noHidden,
@@ -325,6 +338,13 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
         const xMaxValue = xMax === undefined ? undefined : resolveXValue(xMax, prepared);
         const fullDomain = useMemo(() => fullDomainOf(prepared, xMinValue, xMaxValue), [prepared, xMinValue, xMaxValue]);
 
+        const hasXImages = useMemo(() => xType === 'category' && data.some((datum) => datum.image !== undefined && datum.image !== null), [xType, data]);
+        const customXLabels = showXAxis && (hasXImages || Boolean(renderXLabel));
+        const requestedXImageSize = Math.max(12, xImageSize);
+        const xImageTextRow = hasXImages && showXImageLabel ? customLabelTextRow(axisFontSize) : 0;
+        const customXSize = !customXLabels ? null : (xLabelSize ?? (hasXImages ? requestedXImageSize + 10 + xImageTextRow : customLabelDefaultHeight));
+        const customXSpacing = hasXImages ? (showXImageLabel ? Math.max(requestedXImageSize, customLabelTextWidth) : requestedXImageSize) : null;
+
         const chartHeight = Math.max(80, height === 'fill' ? plotHeight : (height ?? 280));
         const ready = hasData && !loading && width > 0 && (!fillHeight || plotHeight > 0);
         const resolvedIncludeZero = includeZero ?? (mode !== 'normal' || styles.some((s) => s.area));
@@ -350,12 +370,15 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                           secondaryMin,
                           secondaryMax,
                           tickCount,
+                          integerTicks,
                           xTickCount,
                           showYAxis,
                           showXAxis,
                           axisFontSize,
                           valueFontSize: valueLabelFontSize,
                           xLabelRotation,
+                          customXSize,
+                          customXSpacing,
                           yAxisLabel,
                           xAxisLabel,
                           secondaryAxisLabel,
@@ -394,12 +417,15 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                 secondaryMin,
                 secondaryMax,
                 tickCount,
+                integerTicks,
                 xTickCount,
                 showYAxis,
                 showXAxis,
                 axisFontSize,
                 valueLabelFontSize,
                 xLabelRotation,
+                customXSize,
+                customXSpacing,
                 yAxisLabel,
                 xAxisLabel,
                 secondaryAxisLabel,
@@ -608,6 +634,17 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             [resolveTarget, setActive, onPointClick, onIndexClick],
         );
 
+        const axisLabelState = useCallback(
+            (item: ChartAxisLabelItem): ActiveState | null => {
+                const tick = layout?.xTicks[item.index];
+                return tick ? { pos: tick.value, seriesPos: null } : null;
+            },
+            [layout],
+        );
+        const hoverAxisLabel = useCallback((item: ChartAxisLabelItem) => setActive(axisLabelState(item)), [setActive, axisLabelState]);
+        const clearActive = useCallback(() => setActive(null), [setActive]);
+        const clickAxisLabel = useCallback((item: ChartAxisLabelItem) => selectTarget(axisLabelState(item)), [selectTarget, axisLabelState]);
+
         const toggleSeries = useCallback(
             (key: string) => {
                 setActive(null);
@@ -742,6 +779,67 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
         );
 
         const multiSeries = series.length > 1;
+
+        const xAxisImageSize = layout?.customXLabels ? fitAxisImageSize(requestedXImageSize, Number.POSITIVE_INFINITY, layout.xLabelSlot.height - xImageTextRow) : requestedXImageSize;
+        const activeXPosition = target?.pos ?? null;
+
+        const xAxisLabelItems = useMemo<ChartAxisLabelItem[]>(() => {
+            if (!layout?.customXLabels) return [];
+            const categorical = xType === 'category';
+            const slot = layout.xLabelSlot;
+            const items: ChartAxisLabelItem[] = [];
+            layout.xTicks.forEach((tick, i) => {
+                if (!tick.showLabel) return;
+                const datum = categorical ? data[prepared.order[tick.value]] : undefined;
+                items.push({
+                    key: `x${tick.value}`,
+                    index: i,
+                    left: tick.position - slot.width / 2,
+                    top: slot.top,
+                    width: slot.width,
+                    height: slot.height,
+                    side: 'bottom',
+                    text: tick.fullLabel,
+                    image: datum ? resolveAxisImage(datum.image, tick.fullLabel, xImageShape) : null,
+                    active: categorical && activeXPosition === tick.value,
+                });
+            });
+            return items;
+        }, [layout, xType, data, prepared, xImageShape, activeXPosition]);
+
+        const renderAxisLabel = useMemo<ChartAxisLabelRenderer | undefined>(
+            () =>
+                renderXLabel && layout
+                    ? (item, renderDefault) => {
+                          const tick = layout.xTicks[item.index];
+                          const categorical = xType === 'category';
+                          const datumIndex = categorical ? (prepared.order[tick.value] ?? null) : null;
+                          return renderXLabel({
+                              value: tick.value,
+                              label: item.text,
+                              datum: datumIndex === null ? null : (data[datumIndex] ?? null),
+                              datumIndex,
+                              image: item.image,
+                              imageSize: xAxisImageSize,
+                              width: item.width,
+                              height: item.height,
+                              major: tick.major,
+                              active: item.active,
+                              renderDefault,
+                          });
+                      }
+                    : undefined,
+            [renderXLabel, layout, xType, prepared, data, xAxisImageSize],
+        );
+
+        const axisLabelStyle = useMemo(
+            () =>
+                ({
+                    '--eui-chart-axis-label-font': `${axisFontSize}px`,
+                    ...(axisColor ? { '--eui-chart-axis-label-color': cssColor(axisColor) } : {}),
+                }) as React.CSSProperties,
+            [axisFontSize, axisColor],
+        );
         const activeText = target
             ? `${titleFor(target.pos)}: ${target.rows.map(({ info }) => `${multiSeries ? `${info.series.label} ` : ''}${format(info.value, info)}`).join(', ') || missingText}`
             : '';
@@ -914,6 +1012,19 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                             />
                         </svg>
                     )}
+                    {layout && xAxisLabelItems.length > 0 && (
+                        <ChartAxisLabels
+                            className="eui-line-chart-axis-labels"
+                            style={axisLabelStyle}
+                            items={xAxisLabelItems}
+                            imageSize={xAxisImageSize}
+                            showImageText={showXImageLabel}
+                            render={renderAxisLabel}
+                            onItemHover={xType === 'category' ? hoverAxisLabel : undefined}
+                            onItemLeave={xType === 'category' ? clearActive : undefined}
+                            onItemClick={xType === 'category' && (onIndexClick || onPointClick) ? clickAxisLabel : undefined}
+                        />
+                    )}
                     {zoomed && layout && (
                         <button type="button" className="eui-line-chart-reset" onClick={() => updateRange(null)}>
                             Reset zoom
@@ -951,6 +1062,7 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
                 className={cn(
                     'eui-line-chart',
                     `eui-line-chart-legend-${legendPosition}`,
+                    legendAlign && `eui-line-chart-legend-align-${legendAlign}`,
                     {
                         'eui-line-chart-animate': animate,
                         'eui-line-chart-fill': fillHeight,

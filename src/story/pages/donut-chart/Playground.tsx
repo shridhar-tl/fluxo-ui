@@ -18,6 +18,7 @@ const labelPositionItems = [
 const labelContentItems = [
     { value: 'percent', label: '%' },
     { value: 'value', label: 'Value' },
+    { value: 'value-percent', label: 'Both' },
     { value: 'label', label: 'Label' },
     { value: 'label-percent', label: 'Label %' },
 ];

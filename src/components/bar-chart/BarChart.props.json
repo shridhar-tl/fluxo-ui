@@ -1,8 +1,8 @@
 {
   "barChartProps": {
     "data": {
-      "type": "Array<{ key?: string; label: string; values: Record<string, number | null | undefined>; color?: BarChartColor }>",
-      "description": "Categories in display order. values maps a series key to its value. null, undefined, NaN and Infinity are treated as missing and draw no bar or line point. color sets the color of every bar in the category."
+      "type": "Array<{ key?: string; label: string; values: Record<string, number | null | undefined>; color?: BarChartColor; image?: string | { src?: string; alt?: string; name?: string; shape?: 'circle' | 'rounded' | 'square' } }>",
+      "description": "Categories in display order. values maps a series key to its value. null, undefined, NaN and Infinity are treated as missing and draw no bar or line point. color sets the color of every bar in the category. image shows a picture on the category axis in place of the text label: pass an image URL, or an object with src, alt, the name used for the initials shown while the image loads or when it fails (defaults to label), and shape. An object without src shows the initials only."
     },
     "series": {
       "type": "Array<{ key: string; label: string; color?: BarChartColor; stack?: string; type?: 'bar' | 'line'; axis?: 'primary' | 'secondary'; curve?: 'linear' | 'smooth' | 'step'; lineWidth?: number; dashed?: boolean; area?: boolean; marker?: 'circle' | 'square' | 'diamond' | 'triangle' | 'none'; markerSize?: number; connectNulls?: boolean; pattern?: 'none' | 'stripes' | 'dots' | 'crosshatch'; opacity?: number }>",
@@ -106,6 +106,30 @@
       "default": "'auto'",
       "description": "Vertical mode: rotation of the category labels. auto keeps them flat while they fit and rotates them when the categories get crowded; labels that still collide are thinned out."
     },
+    "categoryLabelSize": {
+      "type": "number",
+      "default": "image size + 10 (vertical, + one text row when showCategoryImageLabel) / image size + 14 or categoryLabelWidth (horizontal) / 40 with renderCategoryLabel only",
+      "description": "Pixel space reserved on the category axis for images and custom labels: the height below the plot in vertical charts, the width left of the plot in horizontal charts. Set it to fit the content returned by renderCategoryLabel."
+    },
+    "categoryImageSize": {
+      "type": "number",
+      "default": "32",
+      "description": "Size in pixels of the category images set with data[].image. Images shrink to fit narrow categories down to 12px; below that only every n-th image is shown."
+    },
+    "categoryImageShape": {
+      "type": "'circle' | 'rounded' | 'square'",
+      "default": "'circle'",
+      "description": "Shape of the category images. A shape set on a single data[].image overrides it."
+    },
+    "showCategoryImageLabel": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the category text next to its image: below it in vertical charts, beside it in horizontal charts. Long text is cut off with an ellipsis and the full text shows on hover."
+    },
+    "renderCategoryLabel": {
+      "type": "(context: BarChartCategoryLabelContext) => React.ReactNode",
+      "description": "Renders the label of each category on the category axis, so any content can be shown there: avatars, icons, badges, links or buttons. The content is placed in a box of context.width × context.height pixels centered on the category (below the plot in vertical charts, left of the plot in horizontal charts); reserve space with categoryLabelSize. Return undefined to keep the built-in label for a category, null to show nothing, or wrap context.renderDefault() to extend the built-in label. Labels are HTML, so they can be interactive; hovering a label highlights its category and clicking it calls onCategoryClick, so call event.stopPropagation() in your own buttons or links to keep the category unselected. The chart’s screen reader table already announces every category, so decorative content needs no accessible text."
+    },
     "valueAxisLabel": {
       "type": "string",
       "description": "Title of the value axis."
@@ -137,6 +161,11 @@
     "tickCount": {
       "type": "number",
       "description": "Approximate number of value axis intervals. Defaults to a count based on the available space. Crowded tick labels are thinned out."
+    },
+    "integerTicks": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps value-axis ticks on whole numbers, for counts that can never be fractional. The step never drops below 1. Ignored in percent mode."
     },
     "showGrid": {
       "type": "boolean",
@@ -220,6 +249,11 @@
       "default": "'top'",
       "description": "Places the legend above, below, left or right of the plot. Left and right legends stack vertically and move above the plot on narrow screens."
     },
+    "legendAlign": {
+      "type": "'start' | 'center' | 'end'",
+      "default": "'start' for a top legend, 'center' for a bottom legend",
+      "description": "Horizontal alignment of the legend entries when the legend is above or below the plot. Ignored for left and right legends."
+    },
     "legendToggleable": {
       "type": "boolean",
       "default": "true when there is more than one series",
@@ -254,6 +288,16 @@
     "referenceBands": {
       "type": "Array<{ from: number; to: number; label?: string; color?: BarChartColor }>",
       "description": "Shaded ranges across the plot, for example a target zone. Bands extend the axis unless min / max are set."
+    },
+    "categoryReferenceLines": {
+      "type": "Array<{ at: number; label?: string; color?: BarChartColor; dashed?: boolean }>",
+      "default": "[]",
+      "description": "Lines across the plot at positions on the category axis, for markers such as a median in a histogram. at is a category index: 2 is the center of the third category, 1.5 the boundary between the second and third, and fractions place the line anywhere in between (-0.5 is the start of the first category). Labels are drawn inside the plot next to the line. Lines are dashed unless dashed is false."
+    },
+    "categoryReferenceBands": {
+      "type": "Array<{ from: number; to: number; label?: string; color?: BarChartColor }>",
+      "default": "[]",
+      "description": "Shaded ranges on the category axis, drawn behind the bars, positioned with the same category index units as categoryReferenceLines. Use them to highlight a range of categories, such as an inter-quartile range."
     },
     "tooltipMode": {
       "type": "'category' | 'bar' | 'none'",
@@ -309,7 +353,7 @@
     },
     "onCategoryClick": {
       "type": "(info: BarChartCategoryInfo) => void",
-      "description": "Called when a category band is clicked, or with Enter / Space in category tooltip mode. Clicking a bar calls onBarClick when it is set."
+      "description": "Called when a category band or its axis label is clicked, or with Enter / Space in category tooltip mode. Clicking a bar calls onBarClick when it is set."
     },
     "onHover": {
       "type": "(info: BarChartCategoryInfo | null) => void",
@@ -395,6 +439,48 @@
     "total": {
       "type": "number",
       "description": "Sum of the values of the visible bar series in the category."
+    }
+  },
+  "barChartCategoryLabelContext": {
+    "datum": {
+      "type": "BarChartDatum",
+      "description": "The category."
+    },
+    "index": {
+      "type": "number",
+      "description": "Index of the category in data."
+    },
+    "label": {
+      "type": "string",
+      "description": "Text of the category: the result of formatCategory, or datum.label."
+    },
+    "image": {
+      "type": "{ src?: string; alt?: string; name: string; shape: 'circle' | 'rounded' | 'square' } | null",
+      "description": "The resolved data[].image with defaults applied, or null when the category has none."
+    },
+    "imageSize": {
+      "type": "number",
+      "description": "Size in pixels the built-in image uses for this chart width."
+    },
+    "width": {
+      "type": "number",
+      "description": "Width in pixels of the box the label is placed in."
+    },
+    "height": {
+      "type": "number",
+      "description": "Height in pixels of the box the label is placed in."
+    },
+    "orientation": {
+      "type": "'vertical' | 'horizontal'",
+      "description": "Orientation of the chart."
+    },
+    "active": {
+      "type": "boolean",
+      "description": "True while the category is hovered or focused."
+    },
+    "renderDefault": {
+      "type": "() => React.ReactNode",
+      "description": "Returns the built-in label (image and/or text) so it can be wrapped or combined with other content."
     }
   }
 }

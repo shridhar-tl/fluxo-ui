@@ -261,3 +261,91 @@ export const highlightData: BarChartDatum[] = [
 export const shareSeries: BarChartSeries[] = [{ key: 'share', label: 'Market share' }];
 
 export const formatWholePercent = (value: number): string => `${Math.round(value)}%`;
+
+export const authorSeries: BarChartSeries[] = [
+    { key: 'merged', label: 'Merged', color: 'success', stack: 'prs' },
+    { key: 'open', label: 'Open', color: 'warning', stack: 'prs' },
+    { key: 'declined', label: 'Declined', color: 'danger', stack: 'prs' },
+    { key: 'age', label: 'Avg. age (days)', type: 'line', axis: 'secondary', color: 'info', curve: 'smooth' },
+];
+
+const authorRow = (key: string, label: string, image: BarChartDatum['image'], merged: number, open: number, declined: number, age: number): BarChartDatum => ({
+    key,
+    label,
+    image,
+    values: { merged, open, declined, age },
+});
+
+export const authorData: BarChartDatum[] = [
+    authorRow('jane', 'Jane Cooper', 'https://i.pravatar.cc/96?u=jane-cooper', 24, 4, 2, 3.2),
+    authorRow('wade', 'Wade Warren', 'https://i.pravatar.cc/96?u=wade-warren', 19, 6, 1, 4.8),
+    authorRow('esther', 'Esther Howard', 'https://i.pravatar.cc/96?u=esther-howard', 17, 2, 3, 2.1),
+    authorRow('cameron', 'Cameron Williamson', 'https://example.invalid/avatars/cameron.png', 15, 5, 0, 6.4),
+    authorRow('brooklyn', 'Brooklyn Simmons', 'https://i.pravatar.cc/96?u=brooklyn-simmons', 12, 3, 2, 3.9),
+    authorRow('leslie', 'Leslie Alexander', { name: 'Leslie Alexander' }, 9, 1, 1, 1.7),
+    authorRow('guy', 'Guy Hawkins', 'https://i.pravatar.cc/96?u=guy-hawkins', 7, 4, 0, 7.5),
+    authorRow('kristin', 'Kristin Watson', 'https://i.pravatar.cc/96?u=kristin-watson', 5, 2, 1, 5.3),
+];
+
+export const reviewerSeries: BarChartSeries[] = [
+    { key: 'approved', label: 'Approved', color: 'success', stack: 'reviews' },
+    { key: 'changes', label: 'Changes requested', color: 'warning', stack: 'reviews' },
+];
+
+export interface ReviewerRow {
+    key: string;
+    name: string;
+    team: string;
+    avatar: string;
+    trend: number;
+}
+
+export const reviewerRows: ReviewerRow[] = [
+    { key: 'jane', name: 'Jane Cooper', team: 'Platform', avatar: 'https://i.pravatar.cc/96?u=jane-cooper', trend: 12 },
+    { key: 'esther', name: 'Esther Howard', team: 'Mobile', avatar: 'https://i.pravatar.cc/96?u=esther-howard', trend: -8 },
+    { key: 'wade', name: 'Wade Warren', team: 'Payments', avatar: 'https://i.pravatar.cc/96?u=wade-warren', trend: 4 },
+    { key: 'guy', name: 'Guy Hawkins', team: 'Platform', avatar: 'https://i.pravatar.cc/96?u=guy-hawkins', trend: 0 },
+    { key: 'kristin', name: 'Kristin Watson', team: 'Web', avatar: 'https://i.pravatar.cc/96?u=kristin-watson', trend: -3 },
+];
+
+const reviewCounts: Record<string, [number, number]> = { jane: [31, 6], esther: [26, 9], wade: [22, 4], guy: [15, 7], kristin: [11, 2] };
+
+export const reviewerData: BarChartDatum[] = reviewerRows.map((row) => ({
+    key: row.key,
+    label: row.name,
+    image: row.avatar,
+    values: { approved: reviewCounts[row.key][0], changes: reviewCounts[row.key][1] },
+}));
+
+export interface ResolutionBucket {
+    fromHours: number;
+    toHours: number;
+    merged: number;
+    declined: number;
+}
+
+const bucketEdges = [0, 4, 8, 16, 24, 48, 72, 120, 168, 336];
+const mergedCounts = [6, 14, 21, 18, 15, 9, 6, 3, 2];
+const declinedCounts = [1, 2, 3, 2, 4, 3, 2, 1, 1];
+
+export const resolutionBuckets: ResolutionBucket[] = mergedCounts.map((merged, i) => ({ fromHours: bucketEdges[i], toHours: bucketEdges[i + 1], merged, declined: declinedCounts[i] }));
+
+export const formatHours = (hours: number): string => (hours < 24 ? `${hours}h` : `${Math.round((hours / 24) * 10) / 10}d`);
+
+export const resolutionSeries: BarChartSeries[] = [
+    { key: 'merged', label: 'Merged', color: 'success', stack: 'prs' },
+    { key: 'declined', label: 'Declined', color: 'danger', stack: 'prs' },
+];
+
+export const resolutionData: BarChartDatum[] = resolutionBuckets.map((bucket) => ({
+    key: `${bucket.fromHours}`,
+    label: `Resolved in ${formatHours(bucket.fromHours)} to ${formatHours(bucket.toHours)}`,
+    values: { merged: bucket.merged, declined: bucket.declined },
+}));
+
+export const hoursToCategory = (hours: number): number => {
+    const index = resolutionBuckets.findIndex((bucket) => hours <= bucket.toHours);
+    if (index < 0) return resolutionBuckets.length - 0.5;
+    const bucket = resolutionBuckets[index];
+    return index - 0.5 + (hours - bucket.fromHours) / (bucket.toHours - bucket.fromHours);
+};

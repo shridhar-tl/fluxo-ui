@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 
 import { LineChart } from '../../../charts';
-import type { LineChartAreaFill, LineChartCrosshair, LineChartCurve, LineChartGridStyle, LineChartLegendPosition, LineChartLineStyle, LineChartMarkerShape, LineChartMarkerVisibility, LineChartMode, LineChartTooltipMode, LineChartValueLabels } from '../../../charts';
+import type { LineChartAreaFill, LineChartCrosshair, LineChartCurve, LineChartGridStyle, LineChartLegendAlign, LineChartLegendPosition, LineChartLineStyle, LineChartMarkerShape, LineChartMarkerVisibility, LineChartMode, LineChartTooltipMode, LineChartValueLabels } from '../../../charts';
 import { InputSwitch, SelectButton, Slider } from '../../../components';
 import { CodeBlock } from '../../CodeBlock';
 import { ComponentDemo } from '../../ComponentDemo';
@@ -53,6 +53,11 @@ const legendItems = [
     { value: 'left', label: 'Left' },
     { value: 'right', label: 'Right' },
 ];
+const legendAlignItems = [
+    { value: 'start', label: 'Start' },
+    { value: 'center', label: 'Center' },
+    { value: 'end', label: 'End' },
+];
 const labelItems = [
     { value: 'none', label: 'None' },
     { value: 'last', label: 'Last' },
@@ -89,6 +94,7 @@ const Playground: React.FC = () => {
     const [tooltipMode, setTooltipMode] = useState<LineChartTooltipMode>('index');
     const [crosshair, setCrosshair] = useState<LineChartCrosshair>('x');
     const [legendPosition, setLegendPosition] = useState<LineChartLegendPosition>('top');
+    const [legendAlign, setLegendAlign] = useState<LineChartLegendAlign>('start');
     const [valueLabels, setValueLabels] = useState<LineChartValueLabels>('none');
     const [gridStyle, setGridStyle] = useState<LineChartGridStyle>('solid');
     const [areaFill, setAreaFill] = useState<LineChartAreaFill>('gradient');
@@ -133,6 +139,7 @@ const Playground: React.FC = () => {
             followPointer && 'tooltipFollowPointer',
             !dim && 'dimOnHover={false}',
             legendPosition !== 'top' && `legendPosition="${legendPosition}"`,
+            legendAlign !== 'start' && `legendAlign="${legendAlign}"`,
             zoomable && 'zoomable',
             navigator && 'showNavigator',
             height !== 280 && `height={${height}}`,
@@ -163,6 +170,7 @@ const Playground: React.FC = () => {
         followPointer,
         dim,
         legendPosition,
+        legendAlign,
         zoomable,
         navigator,
         height,
@@ -190,6 +198,7 @@ const Playground: React.FC = () => {
                         {select('Tooltip', tooltipItems, tooltipMode, (next) => setTooltipMode(next as LineChartTooltipMode))}
                         {select('Crosshair', crosshairItems, crosshair, (next) => setCrosshair(next as LineChartCrosshair))}
                         {select('Legend', legendItems, legendPosition, (next) => setLegendPosition(next as LineChartLegendPosition))}
+                        {select('Legend align', legendAlignItems, legendAlign, (next) => setLegendAlign(next as LineChartLegendAlign))}
                         {select('Value labels', labelItems, valueLabels, (next) => setValueLabels(next as LineChartValueLabels))}
                         {select('Grid', gridItems, gridStyle, (next) => setGridStyle(next as LineChartGridStyle))}
                         {select('Area fill', fillItems, areaFill, (next) => setAreaFill(next as LineChartAreaFill))}
@@ -254,6 +263,7 @@ const Playground: React.FC = () => {
                             tooltipFollowPointer={followPointer}
                             dimOnHover={dim}
                             legendPosition={legendPosition}
+                            legendAlign={legendAlign}
                             zoomable={zoomable}
                             showNavigator={navigator}
                             height={height}

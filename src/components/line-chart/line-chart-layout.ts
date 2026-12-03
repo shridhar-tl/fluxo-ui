@@ -40,6 +40,7 @@ export interface TickShape {
     value: number;
     position: number;
     label: string;
+    fullLabel: string;
     showLabel: boolean;
     major: boolean;
 }
@@ -138,6 +139,8 @@ export interface LineChartLayout {
     xTicks: TickShape[];
     xRotation: 0 | 45 | 90;
     xLabelOffset: number;
+    customXLabels: boolean;
+    xLabelSlot: { top: number; width: number; height: number };
     secondaryTickOffset: number;
     zeroLine: number | null;
     series: SeriesShape[];
@@ -200,12 +203,15 @@ export interface LineChartLayoutInput {
     secondaryMin?: number;
     secondaryMax?: number;
     tickCount?: number;
+    integerTicks?: boolean;
     xTickCount?: number;
     showYAxis: boolean;
     showXAxis: boolean;
     axisFontSize: number;
     valueFontSize: number;
     xLabelRotation: LineChartLabelRotation;
+    customXSize: number | null;
+    customXSpacing: number | null;
     yAxisLabel?: string;
     xAxisLabel?: string;
     secondaryAxisLabel?: string;
@@ -239,6 +245,7 @@ const zoneBleed = 1e5;
 const endLabelGap = 6;
 const minDownsample = 64;
 const axisRowSize = (font: number) => Math.max(16, Math.round(font + 13));
+const customSlotGap = 4;
 
 const emptyExtent = (): ValueExtent => ({ min: Number.POSITIVE_INFINITY, max: Number.NEGATIVE_INFINITY });
 
@@ -283,6 +290,9 @@ const resolveRotation = (setting: LineChartLabelRotation, widest: number, spacin
     return spacing >= font + 4 ? 45 : 90;
 };
 
+const categoryStrideFloor = (tickCount: number, xTickCount: number | undefined): number =>
+    xTickCount !== undefined && xTickCount >= 1 ? Math.max(1, Math.ceil(tickCount / Math.floor(xTickCount))) : 1;
+
 interface RawXTick {
     value: number;
     label: string;
@@ -314,7 +324,10 @@ const buildRawXTicks = (input: LineChartLayoutInput, from: number, to: number, p
 const buildYTicks = (domain: ValueDomain, scale: (v: number) => number, format: (v: number) => string, font: number): TickShape[] => {
     const spacing = domain.ticks.length > 1 ? Math.abs(scale(domain.ticks[1]) - scale(domain.ticks[0])) : Infinity;
     const stride = labelStride(font + 2, spacing, 4);
-    return domain.ticks.map((value, i) => ({ value, position: scale(value), label: format(value), showLabel: i % stride === 0, major: false }));
+    return domain.ticks.map((value, i) => {
+        const label = format(value);
+        return { value, position: scale(value), label, fullLabel: label, showLabel: i % stride === 0, major: false };
+    });
 };
 
 const widestTick = (domain: ValueDomain, format: (v: number) => string, font: number) =>
@@ -405,6 +418,7 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
     });
     const yExtent = finalExtent(primaryExtent);
     const percent = mode === 'percent';
+    const integerTicks = Boolean(input.integerTicks) && !percent;
     const yMinOverride = input.min ?? (percent && yExtent.min >= 0 ? 0 : undefined);
     const yMaxOverride = input.max ?? (percent && yExtent.max <= 100 && yExtent.max > 0 ? 100 : undefined);
 
@@ -424,24 +438,33 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
     const roughTicks = input.showXAxis ? buildRawXTicks(input, from, to, roughWidth, last) : [];
     let rotation: 0 | 45 | 90 = 0;
     let widestX = 0;
+    const customSize = input.showXAxis && input.customXSize !== null ? Math.max(8, input.customXSize) : null;
     if (input.showXAxis && roughTicks.length) {
         widestX = Math.min(labelCap, roughTicks.reduce((acc, tick) => Math.max(acc, estimateTextWidth(tick.label, font)), 0));
-        const spacing = categorical ? roughWidth / Math.max(1, span) : roughWidth / Math.max(1, roughTicks.length);
+    }
+    const customSpacing = customSize === null ? 0 : (input.customXSpacing ?? widestX);
+    if (input.showXAxis && roughTicks.length && customSize === null) {
+        const spacing = categorical ? (roughWidth / Math.max(1, span)) * categoryStrideFloor(roughTicks.length, input.xTickCount) : roughWidth / Math.max(1, roughTicks.length);
         rotation = categorical || input.xLabelRotation !== 'auto' ? resolveRotation(input.xLabelRotation, widestX, spacing, font) : 0;
     }
-    const xAxisSpace = !input.showXAxis ? hiddenAxisSize : rotation === 0 ? axisRowSize(font) : rotation === 45 ? Math.ceil((widestX + font) * sin45) + 12 : widestX + 14;
+    const xAxisSpace = !input.showXAxis ? hiddenAxisSize : customSize !== null ? customSize : rotation === 0 ? axisRowSize(font) : rotation === 45 ? Math.ceil((widestX + font) * sin45) + 12 : widestX + 14;
     const top = edgePad + (anyValueLabels ? valueFont + 4 : 0) + (xRefLabels ? xReferenceLabelSpace : 0);
     const bottom = Math.max(top + 1, height - xAxisSpace - xTitleSpace);
     const plotHeight = bottom - top;
     const yTickTarget = input.tickCount ?? Math.min(10, Math.max(2, Math.round(plotHeight / 44)));
-    const yDomain = computeValueDomain(yExtent, yTickTarget, input.yScale, input.includeZero, yMinOverride, yMaxOverride);
+    const yDomain = computeValueDomain(yExtent, yTickTarget, input.yScale, input.includeZero, yMinOverride, yMaxOverride, integerTicks);
     const secondaryDomain = hasSecondary
-        ? computeValueDomain(finalExtent(secondaryExtent), Math.max(2, yDomain.ticks.length - 1), input.yScale, input.includeZero, input.secondaryMin, input.secondaryMax)
+        ? computeValueDomain(finalExtent(secondaryExtent), Math.max(2, yDomain.ticks.length - 1), input.yScale, input.includeZero, input.secondaryMin, input.secondaryMax, integerTicks)
         : null;
     const tickWidth = input.showYAxis ? widestTick(yDomain, input.formatTick, font) : 0;
-    const firstXLabel = categorical && roughTicks.length ? Math.min(labelCap, estimateTextWidth(roughTicks[0].label, font)) * (rotation === 0 ? 0.5 : rotation === 45 ? sin45 : 0) : 0;
+    const firstXLabel = customSize !== null ? (categorical && roughTicks.length ? customSpacing / 2 : 0) : categorical && roughTicks.length ? Math.min(labelCap, estimateTextWidth(roughTicks[0].label, font)) * (rotation === 0 ? 0.5 : rotation === 45 ? sin45 : 0) : 0;
     const left = Math.max((input.showYAxis ? Math.min(Math.max(28, tickWidth + 12), Math.max(28, width * 0.35)) : edgePad) + yTitleSpace, Math.ceil(firstXLabel) + edgePad);
-    const lastXLabel = roughTicks.length && rotation === 0 && !input.endLabels && !secondaryDomain ? Math.min(labelCap, estimateTextWidth(roughTicks[roughTicks.length - 1].label, font)) / 2 : 0;
+    const lastXLabel =
+        roughTicks.length && rotation === 0 && !input.endLabels && !secondaryDomain
+            ? customSize !== null
+                ? customSpacing / 2
+                : Math.min(labelCap, estimateTextWidth(roughTicks[roughTicks.length - 1].label, font)) / 2
+            : 0;
     const secondaryWidth = secondaryDomain ? (input.showYAxis ? Math.min(widestTick(secondaryDomain, input.formatSecondaryTick, font) + 12, width * 0.3) : edgePad) + secondaryTitleSpace : 0;
     const rightSpace = Math.max(12, lastXLabel + 4, secondaryWidth + (endWidth ? endWidth : 0), endWidth);
     const plot: PlotArea = { left, top, right: Math.max(left + 1, width - rightSpace), bottom };
@@ -455,18 +478,24 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
     const rawXTicks = input.showXAxis ? buildRawXTicks(input, from, to, plotWidth, last) : [];
     let xStride = 1;
     let xLabelMax = labelCap;
+    let xSpacing = plotWidth;
     if (rawXTicks.length > 1) {
         const spacing = Math.abs(xToPixel(rawXTicks[1].value) - xToPixel(rawXTicks[0].value));
-        if (rotation === 0) {
+        xSpacing = spacing;
+        const minStride = categorical ? categoryStrideFloor(rawXTicks.length, input.xTickCount) : 1;
+        if (customSize !== null) {
+            xStride = Math.max(minStride, customSpacing > 0 ? labelStride(customSpacing, spacing, customSlotGap) : 1);
+        } else if (rotation === 0) {
             const widest = rawXTicks.reduce((acc, tick) => Math.max(acc, estimateTextWidth(tick.label, font)), 0);
-            xStride = labelStride(Math.min(widest, labelCap), spacing, 8);
+            xStride = Math.max(minStride, labelStride(Math.min(widest, labelCap), spacing, 8));
             xLabelMax = categorical ? Math.max(12, Math.min(labelCap, xStride * spacing - 8)) : labelCap;
-        } else xStride = labelStride(rotation === 45 ? (font + 2) / sin45 : font + 2, spacing, 2);
+        } else xStride = Math.max(minStride, labelStride(rotation === 45 ? (font + 2) / sin45 : font + 2, spacing, 2));
     }
     const xTicks: TickShape[] = rawXTicks.map((tick, i) => ({
         value: tick.value,
         position: xToPixel(tick.value),
         label: truncateText(tick.label, xLabelMax, font),
+        fullLabel: tick.label,
         showLabel: (categorical ? tick.value : i) % xStride === 0 && tick.value >= from - 1e-9 && tick.value <= to + 1e-9,
         major: tick.major,
     }));
@@ -719,6 +748,12 @@ export const buildLineChartLayout = (input: LineChartLayoutInput): LineChartLayo
         xTicks,
         xRotation: rotation,
         xLabelOffset: plot.bottom + (rotation === 0 ? font + 6 : 10),
+        customXLabels: customSize !== null,
+        xLabelSlot: {
+            top: plot.bottom + customSlotGap,
+            width: customSize === null ? 0 : Math.max(0, Math.min(plotWidth, xStride * xSpacing - customSlotGap)),
+            height: customSize === null ? 0 : Math.max(0, customSize - customSlotGap - 2),
+        },
         secondaryTickOffset: plot.right + 8 + endWidth,
         zeroLine,
         series: seriesShapes,

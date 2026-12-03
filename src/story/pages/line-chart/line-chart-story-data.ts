@@ -203,3 +203,29 @@ export const stockData: LineChartDatum[] = (() => {
 
 export const formatCurrency = (value: number): string => `$${value.toFixed(2)}`;
 export const formatThousands = (value: number): string => (Math.abs(value) >= 1000 ? `${round2(value / 1000)}k` : String(round2(value)));
+
+export const teamVelocitySeries: LineChartSeries[] = [
+    { key: 'shipped', label: 'Stories shipped', area: true, curve: 'smooth' },
+    { key: 'planned', label: 'Stories planned', lineStyle: 'dashed', marker: 'none' },
+];
+
+export const teamVelocityData: LineChartDatum[] = [
+    { x: 'Jane Cooper', image: 'https://i.pravatar.cc/96?u=jane-cooper', values: { shipped: 14, planned: 12 } },
+    { x: 'Wade Warren', image: 'https://i.pravatar.cc/96?u=wade-warren', values: { shipped: 11, planned: 13 } },
+    { x: 'Esther Howard', image: 'https://i.pravatar.cc/96?u=esther-howard', values: { shipped: 16, planned: 15 } },
+    { x: 'Cameron Williamson', image: 'https://example.invalid/avatars/cameron.png', values: { shipped: 9, planned: 10 } },
+    { x: 'Brooklyn Simmons', image: 'https://i.pravatar.cc/96?u=brooklyn-simmons', values: { shipped: 12, planned: 11 } },
+    { x: 'Leslie Alexander', image: { name: 'Leslie Alexander', shape: 'rounded' }, values: { shipped: 8, planned: 9 } },
+    { x: 'Guy Hawkins', image: 'https://i.pravatar.cc/96?u=guy-hawkins', values: { shipped: 13, planned: 12 } },
+];
+
+export const deploySeries: LineChartSeries[] = [{ key: 'deploys', label: 'Deployments', curve: 'smooth', area: true }];
+
+export const deployData: LineChartDatum[] = (() => {
+    const random = createRandom(23);
+    return Array.from({ length: 28 }, (_, day) => {
+        const weekday = new Date(startOfYear + day * dayMs).getUTCDay();
+        const weekend = weekday === 0 || weekday === 6;
+        return { x: new Date(startOfYear + day * dayMs), values: { deploys: weekend ? Math.round(random() * 2) : 6 + Math.round(random() * 8) } };
+    });
+})();

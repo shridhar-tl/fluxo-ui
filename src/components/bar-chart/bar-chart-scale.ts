@@ -33,7 +33,7 @@ const roundToStep = (value: number, step: number): number => {
     return Object.is(rounded, -0) ? 0 : rounded;
 };
 
-export const computeValueDomain = (extent: ValueExtent, tickCount: number, minOverride?: number, maxOverride?: number): ValueDomain => {
+export const computeValueDomain = (extent: ValueExtent, tickCount: number, minOverride?: number, maxOverride?: number, integer = false): ValueDomain => {
     let fixedMin = finiteOrUndefined(minOverride);
     let fixedMax = finiteOrUndefined(maxOverride);
     if (fixedMin !== undefined && fixedMax !== undefined && fixedMin > fixedMax) [fixedMin, fixedMax] = [fixedMax, fixedMin];
@@ -45,7 +45,8 @@ export const computeValueDomain = (extent: ValueExtent, tickCount: number, minOv
         if (fixedMax === undefined) hi = lo + (Math.abs(lo) || 1);
         else lo = hi - (Math.abs(hi) || 1);
     }
-    const step = niceStep((hi - lo) / Math.max(1, tickCount));
+    const rawStep = niceStep((hi - lo) / Math.max(1, tickCount));
+    const step = integer ? Math.max(1, Math.ceil(rawStep)) : rawStep;
     const min = fixedMin ?? roundToStep(Math.floor(lo / step + 1e-9) * step, step);
     const max = fixedMax ?? roundToStep(Math.ceil(hi / step - 1e-9) * step, step);
     const ticks: number[] = [];

@@ -15,36 +15,38 @@ interface RadarChartDataTableProps {
 const RadarChartDataTableBase: React.FC<RadarChartDataTableProps> = ({ caption, data, series, ratios, axisLabel, formatValue, missingText }) => {
     if (!data.length || !series.length) return null;
     return (
-        <table className="eui-visually-hidden">
-            <caption>{caption}</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Axis</th>
-                    {series.map((s) => (
-                        <th key={s.key} scope="col">
-                            {s.label}
-                        </th>
-                    ))}
-                </tr>
-            </thead>
-            <tbody>
-                {data.map((datum, datumIndex) => (
-                    <tr key={`${datum.key ?? 'axis'}-${datumIndex}`}>
-                        <th scope="row">{axisLabel(datum, datumIndex)}</th>
-                        {series.map((s, j) => {
-                            const value = datum.values[s.key];
-                            return (
-                                <td key={s.key}>
-                                    {typeof value === 'number' && Number.isFinite(value)
-                                        ? formatValue(value, { datum, datumIndex, series: s, value, ratio: ratios[j]?.[datumIndex] ?? 0 })
-                                        : missingText}
-                                </td>
-                            );
-                        })}
+        <div className="eui-visually-hidden">
+            <table>
+                <caption>{caption}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Axis</th>
+                        {series.map((s) => (
+                            <th key={s.key} scope="col">
+                                {s.label}
+                            </th>
+                        ))}
                     </tr>
-                ))}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {data.map((datum, datumIndex) => (
+                        <tr key={`${datum.key ?? 'axis'}-${datumIndex}`}>
+                            <th scope="row">{axisLabel(datum, datumIndex)}</th>
+                            {series.map((s, j) => {
+                                const value = datum.values[s.key];
+                                return (
+                                    <td key={s.key}>
+                                        {typeof value === 'number' && Number.isFinite(value)
+                                            ? formatValue(value, { datum, datumIndex, series: s, value, ratio: ratios[j]?.[datumIndex] ?? 0 })
+                                            : missingText}
+                                    </td>
+                                );
+                            })}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
     );
 };
 

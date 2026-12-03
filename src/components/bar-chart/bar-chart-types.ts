@@ -7,6 +7,7 @@ export type BarChartMode = 'grouped' | 'stacked' | 'percent';
 export type BarChartColor = ToneColor | (string & {});
 export type BarChartTooltipMode = 'category' | 'bar' | 'none';
 export type BarChartLegendPosition = 'top' | 'bottom' | 'left' | 'right';
+export type BarChartLegendAlign = 'start' | 'center' | 'end';
 export type BarChartLabelRotation = 'auto' | 0 | 45 | 90;
 export type BarChartSeriesType = 'bar' | 'line';
 export type BarChartSeriesAxis = 'primary' | 'secondary';
@@ -20,6 +21,14 @@ export type BarChartColorBy = 'series' | 'category';
 export type BarChartGridStyle = 'solid' | 'dashed' | 'dotted';
 export type BarChartRadiusPosition = 'end' | 'both';
 export type BarChartTooltipSort = 'none' | 'ascending' | 'descending';
+export type BarChartImageShape = 'circle' | 'rounded' | 'square';
+
+export interface BarChartCategoryImage {
+    src?: string;
+    alt?: string;
+    name?: string;
+    shape?: BarChartImageShape;
+}
 
 export interface BarChartSeries {
     key: string;
@@ -44,6 +53,7 @@ export interface BarChartDatum {
     label: string;
     values: Record<string, number | null | undefined>;
     color?: BarChartColor;
+    image?: string | BarChartCategoryImage;
 }
 
 export interface BarChartReferenceLine {
@@ -58,6 +68,40 @@ export interface BarChartReferenceBand {
     to: number;
     label?: string;
     color?: BarChartColor;
+}
+
+export interface BarChartCategoryReferenceLine {
+    at: number;
+    label?: string;
+    color?: BarChartColor;
+    dashed?: boolean;
+}
+
+export interface BarChartCategoryReferenceBand {
+    from: number;
+    to: number;
+    label?: string;
+    color?: BarChartColor;
+}
+
+export interface BarChartResolvedImage {
+    src?: string;
+    alt?: string;
+    name: string;
+    shape: BarChartImageShape;
+}
+
+export interface BarChartCategoryLabelContext {
+    datum: BarChartDatum;
+    index: number;
+    label: string;
+    image: BarChartResolvedImage | null;
+    imageSize: number;
+    width: number;
+    height: number;
+    orientation: BarChartOrientation;
+    active: boolean;
+    renderDefault: () => React.ReactNode;
 }
 
 export interface BarChartBarInfo {
@@ -99,6 +143,11 @@ export interface BarChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     reverseCategories?: boolean;
     categoryLabelWidth?: number;
     categoryLabelRotation?: BarChartLabelRotation;
+    categoryLabelSize?: number;
+    categoryImageSize?: number;
+    categoryImageShape?: BarChartImageShape;
+    showCategoryImageLabel?: boolean;
+    renderCategoryLabel?: (context: BarChartCategoryLabelContext) => React.ReactNode;
     valueAxisLabel?: string;
     categoryAxisLabel?: string;
     secondaryAxisLabel?: string;
@@ -107,6 +156,7 @@ export interface BarChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     secondaryMin?: number;
     secondaryMax?: number;
     tickCount?: number;
+    integerTicks?: boolean;
     showGrid?: boolean;
     showCategoryGrid?: boolean;
     gridStyle?: BarChartGridStyle;
@@ -121,6 +171,7 @@ export interface BarChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     stackLabels?: BarChartStackLabels;
     showLegend?: boolean;
     legendPosition?: BarChartLegendPosition;
+    legendAlign?: BarChartLegendAlign;
     legendToggleable?: boolean;
     hiddenSeries?: string[];
     defaultHiddenSeries?: string[];
@@ -129,6 +180,8 @@ export interface BarChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     dimOnHover?: boolean;
     referenceLines?: BarChartReferenceLine[];
     referenceBands?: BarChartReferenceBand[];
+    categoryReferenceLines?: BarChartCategoryReferenceLine[];
+    categoryReferenceBands?: BarChartCategoryReferenceBand[];
     tooltipMode?: BarChartTooltipMode;
     tooltipSort?: BarChartTooltipSort;
     tooltipShowTotal?: boolean;

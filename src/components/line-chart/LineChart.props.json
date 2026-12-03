@@ -1,8 +1,8 @@
 {
   "lineChartProps": {
     "data": {
-      "type": "Array<{ key?: string; x: number | string | Date; label?: string; values: Record<string, number | null | undefined> }>",
-      "description": "Rows of the chart. x places the row on the x axis; values maps a series key to its value. null, undefined, NaN and Infinity are missing values and leave a gap (or are bridged with connectNulls). Rows on numeric and time axes are sorted by x automatically, and rows whose x cannot be read are skipped. label replaces the formatted x in tooltips, category ticks and the screen reader table."
+      "type": "Array<{ key?: string; x: number | string | Date; label?: string; values: Record<string, number | null | undefined>; image?: string | { src?: string; alt?: string; name?: string; shape?: 'circle' | 'rounded' | 'square' } }>",
+      "description": "Rows of the chart. x places the row on the x axis; values maps a series key to its value. null, undefined, NaN and Infinity are missing values and leave a gap (or are bridged with connectNulls). Rows on numeric and time axes are sorted by x automatically, and rows whose x cannot be read are skipped. label replaces the formatted x in tooltips, category ticks and the screen reader table. On a category x axis, image shows a picture in place of the tick label: pass an image URL, or an object with src, alt, the name used for the initials shown while the image loads or when it fails (defaults to the tick label), and shape."
     },
     "series": {
       "type": "Array<LineChartSeries>",
@@ -116,9 +116,14 @@
       "type": "number",
       "description": "Approximate number of value axis ticks. Defaults to one tick per ~44 pixels of plot height."
     },
+    "integerTicks": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps value-axis ticks on whole numbers, for counts that can never be fractional. The step never drops below 1. Ignored in percent mode."
+    },
     "xTickCount": {
       "type": "number",
-      "description": "Linear and time axes: approximate number of x ticks. Defaults to as many as fit without overlapping."
+      "description": "Approximate number of x ticks on linear and time axes. On a category axis it caps how many category labels are shown; every point is still plotted and labels are thinned further if they would overlap. Defaults to as many as fit without overlapping."
     },
     "showGrid": {
       "type": "boolean",
@@ -182,6 +187,30 @@
       "default": "'auto'",
       "description": "Rotation of x tick labels. auto rotates crowded category labels to 45° or 90°. Labels that still collide are thinned out evenly; long category labels are truncated with the full text in a native tooltip."
     },
+    "xLabelSize": {
+      "type": "number",
+      "default": "image size + 10 (+ one text row when showXImageLabel) / 40 with renderXLabel only",
+      "description": "Pixel height reserved below the plot for x axis images and custom labels. Set it to fit the content returned by renderXLabel."
+    },
+    "xImageSize": {
+      "type": "number",
+      "default": "32",
+      "description": "Size in pixels of the x axis images set with data[].image. When the images do not fit side by side, only every n-th tick shows its image."
+    },
+    "xImageShape": {
+      "type": "'circle' | 'rounded' | 'square'",
+      "default": "'circle'",
+      "description": "Shape of the x axis images. A shape set on a single data[].image overrides it."
+    },
+    "showXImageLabel": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the tick text below its image. Long text is cut off with an ellipsis and the full text shows on hover."
+    },
+    "renderXLabel": {
+      "type": "(context: LineChartXLabelContext) => React.ReactNode",
+      "description": "Renders each visible x axis tick label, so any content can be shown there: avatars, icons, badges or links. Works on every x axis type; on a category axis the context includes the row and its image. The content is placed in a box of context.width × context.height pixels centered on the tick; reserve height with xLabelSize. Return undefined to keep the built-in label for a tick, null to show nothing, or wrap context.renderDefault() to extend the built-in label. Labels are HTML, so they can be interactive; on a category axis, hovering a label highlights its row and clicking it calls onIndexClick, so call event.stopPropagation() in your own buttons or links to keep the row unselected. The chart’s screen reader table already announces every row, so decorative content needs no accessible text."
+    },
     "yAxisLabel": {
       "type": "string",
       "description": "Title of the primary value axis."
@@ -213,6 +242,11 @@
       "type": "'top' | 'bottom' | 'left' | 'right'",
       "default": "'top'",
       "description": "Legend placement. left and right stack the legend beside the chart on screens wider than the small breakpoint."
+    },
+    "legendAlign": {
+      "type": "'start' | 'center' | 'end'",
+      "default": "'start' for a top legend, 'center' for a bottom legend",
+      "description": "Horizontal alignment of the legend entries when the legend is above or below the plot. Ignored for left and right legends."
     },
     "legendToggleable": {
       "type": "boolean",
@@ -364,7 +398,7 @@
     },
     "onIndexClick": {
       "type": "(info: LineChartIndexInfo) => void",
-      "description": "Called with every visible point at the clicked or selected x."
+      "description": "Called with every visible point at the clicked or selected x. On a category axis, clicking an x axis label also calls it."
     },
     "onHover": {
       "type": "(info: LineChartIndexInfo | null) => void",
@@ -517,6 +551,52 @@
     "total": {
       "type": "number",
       "description": "Sum of the values in points."
+    }
+  },
+  "lineChartXLabelContext": {
+    "value": {
+      "type": "number",
+      "description": "Position of the tick: the row position on a category axis, the number on a linear axis, or the timestamp on a time axis."
+    },
+    "label": {
+      "type": "string",
+      "description": "Full text of the tick label."
+    },
+    "datum": {
+      "type": "LineChartDatum | null",
+      "description": "On a category axis, the row of the tick; otherwise null."
+    },
+    "datumIndex": {
+      "type": "number | null",
+      "description": "On a category axis, the index of the row in data; otherwise null."
+    },
+    "image": {
+      "type": "{ src?: string; alt?: string; name: string; shape: 'circle' | 'rounded' | 'square' } | null",
+      "description": "The resolved data[].image with defaults applied, or null when the tick has none."
+    },
+    "imageSize": {
+      "type": "number",
+      "description": "Size in pixels the built-in image uses."
+    },
+    "width": {
+      "type": "number",
+      "description": "Width in pixels of the box the label is placed in."
+    },
+    "height": {
+      "type": "number",
+      "description": "Height in pixels of the box the label is placed in."
+    },
+    "major": {
+      "type": "boolean",
+      "description": "Time axes: true for ticks that start a larger unit, such as the first day of a month."
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Category axes: true while the row is hovered or focused."
+    },
+    "renderDefault": {
+      "type": "() => React.ReactNode",
+      "description": "Returns the built-in label (image and/or text) so it can be wrapped or combined with other content."
     }
   }
 }

@@ -11,6 +11,7 @@ export interface DonutChartLegendItem {
     color: DonutChartColor;
     hidden: boolean;
     valueText: string;
+    percentText: string;
 }
 
 interface DonutChartLegendProps {
@@ -34,7 +35,13 @@ const DonutChartLegendBase: React.FC<DonutChartLegendProps> = ({ items, toggleab
                 <>
                     <DonutChartSwatch color={item.color} />
                     <span className="eui-donut-chart-legend-label">{item.label}</span>
-                    {item.valueText && <span className="eui-donut-chart-legend-value">{item.valueText}</span>}
+                    {(item.valueText || item.percentText) && (
+                        <span className="eui-donut-chart-legend-value">
+                            {item.valueText}
+                            {item.valueText && item.percentText && <span className="eui-donut-chart-legend-percent">{item.percentText}</span>}
+                            {!item.valueText && item.percentText}
+                        </span>
+                    )}
                 </>
             );
             const itemClass = cn('eui-donut-chart-legend-item', { 'eui-donut-chart-legend-item-hidden': item.hidden });

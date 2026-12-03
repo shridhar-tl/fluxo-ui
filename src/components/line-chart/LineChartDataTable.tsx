@@ -22,38 +22,40 @@ const LineChartDataTableBase: React.FC<LineChartDataTableProps> = ({ caption, pr
     for (let i = 0; i < count; i++) rows.push(i);
     const truncated = count < prepared.xs.length;
     return (
-        <table className="eui-visually-hidden">
-            <caption>{truncated ? `${caption}. Showing the first ${count} of ${prepared.xs.length} rows; use the arrow keys on the chart to read every point.` : caption}</caption>
-            <thead>
-                <tr>
-                    <th scope="col">{xHeader}</th>
-                    {series.map((s) => (
-                        <th key={`${s.series.key}-${s.index}`} scope="col">
-                            {s.series.label}
-                        </th>
-                    ))}
-                </tr>
-            </thead>
-            <tbody>
-                {rows.map((position) => {
-                    const datumIndex = prepared.order[position];
-                    const datum = data[datumIndex];
-                    return (
-                        <tr key={`${datum.key ?? 'r'}-${datumIndex}`}>
-                            <th scope="row">{formatTitle(position)}</th>
-                            {series.map((s) => {
-                                const value = s.values[position];
-                                return (
-                                    <td key={`${s.series.key}-${s.index}`}>
-                                        {Number.isNaN(value) ? missingText : formatValue(value, { datum, datumIndex, series: s.series, value, share: null })}
-                                    </td>
-                                );
-                            })}
-                        </tr>
-                    );
-                })}
-            </tbody>
-        </table>
+        <div className="eui-visually-hidden">
+            <table>
+                <caption>{truncated ? `${caption}. Showing the first ${count} of ${prepared.xs.length} rows; use the arrow keys on the chart to read every point.` : caption}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{xHeader}</th>
+                        {series.map((s) => (
+                            <th key={`${s.series.key}-${s.index}`} scope="col">
+                                {s.series.label}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map((position) => {
+                        const datumIndex = prepared.order[position];
+                        const datum = data[datumIndex];
+                        return (
+                            <tr key={`${datum.key ?? 'r'}-${datumIndex}`}>
+                                <th scope="row">{formatTitle(position)}</th>
+                                {series.map((s) => {
+                                    const value = s.values[position];
+                                    return (
+                                        <td key={`${s.series.key}-${s.index}`}>
+                                            {Number.isNaN(value) ? missingText : formatValue(value, { datum, datumIndex, series: s.series, value, share: null })}
+                                        </td>
+                                    );
+                                })}
+                            </tr>
+                        );
+                    })}
+                </tbody>
+            </table>
+        </div>
     );
 };
 
