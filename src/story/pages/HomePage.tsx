@@ -114,6 +114,7 @@ const previewMap: Record<string, () => Promise<{ default: React.ComponentType }>
     '/components/shimmer': () => import('./shimmer/ProfileCard'),
     '/components/tree-view': () => import('./tree-view/BasicUsage'),
     '/components/tree-table': () => import('./tree-table/BasicUsage'),
+    '/components/column-resizer': () => import('./column-resizer/BasicUsage'),
     '/components/timeline': () => import('./timeline/BasicUsage'),
     '/components/carousel': () => import('./carousel/BasicUsage'),
     '/components/pivot-table': () => import('./pivot-table/BasicUsage'),
@@ -434,6 +435,12 @@ const dataReportComponents: Omit<ComponentCardProps, 'isDark'>[] = [
         title: 'Tree Table',
         description: 'Virtualized hierarchical data grid with lazy loading, selection, editing and aggregation',
         path: '/components/tree-table',
+        badge: 'New',
+    },
+    {
+        title: 'Column Resizer',
+        description: 'Drag and keyboard handle that resizes table header columns',
+        path: '/components/column-resizer',
         badge: 'New',
     },
     {

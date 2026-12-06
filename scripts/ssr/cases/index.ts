@@ -31,6 +31,7 @@ import { collapsiblePanelGroupSsr } from './collapsible-panel-group.ssr';
 import { collapsiblePanelSsr } from './collapsible-panel.ssr';
 import { collapsibleTabsSsr } from './collapsible-tabs.ssr';
 import { colorPickerSsr } from './color-picker.ssr';
+import { columnResizerSsr } from './column-resizer.ssr';
 import { commandPaletteSsr } from './command-palette.ssr';
 import { confirmPopoverManagerSsr } from './confirm-popover-manager.ssr';
 import { contextMenuManagerSsr } from './context-menu-manager.ssr';
@@ -180,6 +181,7 @@ export const ssrSuites: SsrSuite[] = [
     collapsiblePanelSsr,
     collapsibleTabsSsr,
     colorPickerSsr,
+    columnResizerSsr,
     commandPaletteSsr,
     confirmPopoverManagerSsr,
     contextMenuManagerSsr,

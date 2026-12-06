@@ -32,6 +32,8 @@ export interface ViewerContext {
     datasourcePlugins?: DatasourcePlugin[];
     /** Host-supplied report components. */
     componentPlugins?: ReportComponentPlugin[];
+    columnWidths?: Record<string, Record<string, number>>;
+    reorderableColumns?: boolean;
     onColumnResize?: (componentId: string, columnId: string, width: number) => void;
     onColumnReorder?: (componentId: string, columnIds: string[]) => void;
     /** Drill-through. Performs the variable write AND fires the host notification. */

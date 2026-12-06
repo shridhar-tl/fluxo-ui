@@ -272,6 +272,11 @@ export interface ReportViewerProps {
     subReportDefinitions?: SubReportDefinition[];
     /** Per-instance built-in fields. Merged with `initReportBuilder({ builtInFields })` registrations. */
     builtInFields?: BuiltInFieldDefinition[];
+    /** Column widths in pixels, keyed by table component id and then by column id. They take precedence over the widths in the definition. */
+    columnWidths?: Record<string, Record<string, number>>;
+    /** Lets the user drag table column headers to change their order. Defaults to true. */
+    reorderableColumns?: boolean;
+    /** Fires once the user finishes resizing a table column. */
     onColumnResize?: (componentId: string, columnId: string, width: number) => void;
     onColumnReorder?: (componentId: string, columnIds: string[]) => void;
     onDrillThrough?: (parameterName: string, value: unknown) => void;

@@ -81,6 +81,7 @@ const DemoShowcasePage = React.lazy(() => import('./story/pages/demo-showcase/De
 
 const TreeViewPage = React.lazy(() => import('./story/pages/tree-view/TreeViewPage'));
 const TreeTablePage = React.lazy(() => import('./story/pages/tree-table/TreeTablePage'));
+const ColumnResizerPage = React.lazy(() => import('./story/pages/column-resizer/ColumnResizerPage'));
 const TimelinePage = React.lazy(() => import('./story/pages/timeline/TimelinePage'));
 const FileUploadPage = React.lazy(() => import('./story/pages/file-upload/FileUploadPage'));
 const CarouselPage = React.lazy(() => import('./story/pages/carousel/CarouselPage'));
@@ -667,6 +668,7 @@ const App: React.FC = () => {
                     />
                     <Route path="/components/tree-view" element={<LayoutWrapper><TreeViewPage /></LayoutWrapper>} />
                     <Route path="/components/tree-table" element={<LayoutWrapper><TreeTablePage /></LayoutWrapper>} />
+                    <Route path="/components/column-resizer" element={<LayoutWrapper><ColumnResizerPage /></LayoutWrapper>} />
                     <Route path="/components/timeline" element={<LayoutWrapper><TimelinePage /></LayoutWrapper>} />
                     <Route path="/components/file-upload" element={<LayoutWrapper><FileUploadPage /></LayoutWrapper>} />
                     <Route path="/components/carousel" element={<LayoutWrapper><CarouselPage /></LayoutWrapper>} />

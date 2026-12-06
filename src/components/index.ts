@@ -77,6 +77,7 @@ export * from './pivot-table';
 export * from './slider';
 export * from './rating';
 export * from './color-picker';
+export * from './column-resizer';
 export * from './time-picker';
 export { InputGroup } from './InputGroup';
 export { InputSwitch } from './InputSwitch';

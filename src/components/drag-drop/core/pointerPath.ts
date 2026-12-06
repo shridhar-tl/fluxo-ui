@@ -1,5 +1,6 @@
 import { dispatchEnd, dispatchPoint, getLastInnermostId, getLastPosition } from './dispatcher';
 import { createFloatingPreview, FloatingPreviewHandle } from './dragPreview';
+import { isInDragIgnoreZone } from './ignoreZone';
 import { resolveTargetIndex } from './positioning';
 import {
     getActiveDrag,
@@ -59,6 +60,7 @@ export function attachPointerSource(
         const handle = getHandleNode();
         if (!handle) return;
         if (!(ev.target instanceof Node) || !handle.contains(ev.target)) return;
+        if (isInDragIgnoreZone(ev.target, node)) return;
 
         const spec = getSpec();
         const rect = node.getBoundingClientRect();

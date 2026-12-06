@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T09:28:02.573Z",
+  "generatedAt": "2026-12-06T08:20:17.854Z",
   "sourceRoot": "src",
   "components": [
     {
@@ -968,6 +968,37 @@
       }
     },
     {
+      "id": "column-resizer",
+      "name": "ColumnResizer",
+      "kind": "directory",
+      "sourcePath": "components/column-resizer",
+      "entryFile": "components/column-resizer/index.ts",
+      "files": [
+        "ColumnResizer.tsx",
+        "column-resizer.scss",
+        "index.ts"
+      ],
+      "category": "Data & Reports",
+      "label": "Column Resizer",
+      "description": "",
+      "private": false,
+      "dependencies": {
+        "components": [
+          "drag-drop"
+        ],
+        "hooks": [],
+        "utils": [],
+        "shared": [
+          "styles"
+        ],
+        "external": [
+          "classnames",
+          "react"
+        ],
+        "optionalPeers": []
+      }
+    },
+    {
       "id": "command-palette",
       "name": "CommandPalette",
       "kind": "directory",
@@ -1433,6 +1464,7 @@
         "core/dragPreview.ts",
         "core/hitTest.ts",
         "core/html5Path.ts",
+        "core/ignoreZone.ts",
         "core/index.ts",
         "core/install.ts",
         "core/pointerPath.ts",
@@ -3458,6 +3490,7 @@
           "checkbox",
           "chips",
           "color-picker",
+          "column-resizer",
           "date-range",
           "docked-layout",
           "donut-chart",
@@ -4521,6 +4554,8 @@
         "components": [
           "button",
           "checkbox",
+          "column-resizer",
+          "drag-drop",
           "shimmer",
           "text-input"
         ],

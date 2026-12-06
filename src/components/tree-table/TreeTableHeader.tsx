@@ -4,6 +4,8 @@ import cn from 'classnames';
 
 import { ArrowDownIcon, ArrowUpIcon, SortBothIcon } from '../../assets/icons';
 import { Checkbox } from '../Checkbox';
+import { ColumnResizer } from '../column-resizer/ColumnResizer';
+import { isInDragIgnoreZone } from '../drag-drop/core/ignoreZone';
 import { TextInput } from '../TextInput';
 import type { RowCheckState } from './tree-table-internal';
 import type { TreeTableLabels, TreeTableRowData, TreeTableSort } from './tree-table-types';
@@ -50,90 +52,6 @@ const cellClasses = <T extends TreeTableRowData>(entry: ResolvedColumn<T>, extra
         },
         extra,
     );
-
-interface ResizeHandleProps {
-    columnKey: string;
-    label: string;
-    minWidth: number;
-    maxWidth: number;
-    onResize: (key: string, width: number) => void;
-    onResizeEnd: (key: string, width: number) => void;
-}
-
-function ResizeHandle({ columnKey, label, minWidth, maxWidth, onResize, onResizeEnd }: ResizeHandleProps) {
-    const dragRef = useRef<{ startX: number; startWidth: number; width: number; frame: number } | null>(null);
-    const [current, setCurrent] = useState<number | null>(null);
-
-    const measure = (element: HTMLElement) => element.parentElement?.getBoundingClientRect().width ?? minWidth;
-    const clamp = (value: number) => Math.round(Math.min(Math.max(value, minWidth), maxWidth));
-
-    const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-        if (event.button !== 0) return;
-        event.preventDefault();
-        event.stopPropagation();
-        event.currentTarget.setPointerCapture(event.pointerId);
-        const startWidth = measure(event.currentTarget);
-        dragRef.current = { startX: event.clientX, startWidth, width: startWidth, frame: 0 };
-    };
-
-    const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-        const drag = dragRef.current;
-        if (!drag) return;
-        drag.width = clamp(drag.startWidth + event.clientX - drag.startX);
-        if (drag.frame) return;
-        drag.frame = requestAnimationFrame(() => {
-            if (!dragRef.current) return;
-            dragRef.current.frame = 0;
-            onResize(columnKey, dragRef.current.width);
-            setCurrent(dragRef.current.width);
-        });
-    };
-
-    const finish = (event: React.PointerEvent<HTMLDivElement>) => {
-        const drag = dragRef.current;
-        if (!drag) return;
-        if (drag.frame) cancelAnimationFrame(drag.frame);
-        if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-        dragRef.current = null;
-        onResize(columnKey, drag.width);
-        onResizeEnd(columnKey, drag.width);
-        setCurrent(drag.width);
-    };
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        event.stopPropagation();
-        const step = (event.shiftKey ? 50 : 10) * (event.key === 'ArrowLeft' ? -1 : 1);
-        const next = clamp(measure(event.currentTarget) + step);
-        onResize(columnKey, next);
-        onResizeEnd(columnKey, next);
-        setCurrent(next);
-    };
-
-    return (
-        <div
-            role="separator"
-            aria-orientation="vertical"
-            aria-label={label}
-            aria-valuenow={current ?? undefined}
-            aria-valuemin={minWidth}
-            aria-valuemax={Number.isFinite(maxWidth) ? maxWidth : undefined}
-            tabIndex={0}
-            className="eui-tree-table-resizer"
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={finish}
-            onPointerCancel={finish}
-            onKeyDown={handleKeyDown}
-            onClick={(event) => event.stopPropagation()}
-            onDragStart={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-            }}
-        />
-    );
-}
 
 interface FilterCellProps<T extends TreeTableRowData> {
     entry: ResolvedColumn<T>;
@@ -202,6 +120,7 @@ function TreeTableHeaderInner<T extends TreeTableRowData>({
     onFilterChange,
 }: TreeTableHeaderProps<T>) {
     const dragKeyRef = useRef<string | null>(null);
+    const pressedInIgnoreZoneRef = useRef(false);
     const [dropTarget, setDropTarget] = useState<{ key: string; after: boolean } | null>(null);
     const groupRows = layout.groups ? 1 : 0;
 
@@ -269,9 +188,16 @@ function TreeTableHeaderInner<T extends TreeTableRowData>({
                             )}
                             style={entry.stickyStyle}
                             draggable={movable}
+                            onPointerDownCapture={(event) => {
+                                pressedInIgnoreZoneRef.current = isInDragIgnoreZone(event.target, event.currentTarget);
+                            }}
                             onDragStart={
                                 movable
                                     ? (event) => {
+                                          if (pressedInIgnoreZoneRef.current) {
+                                              event.preventDefault();
+                                              return;
+                                          }
                                           dragKeyRef.current = entry.key;
                                           event.dataTransfer.effectAllowed = 'move';
                                           event.dataTransfer.setData('text/plain', '');
@@ -341,13 +267,12 @@ function TreeTableHeaderInner<T extends TreeTableRowData>({
                                 )}
                             </div>
                             {resizable && column.resizable !== false && (
-                                <ResizeHandle
-                                    columnKey={entry.key}
+                                <ColumnResizer
                                     label={`${labels.resizeColumn} ${label}`}
                                     minWidth={column.minWidth ?? 48}
                                     maxWidth={column.maxWidth ?? Infinity}
-                                    onResize={onResize}
-                                    onResizeEnd={onResizeEnd}
+                                    onResize={(width) => onResize(entry.key, width)}
+                                    onResizeEnd={(width) => onResizeEnd(entry.key, width)}
                                 />
                             )}
                         </div>

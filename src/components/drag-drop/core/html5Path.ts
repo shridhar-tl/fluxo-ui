@@ -1,5 +1,6 @@
 import { dispatchEnd, dispatchPoint, getLastInnermostId, getLastPosition } from './dispatcher';
 import { getEmptyDragImage } from './dragPreview';
+import { isInDragIgnoreZone } from './ignoreZone';
 import {
     getActiveDrag,
     getDropNode,
@@ -26,6 +27,11 @@ export function attachHtml5Source(
     onEnd: () => void,
 ): AttachResult {
     const handleState: HandleState = { pressed: false, handle: null };
+    let pressedInIgnoreZone = false;
+
+    const onNodePointerDown = (ev: PointerEvent) => {
+        pressedInIgnoreZone = isInDragIgnoreZone(ev.target, node);
+    };
 
     const onHandlePointerDown = (ev: PointerEvent) => {
         handleState.pressed = true;
@@ -59,7 +65,7 @@ export function attachHtml5Source(
 
     const onDragStart = (ev: DragEvent) => {
         const spec = getSpec();
-        if (!spec.canDrag) {
+        if (!spec.canDrag || pressedInIgnoreZone) {
             ev.preventDefault();
             return;
         }
@@ -178,12 +184,14 @@ export function attachHtml5Source(
         onEnd();
     };
 
+    node.addEventListener('pointerdown', onNodePointerDown, true);
     node.addEventListener('dragstart', onDragStart);
     node.addEventListener('drag', onDrag);
     node.addEventListener('dragend', onDragEnd);
 
     return {
         detach() {
+            node.removeEventListener('pointerdown', onNodePointerDown, true);
             node.removeEventListener('dragstart', onDragStart);
             node.removeEventListener('drag', onDrag);
             node.removeEventListener('dragend', onDragEnd);

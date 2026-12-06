@@ -1,0 +1,41 @@
+{
+  "columnResizerProps": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the handle, such as \"Resize Summary column\"."
+    },
+    "onResizeEnd": {
+      "type": "(width: number) => void",
+      "required": true,
+      "description": "Called with the final width in pixels when the user releases the handle or presses an arrow key. Save the width here."
+    },
+    "onResize": {
+      "type": "(width: number) => void",
+      "description": "Called with the width in pixels on every animation frame while the handle is dragged. Apply the width here to resize the column live."
+    },
+    "onReset": {
+      "type": "() => void",
+      "description": "Called when the user double-clicks the handle. Clear the saved width here to return the column to its natural size."
+    },
+    "minWidth": {
+      "type": "number",
+      "default": "48",
+      "description": "Smallest width in pixels the column can be dragged to."
+    },
+    "maxWidth": {
+      "type": "number",
+      "default": "Infinity",
+      "description": "Largest width in pixels the column can be dragged to."
+    },
+    "keyboardStep": {
+      "type": "number",
+      "default": "10",
+      "description": "Pixels added or removed by the Left and Right arrow keys. Holding Shift moves five steps at once."
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS class for the handle."
+    }
+  }
+}

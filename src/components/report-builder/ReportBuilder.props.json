@@ -133,9 +133,18 @@
             "type": "SubReportDefinition[]",
             "description": "Available sub-report definitions for recursive rendering."
         },
+        "columnWidths": {
+            "type": "Record<string, Record<string, number>>",
+            "description": "Column widths in pixels, keyed by table component id and then by column id. They take precedence over the widths in the definition."
+        },
+        "reorderableColumns": {
+            "type": "boolean",
+            "default": "true",
+            "description": "Lets the user drag table column headers to change their order."
+        },
         "onColumnResize": {
             "type": "(componentId, columnId, width) => void",
-            "description": "Fires when user resizes a table column."
+            "description": "Fires once the user finishes resizing a table column."
         },
         "onColumnReorder": {
             "type": "(componentId, columnIds) => void",

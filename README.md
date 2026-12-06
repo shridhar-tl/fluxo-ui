@@ -221,6 +221,7 @@ function Counter() {
 | Pivot Table    | Aggregation, pivoting, expand/collapse                                                   |
 | TreeView       | Hierarchical tree with expand/collapse                                                   |
 | Tree Table     | Virtualized hierarchical data grid with lazy loading, selection, editing and aggregation |
+| Column Resizer | Drag and keyboard handle that resizes table header columns                               |
 | PDF Toolkit    | Generate PDF documents from code or from an existing HTML table                          |
 | Report Builder | Visual report designer with datasource plugins, parameters, and JSON export              |
 | Report Viewer  | Renders report definitions with sorting, drill-through, PDF export, and parameters       |

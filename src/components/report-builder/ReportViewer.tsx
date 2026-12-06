@@ -76,6 +76,8 @@ export const ReportViewer: React.FC<ReportViewerProps> = ({
     parameterPanel,
     subReportDefinitions,
     builtInFields,
+    columnWidths,
+    reorderableColumns,
     onColumnResize,
     onColumnReorder,
     onDrillThrough,
@@ -377,6 +379,8 @@ export const ReportViewer: React.FC<ReportViewerProps> = ({
         subReportChain: [definition.id],
         datasourcePlugins,
         componentPlugins,
+        columnWidths,
+        reorderableColumns,
         onColumnResize,
         onColumnReorder,
         onDrillThrough: handleDrillThrough,
@@ -387,7 +391,7 @@ export const ReportViewer: React.FC<ReportViewerProps> = ({
         onCellEdit,
         exportMode: exporting !== null,
         globalStyles: definition.globalStyles,
-    }), [definition.globalStyles, exporting, datasources, parametersByName, globalVariableValues, mergedBuiltInFields, globalVariableNames, componentVariableValues, loadingDs, errorDs, definition.datasources, subReportDefinitions, datasourcePlugins, componentPlugins, onColumnResize, onColumnReorder, handleDrillThrough, handleSetVariable, notifyVariableChange, writeGlobalVariable, writeComponentVariable, onCellEdit, resolveSubReport, definition.id]);
+    }), [definition.globalStyles, exporting, datasources, parametersByName, globalVariableValues, mergedBuiltInFields, globalVariableNames, componentVariableValues, loadingDs, errorDs, definition.datasources, subReportDefinitions, datasourcePlugins, componentPlugins, columnWidths, reorderableColumns, onColumnResize, onColumnReorder, handleDrillThrough, handleSetVariable, notifyVariableChange, writeGlobalVariable, writeComponentVariable, onCellEdit, resolveSubReport, definition.id]);
 
     const contentStyle = useMemo<React.CSSProperties>(() => {
         const { pageSetup, fontFamily, fontSize, textColor } = definition.globalStyles;

@@ -86,6 +86,7 @@ const navSections: NavSection[] = [
             { label: 'Pivot Table', path: '/components/pivot-table' },
             { label: 'TreeView', path: '/components/tree-view' },
             { label: 'Tree Table', path: '/components/tree-table' },
+            { label: 'Column Resizer', path: '/components/column-resizer' },
             { label: 'PDF Toolkit', path: '/components/pdf-toolkit' },
         ],
     },

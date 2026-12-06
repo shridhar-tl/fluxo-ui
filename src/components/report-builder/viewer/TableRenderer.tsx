@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { ColumnResizer } from '../../column-resizer/ColumnResizer';
+import { isInDragIgnoreZone } from '../../drag-drop/core/ignoreZone';
 import { TextInput } from '../../TextInput';
 import { getValue, toDisplayText } from '../data/value-utils';
 import { evaluateExpression } from '../expression/expression-parser';
@@ -247,7 +249,10 @@ export const TableRenderer: React.FC<Props> = ({ component, styleCss }) => {
     const onColumnReorder = viewerCtx.onColumnReorder;
     const componentId = component.id;
 
-    const [runtimeWidths, setRuntimeWidths] = useState<Record<string, number>>({});
+    const reorderable = viewerCtx.reorderableColumns !== false;
+    const persistedWidths = viewerCtx.columnWidths?.[componentId];
+    const [liveWidths, setLiveWidths] = useState<Record<string, number>>({});
+    const runtimeWidths = useMemo(() => ({ ...persistedWidths, ...liveWidths }), [persistedWidths, liveWidths]);
     const [columnOrder, setColumnOrder] = useState<string[] | null>(null);
     const [dragColId, setDragColId] = useState<string | null>(null);
     const [dragOverColId, setDragOverColId] = useState<string | null>(null);
@@ -339,7 +344,11 @@ export const TableRenderer: React.FC<Props> = ({ component, styleCss }) => {
     }, [rowGroupsConfig, rows, exprCtx, p.pivotMode]);
 
     const handleColumnResize = useCallback((colId: string, width: number) => {
-        setRuntimeWidths((prev) => ({ ...prev, [colId]: width }));
+        setLiveWidths((prev) => ({ ...prev, [colId]: width }));
+    }, []);
+
+    const handleColumnResizeEnd = useCallback((colId: string, width: number) => {
+        setLiveWidths((prev) => ({ ...prev, [colId]: width }));
         onColumnResize?.(componentId, colId, width);
     }, [onColumnResize, componentId]);
 
@@ -457,6 +466,8 @@ export const TableRenderer: React.FC<Props> = ({ component, styleCss }) => {
                 cellBorder={cellBorder}
                 frozenStyle={frozenStyle}
                 onResize={(w) => handleColumnResize(col.id, w)}
+                onResizeEnd={(w) => handleColumnResizeEnd(col.id, w)}
+                reorderable={reorderable}
                 isDragging={dragColId === col.id}
                 isDragOver={dragOverColId === col.id}
                 onDragStart={handleColumnDragStart}
@@ -1325,6 +1336,8 @@ const ResizableHeader: React.FC<{
     cellBorder: string;
     frozenStyle: React.CSSProperties;
     onResize: (newWidth: number) => void;
+    onResizeEnd: (newWidth: number) => void;
+    reorderable: boolean;
     isDragging?: boolean;
     isDragOver?: boolean;
     onDragStart?: (colId: string) => void;
@@ -1334,57 +1347,37 @@ const ResizableHeader: React.FC<{
     sortable?: boolean;
     sortDir?: 'asc' | 'desc' | null;
     onSort?: () => void;
-}> = ({ colId, width, align, label, headerBg, headerColor, cellBorder, frozenStyle, onResize, isDragging, isDragOver, onDragStart, onDragOver, onDrop, onDragEnd, sortable, sortDir: headerSortDir, onSort }) => {
-    const thRef = useRef<HTMLTableCellElement>(null);
-    const startXRef = useRef(0);
-    const startWRef = useRef(0);
-
-    const handleMouseDown = useCallback((e: React.MouseEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const th = thRef.current;
-        if (!th) return;
-        startXRef.current = e.clientX;
-        startWRef.current = th.offsetWidth;
-
-        const handleMouseMove = (ev: MouseEvent) => {
-            const delta = ev.clientX - startXRef.current;
-            const newWidth = Math.max(40, startWRef.current + delta);
-            onResize(newWidth);
-        };
-
-        const handleMouseUp = () => {
-            document.removeEventListener('mousemove', handleMouseMove);
-            document.removeEventListener('mouseup', handleMouseUp);
-            document.body.style.cursor = '';
-            document.body.style.userSelect = '';
-        };
-
-        document.addEventListener('mousemove', handleMouseMove);
-        document.addEventListener('mouseup', handleMouseUp);
-        document.body.style.cursor = 'col-resize';
-        document.body.style.userSelect = 'none';
-    }, [onResize]);
+}> = ({ colId, width, align, label, headerBg, headerColor, cellBorder, frozenStyle, onResize, onResizeEnd, reorderable, isDragging, isDragOver, onDragStart, onDragOver, onDrop, onDragEnd, sortable, sortDir: headerSortDir, onSort }) => {
+    const pressedInIgnoreZoneRef = useRef(false);
+    const dragProps: React.ThHTMLAttributes<HTMLTableCellElement> = reorderable ? {
+        draggable: true,
+        onPointerDownCapture: (e) => {
+            pressedInIgnoreZoneRef.current = isInDragIgnoreZone(e.target, e.currentTarget);
+        },
+        onDragStart: (e) => {
+            if (pressedInIgnoreZoneRef.current) {
+                e.preventDefault();
+                return;
+            }
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', colId);
+            onDragStart?.(colId);
+        },
+        onDragOver: (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            onDragOver?.(colId);
+        },
+        onDrop: (e) => {
+            e.preventDefault();
+            onDrop?.(colId);
+        },
+        onDragEnd: () => onDragEnd?.(),
+    } : {};
 
     return (
         <th
-            ref={thRef}
-            draggable
-            onDragStart={(e) => {
-                e.dataTransfer.effectAllowed = 'move';
-                e.dataTransfer.setData('text/plain', colId);
-                onDragStart?.(colId);
-            }}
-            onDragOver={(e) => {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = 'move';
-                onDragOver?.(colId);
-            }}
-            onDrop={(e) => {
-                e.preventDefault();
-                onDrop?.(colId);
-            }}
-            onDragEnd={() => onDragEnd?.()}
+            {...dragProps}
             onClick={sortable ? (e) => { if (!(e.target as HTMLElement).closest('[role="separator"]')) onSort?.(); } : undefined}
             style={{
                 padding: '8px 10px',
@@ -1397,7 +1390,7 @@ const ResizableHeader: React.FC<{
                 width,
                 position: 'relative',
                 opacity: isDragging ? 0.4 : 1,
-                cursor: sortable ? 'pointer' : 'grab',
+                cursor: sortable ? 'pointer' : reorderable ? 'grab' : undefined,
                 borderLeft: isDragOver ? '2px solid var(--eui-primary)' : undefined,
                 userSelect: sortable ? 'none' : undefined,
                 ...frozenStyle,
@@ -1410,29 +1403,7 @@ const ResizableHeader: React.FC<{
                     {headerSortDir === 'asc' ? '▲' : '▼'}
                 </span>
             )}
-            <div
-                onMouseDown={handleMouseDown}
-                role="separator"
-                aria-orientation="vertical"
-                aria-label={`Resize ${label} column`}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                    const th = thRef.current;
-                    if (!th) return;
-                    const currentW = th.offsetWidth;
-                    if (e.key === 'ArrowLeft') { e.preventDefault(); onResize(Math.max(40, currentW - 10)); }
-                    if (e.key === 'ArrowRight') { e.preventDefault(); onResize(currentW + 10); }
-                }}
-                style={{
-                    position: 'absolute',
-                    top: 0,
-                    right: -2,
-                    width: 5,
-                    height: '100%',
-                    cursor: 'col-resize',
-                    zIndex: 3,
-                }}
-            />
+            <ColumnResizer label={`Resize ${label} column`} minWidth={40} onResize={onResize} onResizeEnd={onResizeEnd} />
         </th>
     );
 };
