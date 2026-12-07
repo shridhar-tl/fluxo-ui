@@ -27,6 +27,10 @@ export type SetStateFunction<T> = {
 
 export type PropertyPath = string;
 
+export interface StoreOptions {
+    cloneState?: boolean;
+}
+
 export interface Subscription {
     unsubscribe: () => void;
 }

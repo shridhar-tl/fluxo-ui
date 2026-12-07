@@ -1,5 +1,5 @@
 //src\store\core\state.ts
-import { BatchedSetStateCall, Listener, ListenerContext, Middleware, SetStateFunction, Store } from '../types';
+import { BatchedSetStateCall, Listener, ListenerContext, Middleware, SetStateFunction, Store, StoreOptions } from '../types';
 
 interface ComputedProperty<T, R> {
     name: string;
@@ -12,25 +12,10 @@ interface ComputedProperty<T, R> {
     activePromiseId: number;
 }
 
-const getChangedPaths = (oldObj: any, newObj: any, prefix = ''): string[] => {
-    const paths: string[] = [];
-    const allKeys = new Set([...Object.keys(oldObj || {}), ...Object.keys(newObj || {})]);
-
-    for (const key of allKeys) {
-        const fullPath = prefix ? `${prefix}.${key}` : key;
-        const oldVal = oldObj?.[key];
-        const newVal = newObj?.[key];
-
-        if (oldVal !== newVal) {
-            paths.push(fullPath);
-
-            if (typeof oldVal === 'object' && oldVal !== null && typeof newVal === 'object' && newVal !== null) {
-                paths.push(...getChangedPaths(oldVal, newVal, fullPath));
-            }
-        }
-    }
-
-    return paths;
+const getChangedPaths = (oldObj: object | null | undefined, newObj: object | null | undefined): string[] => {
+    const previous: Record<string, unknown> = { ...oldObj };
+    const next: Record<string, unknown> = { ...newObj };
+    return Array.from(new Set([...Object.keys(previous), ...Object.keys(next)])).filter((key) => previous[key] !== next[key]);
 };
 
 const matchesPropertyPath = (changePath: string, targetPath: string): boolean => {
@@ -42,7 +27,14 @@ const matchesPropertyPath = (changePath: string, targetPath: string): boolean =>
     return false;
 };
 
-export function create<T extends object | Array<any>>(initializer: () => T, middlewares: Middleware<T>[] = []): Store<T> {
+const shallowCopy = <T extends object>(state: T): T => (Array.isArray(state) ? ([...state] as T) : { ...state });
+
+export function create<T extends object | Array<any>>(
+    initializer: () => T,
+    middlewares: Middleware<T>[] = [],
+    { cloneState = true }: StoreOptions = {}
+): Store<T> {
+    const snapshot: (state: T) => T = cloneState ? (state) => structuredClone(state) : shallowCopy;
     let currentState = initializer();
     let batchedCalls: BatchedSetStateCall<T>[] = [];
     let isBatching = false;
@@ -83,7 +75,7 @@ export function create<T extends object | Array<any>>(initializer: () => T, midd
         }
 
         const previousState = currentState;
-        let workingState = structuredClone(currentState);
+        let workingState = snapshot(currentState);
         const allChangedPaths = new Set<string>();
         const afterCallbacks: ((state: T) => void)[] = [];
 
@@ -143,22 +135,34 @@ export function create<T extends object | Array<any>>(initializer: () => T, midd
                     computed.cachedValue = value;
                     computed.isStale = false;
                     computed.isLoading = false;
-                    const previousState = structuredClone(currentState);
+                    const previousState = snapshot(currentState);
                     notifyListeners('change', [propName, `${propName}Loading`], previousState);
                 })
                 .catch((error) => {
                     if (computed.activePromiseId !== promiseId) return;
                     computed.isLoading = false;
                     console.error(`Error computing async property '${propName}':`, error);
-                    const previousState = structuredClone(currentState);
+                    const previousState = snapshot(currentState);
                     notifyListeners('change', [`${propName}Loading`], previousState);
                 });
         }
     };
 
+    const dependsOn = (computed: ComputedProperty<T, unknown>, changedPaths: string[]) =>
+        computed.dependencies.some((dep) => changedPaths.some((changed) => matchesPropertyPath(changed, dep)));
+
+    const evaluateComputed = <R>(computed: ComputedProperty<T, R>, state: T): R | undefined => {
+        try {
+            return computed.computeFn(state) as R;
+        } catch (error) {
+            console.error(`Error computing property '${computed.name}':`, error);
+            return undefined;
+        }
+    };
+
     const markComputedStale = (changedPaths: string[]) => {
         for (const [propName, computed] of computedProperties) {
-            if (computed.dependencies.some((dep) => changedPaths.some((changed) => matchesPropertyPath(changed, dep)))) {
+            if (dependsOn(computed, changedPaths)) {
                 computed.isStale = true;
                 if (computed.isAsync) {
                     triggerAsyncCompute(propName);
@@ -172,7 +176,7 @@ export function create<T extends object | Array<any>>(initializer: () => T, midd
 
         if (includeChanges && batchedCalls.length > 0) {
             if (!pendingState) {
-                pendingState = structuredClone(currentState);
+                pendingState = snapshot(currentState);
 
                 for (const call of batchedCalls) {
                     let newState: Partial<T>;
@@ -193,21 +197,19 @@ export function create<T extends object | Array<any>>(initializer: () => T, midd
             baseState = pendingState;
         }
 
-        const result = structuredClone(baseState) as any;
+        const result = snapshot(baseState) as any;
+        const pendingChanges = baseState === currentState ? [] : getChangedPaths(currentState, baseState);
 
         for (const [propName, computed] of computedProperties) {
             if (computed.isAsync) {
                 result[propName] = computed.cachedValue;
                 result[`${propName}Loading`] = computed.isLoading;
+            } else if (dependsOn(computed, pendingChanges)) {
+                result[propName] = evaluateComputed(computed, baseState);
             } else {
                 if (computed.isStale || computed.cachedValue === undefined) {
-                    try {
-                        computed.cachedValue = computed.computeFn(baseState) as any;
-                        computed.isStale = false;
-                    } catch (error) {
-                        console.error(`Error computing property '${propName}':`, error);
-                        computed.cachedValue = undefined;
-                    }
+                    computed.cachedValue = evaluateComputed(computed, currentState);
+                    computed.isStale = false;
                 }
                 result[propName] = computed.cachedValue;
             }
@@ -308,7 +310,7 @@ export function create<T extends object | Array<any>>(initializer: () => T, midd
     };
 
     const reset = () => {
-        const previousState = structuredClone(currentState);
+        const previousState = snapshot(currentState);
         currentState = initializer();
         batchedCalls = [];
         isBatching = false;

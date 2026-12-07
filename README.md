@@ -421,6 +421,7 @@ Import the chat components from `fluxo-ui/chat`: `import { ChatWindow } from 'fl
 Fluxo UI ships with a lightweight, TypeScript-first state management solution:
 
 - **Basic Store** — simple state container with batched updates, computed properties, and path subscriptions
+- **Scoped Stores** — `createStoreContext()` gives every Provider its own store instance, for widgets that appear many times on a page
 - **Slices** — compose multiple independent slices into one store with bidirectional sync; each slice is fully usable standalone
 - **Model Store** — entity-based store with built-in CRUD, persistence, validation, and list management
 - **Middleware** — undo/redo (scoped, grouped, byte-capped), persistence (versioned, scoped, debounced), optimistic updates with rollback, sync (BroadcastChannel / WebSocket / custom transport), schema validation (Zod / Valibot), throttle, debounce, logger, devtools

@@ -1,9 +1,14 @@
 {
   "storeApiProps": {
-    "create(initializer, middlewares?)": {
-      "type": "(initializer: () => T, middlewares?: Middleware<T>[]) => Store<T>",
-      "description": "Create a new store with initial state and optional middleware",
+    "create(initializer, middlewares?, options?)": {
+      "type": "(initializer: () => T, middlewares?: Middleware<T>[], options?: StoreOptions) => Store<T>",
+      "description": "Create a new store with initial state, optional middleware and options",
       "default": "-"
+    },
+    "options.cloneState": {
+      "type": "boolean",
+      "description": "Deep clone the state with structuredClone on every read and update. Set to false to keep references and copy only the top level, for state holding large data, class instances or functions that is always updated immutably",
+      "default": "true"
     },
     "store.getState()": {
       "type": "() => T",
@@ -48,6 +53,31 @@
     "useStore(selector?, equalityFn?)": {
       "type": "(selector?, equalityFn?) => T | R",
       "description": "React hook returned by createHook. Optional selector for derived slices",
+      "default": "-"
+    },
+    "useStoreState(store, selector?, equalityFn?)": {
+      "type": "(store: Store<T>, selector?, equalityFn?) => T | R",
+      "description": "React hook that subscribes a component to any store instance. Optional selector for derived slices; pass true as equalityFn for shallow comparison",
+      "default": "-"
+    },
+    "createStoreContext(factory, name?)": {
+      "type": "(factory: (init: I) => Store<T>, name?: string) => StoreContext<T, I>",
+      "description": "Create a store that is scoped to a React subtree. Each Provider calls factory once with its init value and owns that store instance",
+      "default": "-"
+    },
+    "<Provider init?>": {
+      "type": "(props: { init: I; children }) => ReactElement",
+      "description": "Provider returned by createStoreContext. Creates the store for its subtree on mount",
+      "default": "-"
+    },
+    "useStore(selector?, equalityFn?) (scoped)": {
+      "type": "(selector?, equalityFn?) => T | R",
+      "description": "Hook returned by createStoreContext. Reads the store of the nearest Provider",
+      "default": "-"
+    },
+    "useStoreApi()": {
+      "type": "() => Store<T>",
+      "description": "Hook returned by createStoreContext. Returns the store of the nearest Provider to call setState, getState, compute and on",
       "default": "-"
     }
   },

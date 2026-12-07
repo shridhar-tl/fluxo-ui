@@ -28,7 +28,22 @@ const shallowEqual = <T>(a: T, b: T): boolean => {
 
 const strictEqual = <T>(a: T, b: T): boolean => Object.is(a, b);
 
-function useStore<T, R>(store: Store<T>, selector?: Selector<T, R>, equalityFn?: EqualityFn<R> | boolean): T | R {
+const storeVersions = new WeakMap<object, { value: number }>();
+
+const getStoreVersion = <T>(store: Store<T>): { value: number } => {
+    let version = storeVersions.get(store);
+    if (!version) {
+        const counter = { value: 0 };
+        store.on('change', () => {
+            counter.value += 1;
+        });
+        storeVersions.set(store, counter);
+        version = counter;
+    }
+    return version;
+};
+
+export function useStoreState<T, R>(store: Store<T>, selector?: Selector<T, R>, equalityFn?: EqualityFn<R> | boolean): T | R {
     const [state, setState] = useState(() => {
         const currentState = store.getState();
         return selector ? selector(currentState) : currentState;
@@ -37,22 +52,28 @@ function useStore<T, R>(store: Store<T>, selector?: Selector<T, R>, equalityFn?:
     const selectorRef = useRef(selector);
     const equalityRef = useRef<EqualityFn<T>>(strictEqual);
     const stateRef = useRef(state);
+    const [renderedVersion] = useState(() => getStoreVersion(store).value);
 
     selectorRef.current = selector;
     equalityRef.current = equalityFn === true ? shallowEqual : (equalityFn as any) || strictEqual;
 
     useEffect(() => {
-        const unsubscribe = store.on('change', (newState) => {
+        const sync = (newState: T) => {
             const newSelectedState = selectorRef.current ? selectorRef.current(newState) : newState;
 
             if (!equalityRef.current(stateRef.current as any, newSelectedState as any)) {
                 stateRef.current = newSelectedState as any;
                 setState(newSelectedState as any);
             }
-        });
+        };
+
+        const unsubscribe = store.on('change', sync);
+        if (getStoreVersion(store).value !== renderedVersion) {
+            sync(store.getState());
+        }
 
         return unsubscribe;
-    }, [store]);
+    }, [store, renderedVersion]);
 
     return state;
 }
@@ -61,7 +82,7 @@ export function createHook<T, S = T>(store: Store<T>) {
     function hook(): S;
     function hook<R>(selector: Selector<S, R>, equalityFn?: EqualityFn<R> | boolean): R;
     function hook<R>(selector?: Selector<S, R>, equalityFn?: EqualityFn<R> | boolean): S | R {
-        return useStore(store as unknown as Store<S>, selector as any, equalityFn);
+        return useStoreState(store as unknown as Store<S>, selector as any, equalityFn);
     }
     return hook;
 }

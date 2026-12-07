@@ -12,6 +12,7 @@ import BatchedUpdates from './BatchedUpdates';
 import ComputedProperties from './ComputedProperties';
 import MultipleStores from './MultipleStores';
 import PathSubscriptions from './PathSubscriptions';
+import ScopedStores from './ScopedStores';
 
 
 import _store_basic_props_json from '../../../store/store.props.json';
@@ -22,6 +23,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'batched', title: 'Batched Updates', description: 'Microtask batching' },
     { id: 'path-subscriptions', title: 'Path Subscriptions', description: 'Granular listeners' },
     { id: 'multiple-stores', title: 'Multiple Stores', description: 'Independent stores' },
+    { id: 'scoped-stores', title: 'Scoped Stores', description: 'Store per Provider' },
     { id: 'import', title: 'Import', description: 'Import statement' },
     { id: 'api', title: 'API Reference', description: 'Store API' },
     { id: 'features', title: 'Features', description: 'Feature summary' },
@@ -50,8 +52,13 @@ const features: FeatureItem[] = [
     },
     {
         title: 'Immutable Updates',
-        description: 'State is cloned via structuredClone on every update, ensuring safe immutable operations without external libraries',
+        description: 'State is cloned via structuredClone on every update, ensuring safe immutable operations without external libraries. Set cloneState to false for large data that you always update immutably',
         icon: 'M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z',
+    },
+    {
+        title: 'Scoped Stores',
+        description: 'createStoreContext() creates one store per Provider, so a widget can appear many times on a page with independent state',
+        icon: 'M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z',
     },
     {
         title: 'Framework Agnostic Core',
@@ -108,10 +115,17 @@ const StoreBasicPage: React.FC = () => {
                 <MultipleStores />
             </section>
 
+            <section id="scoped-stores" className="scroll-mt-8">
+                <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>
+                    Scoped Stores
+                </h2>
+                <ScopedStores />
+            </section>
+
             <section id="import" className="scroll-mt-8">
                 <h2 className={cn('text-2xl font-semibold mb-4', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>Import</h2>
                 <CodeBlock
-                    code={`import { create, createHook } from 'fluxo-ui/store';\nimport {\n  persistMiddleware,\n  undoRedoMiddleware,\n  validationMiddleware,\n  loggerMiddleware,\n  throttleMiddleware,\n  devToolsMiddleware,\n} from 'fluxo-ui/store/middlewares';`}
+                    code={`import { create, createHook, createStoreContext, useStoreState } from 'fluxo-ui/store';\nimport {\n  persistMiddleware,\n  undoRedoMiddleware,\n  validationMiddleware,\n  loggerMiddleware,\n  throttleMiddleware,\n  devToolsMiddleware,\n} from 'fluxo-ui/store/middlewares';`}
                 />
             </section>
 

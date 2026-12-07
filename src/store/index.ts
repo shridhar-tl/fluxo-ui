@@ -4,7 +4,10 @@ export { create } from './core/state';
 
 export type { CombinedStore, Slice } from './core/slice';
 
-export { createHook, createItemHook, createListHook, createModelHook, useDebounce } from './factory/react-hooks';
+export { createHook, createItemHook, createListHook, createModelHook, useDebounce, useStoreState } from './factory/react-hooks';
+export { createStoreContext } from './factory/store-context';
+
+export type { StoreContext, StoreProviderProps } from './factory/store-context';
 
 export type {
     AsyncListener,
@@ -21,5 +24,6 @@ export type {
     PropertyPath,
     SetStateFunction,
     Store,
+    StoreOptions,
     Subscription,
 } from './types';
