@@ -39,7 +39,7 @@ const EntryContainer: React.FC<EntryContainerProps> = ({
     const base: React.CSSProperties = { ...style };
 
     if (entry.color) (base as Record<string, string>)['--eui-cal-entry-bg'] = entry.color;
-    if (entry.textColor) (base as Record<string, string>)['--eui-cal-entry-text'] = entry.textColor;
+    if (entry.textColor && !isGlass) (base as Record<string, string>)['--eui-cal-entry-text'] = entry.textColor;
     if (entry.borderColor) (base as Record<string, string>)['--eui-cal-entry-border'] = entry.borderColor;
 
     if (!position || isAllDay) return base;
@@ -80,7 +80,7 @@ const EntryContainer: React.FC<EntryContainerProps> = ({
     }
 
     return base;
-  }, [style, entry, position, isAllDay, isDragging, dragState, config]);
+  }, [style, entry, position, isAllDay, isDragging, dragState, config, isGlass]);
 
   const handleClick = useCallback((e: React.MouseEvent) => {
     if (isDragging) return;
