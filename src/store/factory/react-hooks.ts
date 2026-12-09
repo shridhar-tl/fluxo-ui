@@ -1,5 +1,5 @@
 //src\store\factory\react-hooks.ts
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ListState, ModelFactory, ModelStore, Store } from '../types';
 
 type Selector<T, R> = (state: T) => R;
@@ -43,39 +43,61 @@ const getStoreVersion = <T>(store: Store<T>): { value: number } => {
     return version;
 };
 
-export function useStoreState<T, R>(store: Store<T>, selector?: Selector<T, R>, equalityFn?: EqualityFn<R> | boolean): T | R {
-    const [state, setState] = useState(() => {
-        const currentState = store.getState();
-        return selector ? selector(currentState) : currentState;
-    });
+const stateCache = new WeakMap<object, { version: number; state: unknown }>();
 
-    const selectorRef = useRef(selector);
-    const equalityRef = useRef<EqualityFn<T>>(strictEqual);
-    const stateRef = useRef(state);
-    const [renderedVersion] = useState(() => getStoreVersion(store).value);
+const getCachedState = <T>(store: Store<T>): T => {
+    const version = getStoreVersion(store).value;
+    const cached = stateCache.get(store);
+    if (cached && cached.version === version) {
+        return cached.state as T;
+    }
+    const state = store.getState();
+    stateCache.set(store, { version, state });
+    return state;
+};
 
-    selectorRef.current = selector;
-    equalityRef.current = equalityFn === true ? shallowEqual : (equalityFn as any) || strictEqual;
+const toEqualityFn = <R>(equalityFn?: EqualityFn<R> | boolean): EqualityFn<R> =>
+    equalityFn === true ? shallowEqual : typeof equalityFn === 'function' ? equalityFn : strictEqual;
 
-    useEffect(() => {
-        const sync = (newState: T) => {
-            const newSelectedState = selectorRef.current ? selectorRef.current(newState) : newState;
+interface LastSelection<R> {
+    hasValue: boolean;
+    value: R | undefined;
+}
 
-            if (!equalityRef.current(stateRef.current as any, newSelectedState as any)) {
-                stateRef.current = newSelectedState as any;
-                setState(newSelectedState as any);
-            }
-        };
+const createLastSelection = <R>(): LastSelection<R> => ({ hasValue: false, value: undefined });
 
-        const unsubscribe = store.on('change', sync);
-        if (getStoreVersion(store).value !== renderedVersion) {
-            sync(store.getState());
+function createSelectionSnapshot<T, R>(
+    store: Store<T>,
+    selector: Selector<T, R> | undefined,
+    isEqual: EqualityFn<T | R>,
+    lastSelection: LastSelection<T | R>
+): () => T | R {
+    let memo: { state: T; selection: T | R } | undefined;
+
+    return () => {
+        const state = getCachedState(store);
+        if (memo && Object.is(state, memo.state)) {
+            return memo.selection;
         }
 
-        return unsubscribe;
-    }, [store, renderedVersion]);
+        const next = selector ? selector(state) : state;
+        const selection = lastSelection.hasValue && isEqual(lastSelection.value as T | R, next) ? (lastSelection.value as T | R) : next;
+        memo = { state, selection };
+        lastSelection.hasValue = true;
+        lastSelection.value = selection;
 
-    return state;
+        return selection;
+    };
+}
+
+export function useStoreState<T, R>(store: Store<T>, selector?: Selector<T, R>, equalityFn?: EqualityFn<R> | boolean): T | R {
+    const [lastSelection] = useState(createLastSelection<T | R>);
+    const isEqual = toEqualityFn(equalityFn) as EqualityFn<T | R>;
+
+    const subscribe = useCallback((onChange: () => void) => store.on('change', onChange), [store]);
+    const getSelection = useMemo(() => createSelectionSnapshot(store, selector, isEqual, lastSelection), [store, selector, isEqual, lastSelection]);
+
+    return useSyncExternalStore(subscribe, getSelection, getSelection);
 }
 
 export function createHook<T, S = T>(store: Store<T>) {
