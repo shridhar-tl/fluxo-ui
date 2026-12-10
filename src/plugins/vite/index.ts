@@ -34,14 +34,14 @@ function fluxoUiSource(options: FluxoUiSourcePluginOptions = {}): Plugin {
         name: 'fluxo-ui-source',
         config(_userConfig, env) {
             const projectRoot = process.cwd();
-            const fileEnv = loadEnv(env.mode, projectRoot, ['EUI_']);
+            const fileEnv = loadEnv(env.mode, projectRoot, ['FLUXO_']);
 
-            const envUseSource = fileEnv['EUI_USE_SOURCE'] ?? process.env['EUI_USE_SOURCE'];
+            const envUseSource = fileEnv['FLUXO_USE_SOURCE'] ?? process.env['FLUXO_USE_SOURCE'];
             const useSource = envUseSource !== undefined && envUseSource !== '' ? envUseSource !== 'false' : options.useSource !== false;
             if (!useSource) return;
 
             const rawSourcePath =
-                fileEnv['EUI_SOURCE_PATH'] || process.env['EUI_SOURCE_PATH'] || options.sourcePath || '../fluxo-ui';
+                fileEnv['FLUXO_SOURCE_PATH'] || process.env['FLUXO_SOURCE_PATH'] || options.sourcePath || '../fluxo-ui';
 
             const resolvedSourcePath = resolveSourceDir(rawSourcePath);
 
@@ -96,3 +96,6 @@ function fluxoUiSource(options: FluxoUiSourcePluginOptions = {}): Plugin {
 
 export { fluxoUiSource };
 export type { FluxoUiSourcePluginOptions };
+export { bundleReport } from './bundle-report/bundle-report-plugin';
+export type { BundleReportOptions } from './bundle-report/bundle-report-plugin';
+export type { BundleReportThemeMode } from './bundle-report/report-types';

@@ -17,6 +17,7 @@ const sectionNavItems: SectionNavItem[] = [
     { id: 'store', title: 'State Management', description: 'Custom store solution' },
     { id: 'services', title: 'Services', description: 'Dependency injection' },
     { id: 'mcp', title: 'AI / MCP', description: 'Built-in MCP server' },
+    { id: 'bundle-report', title: 'Bundle Report', description: 'See what you ship' },
     { id: 'quick-start', title: 'Quick Start', description: 'Installation & setup' },
 ];
 
@@ -1215,6 +1216,57 @@ const HomePage: React.FC = () => {
                         className="inline-flex items-center gap-2 px-5 py-2 bg-[var(--eui-primary)] hover:opacity-90 text-white font-semibold rounded-lg transition-all text-sm"
                     >
                         View MCP Integration Guide →
+                    </Link>
+                </div>
+            </section>
+
+            <section className="scroll-mt-8" id="bundle-report">
+                <div className="py-8">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full text-xs font-semibold bg-[var(--eui-primary)]/15 text-[var(--eui-primary)]">
+                        Vite Plugin
+                    </div>
+                    <h2 className={cn('text-2xl font-bold mb-2', { 'text-gray-100': isDark, 'text-gray-900': !isDark })}>
+                        See Exactly What Gets Bundled
+                    </h2>
+                    <p className={cn('text-sm mb-6 max-w-3xl', { 'text-gray-500': true })}>
+                        Add the bundle report plugin to your Vite config and every production build writes an interactive report of your bundle.
+                        Watch tree shaking at work: see which fluxo-ui components and helpers reached your app, why each one is there, and how
+                        much every package costs your users.
+                    </p>
+                    <div className="grid sm:grid-cols-3 gap-3 mb-6">
+                        {[
+                            {
+                                title: 'Only What You Import',
+                                desc: 'The fluxo-ui tab lists every component in your bundle and whether your code or another component pulled it in.',
+                            },
+                            {
+                                title: 'Every Byte Counted',
+                                desc: 'Raw, gzip and brotli sizes for every package, file and component, adding up to the bytes on disk.',
+                            },
+                            {
+                                title: 'Zero Cost',
+                                desc: 'Runs only during the build. Your app is byte-for-byte the same with or without it.',
+                            },
+                        ].map(({ title, desc }) => (
+                            <div
+                                key={title}
+                                className={cn('p-5 rounded-lg border transition-all', {
+                                    'bg-white/3 border-white/8 hover:border-white/20': isDark,
+                                    'bg-white border-gray-200 hover:shadow-md': !isDark,
+                                })}
+                            >
+                                <h4 className={cn('text-sm font-semibold mb-1', { 'text-gray-200': isDark, 'text-gray-800': !isDark })}>
+                                    {title}
+                                </h4>
+                                <p className={cn('text-xs', { 'text-gray-500': true })}>{desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <Link
+                        to="/bundle-report"
+                        className="inline-flex items-center gap-2 px-5 py-2 bg-[var(--eui-primary)] hover:opacity-90 text-white font-semibold rounded-lg transition-all text-sm"
+                    >
+                        View Bundle Report Guide →
                     </Link>
                 </div>
             </section>

@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
  *            into the shipped manifest).
  *   CHECK 3  exports ↔ vite-plugin alias sync — every runtime/type subpath in
  *            the root exports has a matching alias in src/plugins/vite/index.ts
- *            (so EUI_USE_SOURCE consumers can resolve it). Non-code targets
+ *            (so FLUXO_USE_SOURCE consumers can resolve it). Non-code targets
  *            (.css/.json) and ./vite-plugin (the bootstrap plugin itself) are
  *            exempt.
  *   CHECK 4  no phantom runtime dependency.
@@ -311,7 +311,7 @@ function main() {
             console.log(c.red(`    • exports["${m.subpath}"]`) + c.gray(` needs aliases['${m.aliasKey}'] in src/plugins/vite/index.ts`));
         console.log(
             c.gray(
-                '    Fix: EUI_USE_SOURCE consumers cannot resolve this subpath to source without it ' +
+                '    Fix: FLUXO_USE_SOURCE consumers cannot resolve this subpath to source without it ' +
                     '(or add it to ALIAS_EXEMPT_SUBPATHS if it is a bootstrap-only entry).'
             )
         );

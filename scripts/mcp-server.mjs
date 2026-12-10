@@ -31,18 +31,18 @@ const locateIndex = () => {
     return null;
 };
 
-const euiSourcePath = process.env['EUI_SOURCE_PATH'];
-const euiUseSource = process.env['EUI_USE_SOURCE'];
-const useSource = euiSourcePath || (euiUseSource && euiUseSource !== 'false');
+const fluxoSourcePath = process.env['FLUXO_SOURCE_PATH'];
+const fluxoUseSource = process.env['FLUXO_USE_SOURCE'];
+const useSource = fluxoSourcePath || (fluxoUseSource && fluxoUseSource !== 'false');
 
 let index;
 let staticIndexPath = null;
 let dirty = false;
 
 if (useSource) {
-    const sourcePath = resolve(euiSourcePath || '../fluxo-ui/src');
+    const sourcePath = resolve(fluxoSourcePath || '../fluxo-ui/src');
     if (!existsSync(sourcePath)) {
-        process.stderr.write(`[fluxo-ui-mcp] EUI_SOURCE_PATH not found: ${sourcePath}\n`);
+        process.stderr.write(`[fluxo-ui-mcp] FLUXO_SOURCE_PATH not found: ${sourcePath}\n`);
         process.exit(1);
     }
     process.stderr.write(`[fluxo-ui-mcp] live-source mode: ${sourcePath}\n`);
@@ -72,7 +72,7 @@ if (useSource) {
 
 const getIndex = () => {
     if (useSource && dirty) {
-        index = buildIndexFromSource(resolve(euiSourcePath || '../fluxo-ui/src'));
+        index = buildIndexFromSource(resolve(fluxoSourcePath || '../fluxo-ui/src'));
         dirty = false;
     }
     return index;

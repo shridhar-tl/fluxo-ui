@@ -8,10 +8,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
  *
  * Guarantee under test: a consumer decides whether fluxo-ui resolves to its
  * source or to the installed package, and that decision is honoured. The
- * EUI_USE_SOURCE environment variable (process env or a .env file) always wins
+ * FLUXO_USE_SOURCE environment variable (process env or a .env file) always wins
  * over the `useSource` option, in both directions, so a project that turns
  * source mode on in its vite config can still build against the published
- * package with `EUI_USE_SOURCE=false`.
+ * package with `FLUXO_USE_SOURCE=false`.
  *
  * Runs against the built dist/vite-plugin.js (what consumers load). Each case
  * calls the plugin's `config` hook from an isolated temp project directory and
@@ -33,11 +33,11 @@ const c = {
 const cases = [
     { name: 'source mode is on by default when the source folder exists', options: {}, expectSource: true },
     { name: 'useSource: false turns source mode off', options: { useSource: false }, expectSource: false },
-    { name: 'EUI_USE_SOURCE=false turns source mode off', options: {}, env: { EUI_USE_SOURCE: 'false' }, expectSource: false },
-    { name: 'EUI_USE_SOURCE=false wins over useSource: true', options: { useSource: true }, env: { EUI_USE_SOURCE: 'false' }, expectSource: false },
-    { name: 'EUI_USE_SOURCE=true wins over useSource: false', options: { useSource: false }, env: { EUI_USE_SOURCE: 'true' }, expectSource: true },
-    { name: 'EUI_USE_SOURCE=false in a .env file turns source mode off', options: {}, dotEnv: 'EUI_USE_SOURCE=false\n', expectSource: false },
-    { name: 'an empty EUI_USE_SOURCE falls back to the option', options: { useSource: false }, env: { EUI_USE_SOURCE: '' }, expectSource: false },
+    { name: 'FLUXO_USE_SOURCE=false turns source mode off', options: {}, env: { FLUXO_USE_SOURCE: 'false' }, expectSource: false },
+    { name: 'FLUXO_USE_SOURCE=false wins over useSource: true', options: { useSource: true }, env: { FLUXO_USE_SOURCE: 'false' }, expectSource: false },
+    { name: 'FLUXO_USE_SOURCE=true wins over useSource: false', options: { useSource: false }, env: { FLUXO_USE_SOURCE: 'true' }, expectSource: true },
+    { name: 'FLUXO_USE_SOURCE=false in a .env file turns source mode off', options: {}, dotEnv: 'FLUXO_USE_SOURCE=false\n', expectSource: false },
+    { name: 'an empty FLUXO_USE_SOURCE falls back to the option', options: { useSource: false }, env: { FLUXO_USE_SOURCE: '' }, expectSource: false },
     {
         name: 'a missing source folder leaves the installed package in use',
         options: { sourcePath: path.join(os.tmpdir(), 'fluxo-ui-no-such-source') },
@@ -48,12 +48,12 @@ const cases = [
 async function runCase(fluxoUiSource, testCase) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fluxo-vite-plugin-'));
     const savedCwd = process.cwd();
-    const savedEnv = { EUI_USE_SOURCE: process.env.EUI_USE_SOURCE, EUI_SOURCE_PATH: process.env.EUI_SOURCE_PATH };
+    const savedEnv = { FLUXO_USE_SOURCE: process.env.FLUXO_USE_SOURCE, FLUXO_SOURCE_PATH: process.env.FLUXO_SOURCE_PATH };
     const savedWarn = console.warn;
     try {
         if (testCase.dotEnv) fs.writeFileSync(path.join(dir, '.env'), testCase.dotEnv);
-        delete process.env.EUI_USE_SOURCE;
-        delete process.env.EUI_SOURCE_PATH;
+        delete process.env.FLUXO_USE_SOURCE;
+        delete process.env.FLUXO_SOURCE_PATH;
         Object.assign(process.env, testCase.env ?? {});
         process.chdir(dir);
         console.warn = () => {};

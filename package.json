@@ -138,11 +138,11 @@
     "scripts": {
         "start": "vite",
         "build": "tsc -b && vite build",
-        "build-lib": "node scripts/generate-manifest.mjs && tsc -b && vite build --config vite.lib.config.ts && node scripts/build-mcp-index.mjs",
+        "build-lib": "node scripts/generate-manifest.mjs && tsc -b && vite build --config vite.lib.config.ts && vite build --config vite.report.config.ts && node scripts/build-mcp-index.mjs",
         "build-cli": "node scripts/generate-manifest.mjs && vite build --config vite.cli.config.ts",
         "build-all": "npm run build-lib && npm run build-cli",
         "generate-manifest": "node scripts/generate-manifest.mjs",
-        "test": "node scripts/verify-cli.mjs && node scripts/css-wiring/verify-css-wiring.mjs && node scripts/exports-runtime/verify-exports-runtime.mjs --no-build && node scripts/tree-shaking/verify-tree-shaking.mjs --no-build && node scripts/exports/verify-exports.mjs --no-build && node scripts/vite-plugin/verify-vite-plugin.mjs && node scripts/ssr/verify-ssr.mjs",
+        "test": "node scripts/verify-cli.mjs && node scripts/css-wiring/verify-css-wiring.mjs && node scripts/exports-runtime/verify-exports-runtime.mjs --no-build && node scripts/tree-shaking/verify-tree-shaking.mjs --no-build && node scripts/exports/verify-exports.mjs --no-build && node scripts/vite-plugin/verify-vite-plugin.mjs && node scripts/bundle-report/verify-bundle-report.mjs && node scripts/ssr/verify-ssr.mjs",
         "test:css": "node scripts/css-wiring/verify-css-wiring.mjs",
         "test:css:fast": "node scripts/css-wiring/verify-css-wiring.mjs --no-build",
         "test:runtime": "node scripts/exports-runtime/verify-exports-runtime.mjs",
@@ -153,6 +153,7 @@
         "test:exports:fast": "node scripts/exports/verify-exports.mjs --no-build",
         "test:ssr": "node scripts/ssr/verify-ssr.mjs",
         "test:vite-plugin": "node scripts/vite-plugin/verify-vite-plugin.mjs",
+        "test:bundle-report": "node scripts/bundle-report/verify-bundle-report.mjs",
         "prepublishOnly": "npm run build-all",
         "lint": "eslint ."
     },

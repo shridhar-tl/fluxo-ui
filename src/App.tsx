@@ -18,6 +18,7 @@ const HomePage = React.lazy(() => import('./story/pages/HomePage'));
 const InstallationPage = React.lazy(() => import('./story/pages/InstallationPage'));
 const MCPIntegrationPage = React.lazy(() => import('./story/pages/MCPIntegrationPage'));
 const CliUsagePage = React.lazy(() => import('./story/pages/cli-usage/CliUsagePage'));
+const BundleReportPage = React.lazy(() => import('./story/pages/bundle-report/BundleReportPage'));
 
 const AutocompleteMultiPage = React.lazy(() => import('./story/pages/autocomplete-multi/AutocompleteMultiPage'));
 const AutocompletePage = React.lazy(() => import('./story/pages/autocomplete/AutocompletePage'));
@@ -223,6 +224,14 @@ const App: React.FC = () => {
                         element={
                             <LayoutWrapper>
                                 <CliUsagePage />
+                            </LayoutWrapper>
+                        }
+                    />
+                    <Route
+                        path="/bundle-report"
+                        element={
+                            <LayoutWrapper>
+                                <BundleReportPage />
                             </LayoutWrapper>
                         }
                     />

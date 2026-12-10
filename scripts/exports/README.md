@@ -31,7 +31,7 @@ npm run test:exports:fast   # check the existing dist/ (no rebuild)
 3. **exports ↔ vite-plugin alias sync.** Every code subpath in the root
    `exports` (anything with an `import`/`types` condition) must have a matching
    `aliases['fluxo-ui/<subpath>']` entry in `src/plugins/vite/index.ts`, so
-   `EUI_USE_SOURCE` consumers can resolve it to source. Plain-string targets
+   `FLUXO_USE_SOURCE` consumers can resolve it to source. Plain-string targets
    (`.css`/`.json`) need no alias. `./vite-plugin` is exempt
    (`ALIAS_EXEMPT_SUBPATHS`) because it is the bootstrap plugin that turns on
    source mode and must load from the installed package.

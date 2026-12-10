@@ -1,0 +1,12 @@
+html {
+    background: var(--eui-bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--eui-bg);
+    color: var(--eui-text);
+    font-family: var(--eui-font-family);
+    -webkit-font-smoothing: antialiased;
+}

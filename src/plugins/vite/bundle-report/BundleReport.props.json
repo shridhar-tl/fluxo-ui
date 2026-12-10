@@ -1,0 +1,13 @@
+{
+  "bundleReportOptions": {
+    "enabled": { "type": "boolean", "default": "true", "description": "Write the report. The FLUXO_BUNDLE_REPORT environment variable, set in the shell or in a .env file, takes priority: FLUXO_BUNDLE_REPORT=false turns the report off and FLUXO_BUNDLE_REPORT=true turns it on." },
+    "outputPath": { "type": "string", "default": "'bundle-report.html'", "description": "Where the HTML report is written, relative to the Vite root. Keep it outside build.outDir so the report is not deployed with your app." },
+    "title": { "type": "string", "default": "'<package name> bundle report'", "description": "Heading of the report and title of the HTML page." },
+    "open": { "type": "boolean", "default": "false", "description": "Open the report in the default browser after the build." },
+    "gzip": { "type": "boolean", "default": "true", "description": "Measure gzip sizes of every output file and attribute them to the source files inside." },
+    "brotli": { "type": "boolean", "default": "true", "description": "Measure brotli sizes of every output file and attribute them to the source files inside." },
+    "theme": { "type": "'auto' | 'light' | 'dark'", "default": "'auto'", "description": "Color mode the report opens in. 'auto' follows the viewer's system setting. The report also has a toggle." },
+    "locale": { "type": "string", "default": "'en-US'", "description": "Locale used to format sizes, percentages and the build date in the report." },
+    "failOnWarnings": { "type": "boolean", "default": "false", "description": "Fail the build when the report finds a problem, such as a package bundled twice or fluxo-ui styles bundled without their component code." }
+  }
+}

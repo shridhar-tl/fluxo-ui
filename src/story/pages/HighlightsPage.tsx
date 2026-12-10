@@ -605,6 +605,15 @@ const HighlightsPage: React.FC = () => {
                                 >
                                     AI / MCP integration
                                 </Link>
+                                <Link
+                                    to="/bundle-report"
+                                    className={cn('px-6 py-2.5 border font-semibold rounded-lg transition-all text-sm', {
+                                        'border-white/15 hover:border-white/30 text-gray-300': isDark,
+                                        'border-gray-300 hover:border-gray-400 text-gray-700': !isDark,
+                                    })}
+                                >
+                                    See what gets bundled
+                                </Link>
                             </div>
                         </div>
                     </div>

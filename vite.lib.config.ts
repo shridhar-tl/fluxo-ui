@@ -241,6 +241,9 @@ export default defineConfig({
                 'vite',
                 'fs',
                 'path',
+                'url',
+                'zlib',
+                'child_process',
             ],
             output: {
                 strictExecutionOrder: false,

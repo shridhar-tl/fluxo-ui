@@ -143,6 +143,48 @@ const visits = [
 <PolarAreaChart data={visits} ariaLabel="Visits by channel" />;
 ```
 
+### Bundle report (Vite)
+
+Add `bundleReport` to your Vite config to see what fills your production bundle. Every `vite build` writes one self-contained HTML file that you open in a browser, with no server needed.
+
+```ts
+// vite.config.ts
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { bundleReport } from 'fluxo-ui/vite-plugin';
+
+export default defineConfig({
+    plugins: [react(), bundleReport({ outputPath: 'reports/bundle-report.html' })],
+});
+```
+
+The report shows:
+
+- **Overview:** a treemap of every package and file, share by package, and the largest output files.
+- **fluxo-ui:** each fluxo-ui component in the bundle, its JavaScript and CSS size, and whether your code imports it or another component uses it.
+- **Packages and Output files:** every package, source file and output file, with raw, gzip and brotli sizes.
+- **Findings:** packages bundled more than once, and fluxo-ui styles bundled without the component code that uses them.
+
+Click any file to see the import chain from your entry point to that file.
+
+To turn the report on or off without editing the config, set `FLUXO_BUNDLE_REPORT` in a `.env` file (or `.env.production`, or the shell). It takes priority over the `enabled` option:
+
+```bash
+# .env
+FLUXO_BUNDLE_REPORT=false
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Write the report. `FLUXO_BUNDLE_REPORT=true` or `false` in `.env` or the shell takes priority. |
+| `outputPath` | `'bundle-report.html'` | Report path, relative to the Vite root. Keep it outside `build.outDir` so it is not deployed. |
+| `title` | `'<package name> bundle report'` | Report heading and page title. |
+| `open` | `false` | Open the report in your browser after the build. |
+| `gzip` / `brotli` | `true` | Measure compressed sizes. |
+| `theme` | `'auto'` | `'auto'`, `'light'` or `'dark'`. |
+| `locale` | `'en-US'` | Locale for sizes, percentages and dates. |
+| `failOnWarnings` | `false` | Fail the build when the Findings tab reports a problem. |
+
 ### Hooks
 
 ```tsx
