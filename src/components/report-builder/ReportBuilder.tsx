@@ -22,6 +22,7 @@ import {
     UndoIcon,
     WrenchIcon,
 } from '../../assets/icons';
+import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect';
 import { TextInput } from '../TextInput';
 import { DockedLayout } from '../docked-layout';
 import type { DockedLayoutState, PanelConfig, ContentTab } from '../docked-layout';
@@ -41,7 +42,7 @@ import { DesignArea } from './DesignArea';
 import { ReportBuilderContext, useRBStore } from './report-builder-context';
 import { createReportBuilderStore } from './report-builder-store';
 import type { ReportBuilderProps, ReportBuilderState, ReportComponentPlugin, ReportViewerHandle } from './report-builder-types';
-import { createEmptyDefinition } from './report-definition-types';
+import { createEmptyDefinition, createReportIdentity } from './report-definition-types';
 import { ReportViewer } from './ReportViewer';
 import '../eui-base.scss';
 import './report-builder.scss';
@@ -56,6 +57,8 @@ function isShortcutForBuilder(target: EventTarget | null, root: HTMLElement | nu
 }
 
 const noComponentPlugins: ReportComponentPlugin[] = [];
+
+const pendingReportIdentity = { id: '', createdAt: '' };
 
 export const ReportBuilder: React.FC<ReportBuilderProps> = ({
     definition: externalDefinition,
@@ -89,7 +92,7 @@ export const ReportBuilder: React.FC<ReportBuilderProps> = ({
     const singleStore = useMemo(
         () => {
             const initial: ReportBuilderState = {
-                definition: externalDefinition ?? createEmptyDefinition(),
+                definition: externalDefinition ?? createEmptyDefinition(undefined, pendingReportIdentity),
                 selectedItemId: null,
                 selectedItemType: 'none',
             };
@@ -97,6 +100,23 @@ export const ReportBuilder: React.FC<ReportBuilderProps> = ({
         },
         [],
     );
+
+    const needsIdentityRef = useRef(!externalDefinition);
+
+    useIsomorphicLayoutEffect(() => {
+        if (!needsIdentityRef.current) return;
+        needsIdentityRef.current = false;
+        const { id, createdAt } = createReportIdentity();
+        singleStore.setState((prev: ReportBuilderState) => ({
+            ...prev,
+            definition: {
+                ...prev.definition,
+                id,
+                metadata: { ...prev.definition.metadata, createdAt, updatedAt: createdAt },
+            },
+        }));
+        singleStore.clearHistory();
+    }, [singleStore]);
 
     const tabStoresRef = useRef<Map<string, ReturnType<typeof createReportBuilderStore>>>(new Map());
     const tabUnsubsRef = useRef<Map<string, () => void>>(new Map());

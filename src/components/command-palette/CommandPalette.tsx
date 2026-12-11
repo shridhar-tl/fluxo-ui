@@ -319,7 +319,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         }
     };
 
-    if (!open) return null;
+    if (!open || typeof document === 'undefined') return null;
 
     return createPortal(
         <div

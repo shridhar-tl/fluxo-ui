@@ -99,6 +99,8 @@ function SnackbarManager({ defaultOptions: defaultOptionsOverride }: SnackbarMan
         {} as Record<SnackbarPosition, SnackbarData[]>,
     );
 
+    if (typeof document === 'undefined') return null;
+
     return createPortal(
         <>
             {positions.map((pos) => (

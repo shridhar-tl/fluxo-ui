@@ -1,4 +1,4 @@
-:root {
+:where(:root) {
     // Surface
     --eui-bg: #ffffff;
     --eui-bg-subtle: #f9fafb;
@@ -96,7 +96,7 @@
     border: 0;
 }
 
-body.mode-dark {
+:where(body.mode-dark) {
     --eui-bg: #1f2937;
     --eui-bg-subtle: #111827;
     --eui-bg-hover: #1e3a5f;

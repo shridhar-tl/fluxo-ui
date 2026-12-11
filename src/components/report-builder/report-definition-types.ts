@@ -869,15 +869,23 @@ export function getPageDimensionsPx(setup?: PageSetup): { width: number; height:
     return { width: Math.round(w * mmToPx), height: Math.round(h * mmToPx) };
 }
 
-export function createEmptyDefinition(title = 'Untitled Report'): ReportDefinition {
-    const now = new Date().toISOString();
+export interface ReportIdentity {
+    id: string;
+    createdAt: string;
+}
+
+export function createReportIdentity(): ReportIdentity {
+    return { id: crypto.randomUUID(), createdAt: new Date().toISOString() };
+}
+
+export function createEmptyDefinition(title = 'Untitled Report', identity: ReportIdentity = createReportIdentity()): ReportDefinition {
     return {
-        id: crypto.randomUUID(),
+        id: identity.id,
         metadata: {
             title,
             version: '1.0.0',
-            createdAt: now,
-            updatedAt: now,
+            createdAt: identity.createdAt,
+            updatedAt: identity.createdAt,
         },
         datasources: [],
         parameters: [],

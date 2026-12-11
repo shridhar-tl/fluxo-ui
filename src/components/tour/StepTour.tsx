@@ -114,6 +114,8 @@ function StepTour({
         onClose();
     };
 
+    if (typeof document === 'undefined') return null;
+
     return ReactDOM.createPortal(
         <>
             <Backdrop visible={!!highlightRect} zIndex={zIndex} highlightRect={highlightRect} />

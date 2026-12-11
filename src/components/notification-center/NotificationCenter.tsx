@@ -352,7 +352,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                     </span>
                 )}
             </button>
-            {createPortal(
+            {typeof document !== 'undefined' && createPortal(
                 isOpen && isCompact ? (
                     <div className="eui-nc-backdrop" onClick={closePanel}>
                         <div onClick={(e) => e.stopPropagation()} className="eui-nc-backdrop-inner">

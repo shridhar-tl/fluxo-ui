@@ -375,6 +375,8 @@ export const Popover = ({
         listInner
     );
 
+    if (typeof document === 'undefined') return null;
+
     if (isCompact) {
         return createPortal(
             <div

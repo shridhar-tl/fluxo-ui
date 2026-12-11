@@ -477,6 +477,8 @@ const Drawer: React.FC<DrawerProps> = ({
         </div>
     );
 
+    if (typeof document === 'undefined') return null;
+
     return createPortal(drawerContent, document.body);
 };
 

@@ -277,6 +277,29 @@ async function runAssetTests() {
             : 'no Inter font-family token found',
     });
 
+    const consumerOwnedTokenPattern = /(^|[\s;{])(--(?:radius|shadow|transition|space|spacing|font-size|duration|easing)-[a-z0-9-]+)\s*:/gi;
+    const leakedTokens = [...new Set([...tokenCss.matchAll(consumerOwnedTokenPattern)].map((m) => m[2]))];
+    results.push({
+        name: 'fluxo-ui/styles declares no unprefixed design tokens',
+        verdict: leakedTokens.length === 0 ? 'PASS' : 'FAIL',
+        detail: leakedTokens.length === 0
+            ? 'radius/shadow/transition/spacing tokens are namespaced, so consumer design tokens are not overridden'
+            : `declares ${leakedTokens.join(', ')} — these override the consuming app's own tokens; namespace them as --eui-*`,
+    });
+
+    const baseLayerPath = path.join(DIST, 'styles', 'components', 'eui-base.css');
+    const baseLayerCss = fs.existsSync(baseLayerPath) ? fs.readFileSync(baseLayerPath, 'utf-8') : '';
+    const defaultsOverridable = [tokenCss, baseLayerCss].every(
+        (css) => /:where\(:root\)\s*\{/.test(css) && /:where\(body\.mode-dark/.test(css) && !/(^|\})\s*:root\s*\{[^}]*--eui-/.test(css),
+    );
+    results.push({
+        name: 'default --eui-* tokens have zero specificity',
+        verdict: defaultsOverridable ? 'PASS' : 'FAIL',
+        detail: defaultsOverridable
+            ? 'components.css and eui-base.css declare defaults inside :where(), so themes and consumer overrides win regardless of load order'
+            : 'default tokens must sit in :where(:root) / :where(body.mode-dark) — lazily loaded component CSS otherwise overrides themes and consumer tokens',
+    });
+
     return results;
 }
 

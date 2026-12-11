@@ -215,6 +215,8 @@ const ActionSheet: React.FC<ActionSheetProps> = ({
         </div>
     );
 
+    if (typeof document === 'undefined') return null;
+
     return createPortal(node, document.body);
 };
 

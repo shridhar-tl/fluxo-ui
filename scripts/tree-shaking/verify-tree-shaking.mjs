@@ -388,7 +388,7 @@ const BASE_LAYER_SIGNATURES = [
         id: 'root-eui-tokens',
         label: ':root { --eui-* } base design tokens',
         // a :root rule that defines the core --eui- color tokens
-        test: (css) => /:root\s*\{[^}]*--eui-bg\s*:/.test(css) && /:root\s*\{[^}]*--eui-text\s*:/.test(css),
+        test: (css) => /:root\)?\s*\{[^}]*--eui-bg\s*:/.test(css) && /:root\)?\s*\{[^}]*--eui-text\s*:/.test(css),
     },
     {
         id: 'dark-mode-tokens',

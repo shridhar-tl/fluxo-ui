@@ -3513,7 +3513,9 @@
           "text-area",
           "text-input"
         ],
-        "hooks": [],
+        "hooks": [
+          "useIsomorphicLayoutEffect"
+        ],
         "utils": [
           "svg-serialize"
         ],
@@ -4115,7 +4117,6 @@
         "TabNav.tsx",
         "TabOverflowMenu.tsx",
         "TabPage.tsx",
-        "TabView.css",
         "TabView.tsx",
         "index.ts",
         "tab-overflow-menu.scss",

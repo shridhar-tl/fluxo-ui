@@ -209,6 +209,8 @@ const Modal: React.FC<ModalProps> = ({
         </div>
     );
 
+    if (typeof document === 'undefined') return null;
+
     return createPortal(modalContent, document.body);
 };
 
