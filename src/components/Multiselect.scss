@@ -249,3 +249,14 @@
         white-space: nowrap;
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    .eui-multiselect,
+    .eui-multiselect.eui-multiselect-xs,
+    .eui-multiselect.eui-multiselect-sm,
+    .eui-multiselect.eui-multiselect-md,
+    .eui-multiselect.eui-multiselect-lg,
+    .eui-multiselect.eui-multiselect-xl {
+        font-size: 16px;
+    }
+}

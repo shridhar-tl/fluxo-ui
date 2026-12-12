@@ -7,7 +7,9 @@ const code = `<Button layout="default" variant="primary">Default</Button>
 <Button layout="outlined" variant="primary">Outlined</Button>
 <Button layout="sharp" variant="primary">Sharp</Button>
 <Button layout="rounded" variant="primary">Rounded</Button>
-<Button layout="plain" variant="primary">Plain</Button>`;
+<Button layout="plain" variant="primary">Plain</Button>
+<Button layout="tonal" variant="primary">Tonal</Button>
+<Button layout="tonal" variant="default">Tonal neutral</Button>`;
 
 const Layouts: React.FC = () => (
     <>
@@ -18,6 +20,8 @@ const Layouts: React.FC = () => (
                 <Button layout="sharp" variant="primary">Sharp</Button>
                 <Button layout="rounded" variant="primary">Rounded</Button>
                 <Button layout="plain" variant="primary">Plain</Button>
+                <Button layout="tonal" variant="primary">Tonal</Button>
+                <Button layout="tonal" variant="default">Tonal neutral</Button>
             </div>
         </ComponentDemo>
         <div className="mt-4">

@@ -45,6 +45,7 @@
     // Radius
     --eui-radius-sm: 0.25rem;
     --eui-radius-md: 0.375rem;
+    --eui-radius-lg: 0.75rem;
 
     // Form control min-heights (must stay in lockstep across TextInput,
     // NumericInput, MaskedInput, Password, Autocomplete, Multiselect,
@@ -55,6 +56,16 @@
     --eui-control-h-md: 1.9375rem;  // 31px
     --eui-control-h-lg: 2.1875rem;  // 35px
     --eui-control-h-xl: 2.375rem;   // 38px
+}
+
+@media (pointer: coarse) {
+    :where(:root) {
+        --eui-control-h-xs: 2rem;       // 32px
+        --eui-control-h-sm: 2.25rem;    // 36px
+        --eui-control-h-md: 2.75rem;    // 44px
+        --eui-control-h-lg: 3rem;       // 48px
+        --eui-control-h-xl: 3.25rem;    // 52px
+    }
 }
 
 [class*="eui-"] {

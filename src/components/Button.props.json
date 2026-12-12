@@ -11,9 +11,9 @@
       "description": "Button size"
     },
     "layout": {
-      "type": "'rounded' | 'default' | 'outlined' | 'plain' | 'sharp'",
+      "type": "'rounded' | 'default' | 'outlined' | 'plain' | 'sharp' | 'tonal'",
       "default": "'default'",
-      "description": "Button layout style (default: filled with rounded corners, outlined: border with rounded corners, sharp: filled with no radius, plain: no background or border, rounded: fully rounded/pill shape)"
+      "description": "Button layout style (default: filled with rounded corners, outlined: border with rounded corners, sharp: filled with no radius, plain: no background or border, tonal: tinted background with a toned label, rounded: fully rounded/pill shape)"
     },
     "disabled": {
       "type": "boolean",

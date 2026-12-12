@@ -202,3 +202,14 @@
         background-color: var(--eui-primary-hover);
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    .eui-autocomplete-multi,
+    .eui-autocomplete-multi.eui-autocomplete-multi-xs,
+    .eui-autocomplete-multi.eui-autocomplete-multi-sm,
+    .eui-autocomplete-multi.eui-autocomplete-multi-md,
+    .eui-autocomplete-multi.eui-autocomplete-multi-lg,
+    .eui-autocomplete-multi.eui-autocomplete-multi-xl {
+        font-size: 16px;
+    }
+}

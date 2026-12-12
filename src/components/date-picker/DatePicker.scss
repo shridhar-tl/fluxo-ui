@@ -777,3 +777,11 @@
         transition: none;
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    .eui-date-picker,
+    .eui-date-picker.eui-date-picker-sm,
+    .eui-date-picker.eui-date-picker-lg {
+        --eui-dp-fs: 16px;
+    }
+}

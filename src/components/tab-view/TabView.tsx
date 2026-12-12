@@ -30,6 +30,7 @@ export interface TabViewProps {
     className?: string;
     style?: React.CSSProperties;
     scrollable?: boolean;
+    transparent?: boolean;
     position?: 'top' | 'bottom' | 'left' | 'right';
     variant?: TabViewVariant;
     preMount?: boolean;
@@ -47,6 +48,7 @@ export const TabView: React.FC<TabViewProps> = ({
     className,
     style,
     scrollable = false,
+    transparent = false,
     position = 'top',
     variant = 'default',
     preMount = false,
@@ -131,6 +133,7 @@ export const TabView: React.FC<TabViewProps> = ({
         'eui-tab-view',
         `eui-tab-view-${position}`,
         variant !== 'default' && `eui-tab-view-${variant}`,
+        { 'eui-tab-view-transparent': transparent },
         className,
     );
 

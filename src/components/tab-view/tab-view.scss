@@ -41,6 +41,15 @@
     }
 }
 
+.eui-tab-view.eui-tab-view-transparent {
+    background-color: transparent;
+
+    > .eui-tab-content,
+    > .eui-tab-nav-container {
+        background-color: transparent;
+    }
+}
+
 .eui-tab-content {
     flex: 1;
     min-height: 0;
@@ -589,5 +598,13 @@
                 border-radius: var(--eui-radius-sm) var(--eui-radius-sm) 0 0;
             }
         }
+    }
+}
+
+@media (pointer: coarse) {
+    .eui-tab-header {
+        min-height: 2.75rem;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
     }
 }

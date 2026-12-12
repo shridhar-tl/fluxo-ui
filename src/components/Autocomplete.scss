@@ -41,3 +41,14 @@
         opacity: 0.6;
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    .eui-autocomplete,
+    .eui-autocomplete.eui-autocomplete-xs,
+    .eui-autocomplete.eui-autocomplete-sm,
+    .eui-autocomplete.eui-autocomplete-md,
+    .eui-autocomplete.eui-autocomplete-lg,
+    .eui-autocomplete.eui-autocomplete-xl {
+        font-size: 16px;
+    }
+}

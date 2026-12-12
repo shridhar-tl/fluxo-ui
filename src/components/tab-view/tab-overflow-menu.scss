@@ -402,3 +402,10 @@
         transition: none;
     }
 }
+
+@media (pointer: coarse) {
+    .eui-tab-overflow-trigger {
+        min-height: 2.75rem;
+        -webkit-tap-highlight-color: transparent;
+    }
+}

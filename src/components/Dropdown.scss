@@ -147,3 +147,14 @@
         box-shadow: 0 0 0 1px var(--eui-primary);
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    .eui-dropdown,
+    .eui-dropdown.eui-dropdown-xs,
+    .eui-dropdown.eui-dropdown-sm,
+    .eui-dropdown.eui-dropdown-md,
+    .eui-dropdown.eui-dropdown-lg,
+    .eui-dropdown.eui-dropdown-xl {
+        font-size: 16px;
+    }
+}

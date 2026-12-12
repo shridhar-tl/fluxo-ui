@@ -16,7 +16,7 @@ type ButtonProps = {
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     waitFor?: number;
     variant?: ButtonVariant;
-    layout?: 'rounded' | 'default' | 'outlined' | 'plain' | 'sharp';
+    layout?: 'rounded' | 'default' | 'outlined' | 'plain' | 'sharp' | 'tonal';
     isLoading?: boolean;
     disabled?: boolean;
     onClick?: (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void | Promise<unknown>;
@@ -187,7 +187,7 @@ function Button({
 
     const combinedDisabled = disabled || loading || remainingTime !== null;
     const isIconOnly = Boolean(!label && !children && (LeftIcon || RightIcon));
-    const isSolid = layout !== 'plain' && layout !== 'outlined';
+    const isSolid = layout !== 'plain' && layout !== 'outlined' && layout !== 'tonal';
     const showLoadingMessage = Boolean(loading && loadingMessage && !isIconOnly);
 
     const buttonClasses = classNames(

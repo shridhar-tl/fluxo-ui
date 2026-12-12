@@ -13,6 +13,11 @@ const code = `<TabView scrollable activeIndex={activeIndex} onTabChange={(e) => 
   <TabPage header="Documentation">Docs content</TabPage>
 </TabView>`;
 
+const transparentCode = `<TabView scrollable transparent variant="pills">
+  <TabPage header="Overview">Overview content</TabPage>
+  <TabPage header="Activity">Activity content</TabPage>
+</TabView>`;
+
 const tabNames = ['Home', 'Products', 'Services', 'About Us', 'Contact', 'Support', 'Documentation', 'Blog'];
 
 const ScrollableTabs: React.FC = () => {
@@ -36,6 +41,20 @@ const ScrollableTabs: React.FC = () => {
             </ComponentDemo>
             <div className="mt-4">
                 <CodeBlock code={code} language="tsx" />
+            </div>
+            <ComponentDemo title="Transparent Surface" description="Set transparent to drop the tab view background so the tabs sit directly on the page, for example on a mobile screen.">
+                <div className="w-full max-w-md" style={{ background: 'var(--eui-bg-subtle)', padding: '1rem', borderRadius: '0.75rem' }}>
+                    <TabView scrollable transparent variant="pills">
+                        {tabNames.map((name) => (
+                            <TabPage key={name} header={name}>
+                                <p style={{ color: 'var(--eui-text)' }}>{name} page content goes here.</p>
+                            </TabPage>
+                        ))}
+                    </TabView>
+                </div>
+            </ComponentDemo>
+            <div className="mt-4">
+                <CodeBlock code={transparentCode} language="tsx" />
             </div>
         </>
     );
